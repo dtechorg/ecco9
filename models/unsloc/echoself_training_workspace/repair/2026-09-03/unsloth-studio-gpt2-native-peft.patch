@@ -1,0 +1,75 @@
+diff --git "a/C:\\m\\unsloc\\echoself_training_workspace\\repair\\2026-09-03\\trainer.py.original" "b/C:\\m\\unsloc\\echoself_training_workspace\\repair\\2026-09-03\\trainer.py.patched"
+index 0fbd635..bd9f0a6 100644
+--- "a/C:\\m\\unsloc\\echoself_training_workspace\\repair\\2026-09-03\\trainer.py.original"
++++ "b/C:\\m\\unsloc\\echoself_training_workspace\\repair\\2026-09-03\\trainer.py.patched"
+@@ -1461,20 +1461,56 @@ class UnslothTrainer:
+                 if modules_to_save:
+                     logger.info(f"  - Modules to save: {modules_to_save}\n")
+ 
+-                self.model = FastLanguageModel.get_peft_model(
+-                    self.model,
+-                    r = lora_r,
+-                    target_modules = target_modules,
+-                    lora_alpha = lora_alpha,
+-                    lora_dropout = lora_dropout,
+-                    bias = "none",
+-                    use_gradient_checkpointing = use_gradient_checkpointing,
+-                    random_state = 3407,
+-                    use_rslora = use_rslora,
+-                    use_dora = use_dora,
+-                    loftq_config = {"loftq_bits": 4, "loftq_iter": 1} if use_loftq else None,
+-                    modules_to_save = modules_to_save,
+-                )
++                model_type = str(getattr(getattr(self.model, "config", None), "model_type", ""))
++                if model_type == "gpt2":
++                    # Unsloth's optimized selector is built around Linear projection
++                    # families and rejects GPT-2's Conv1D c_attn/c_proj/c_fc blocks.
++                    # PEFT natively supports these modules and preserves the same
++                    # Causal-LM adapter semantics.
++                    from peft import LoraConfig, TaskType, get_peft_model
++
++                    peft_kwargs = {
++                        "task_type": TaskType.CAUSAL_LM,
++                        "r": lora_r,
++                        "target_modules": target_modules,
++                        "lora_alpha": lora_alpha,
++                        "lora_dropout": lora_dropout,
++                        "bias": "none",
++                        "fan_in_fan_out": True,
++                        "modules_to_save": modules_to_save or None,
++                        "use_rslora": use_rslora,
++                        "use_dora": use_dora,
++                    }
++                    if use_loftq:
++                        from peft import LoftQConfig
++
++                        peft_kwargs["init_lora_weights"] = "loftq"
++                        peft_kwargs["loftq_config"] = LoftQConfig(
++                            loftq_bits = 4,
++                            loftq_iter = 1,
++                        )
++                    if use_gradient_checkpointing:
++                        self.model.config.use_cache = False
++                        self.model.gradient_checkpointing_enable(
++                            gradient_checkpointing_kwargs = {"use_reentrant": False}
++                        )
++                    self.model = get_peft_model(self.model, LoraConfig(**peft_kwargs))
++                    logger.info("Configured GPT-2 Conv1D adapters with native PEFT\n")
++                else:
++                    self.model = FastLanguageModel.get_peft_model(
++                        self.model,
++                        r = lora_r,
++                        target_modules = target_modules,
++                        lora_alpha = lora_alpha,
++                        lora_dropout = lora_dropout,
++                        bias = "none",
++                        use_gradient_checkpointing = use_gradient_checkpointing,
++                        random_state = 3407,
++                        use_rslora = use_rslora,
++                        use_dora = use_dora,
++                        loftq_config = {"loftq_bits": 4, "loftq_iter": 1} if use_loftq else None,
++                        modules_to_save = modules_to_save,
++                    )
+ 
+             if self.should_stop:
+                 logger.info("Stopped during LoRA configuration\n")

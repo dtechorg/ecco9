@@ -1,0 +1,12 @@
+{
+  "schema_valid": true,
+  "counts": {
+    "training_examples": 556,
+    "cognitive_turns": 2944,
+    "capabilities": 1,
+    "artifacts": 6
+  },
+  "failure_count": 0,
+  "failures": [],
+  "result": "passed"
+}

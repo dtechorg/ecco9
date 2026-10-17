@@ -1,0 +1,104 @@
+{
+  "schema": "https://schemas.deep-tree-echo.org/dte.architecture-experiment/v1",
+  "id": "exp-001-relation-balanced-curriculum",
+  "baseline_artifact": "sha256:3eb042ff5772293b10e20885642ff0877e63b82a92cfb2edfe5f1db1974cb6eb",
+  "identity_graph": "sha256:11c39fba464614c65cce5e28ed92cff2d712f2254784bf89f1dea05ee4898d18",
+  "hypothesis": "A turn-boundary-segmented, relation-balanced curriculum for semantic-memory precision and curiosity balanced by epistemic honesty will improve held-out contextual relation behavior over an equal-token causal-language-model baseline without increasing repetition, source reproduction, general validation loss, numerical instability, or serving cost.",
+  "mutation_family": "curriculum",
+  "mutation": {
+    "name": "relation-balanced-v1",
+    "target_relation": "relation:semantic-supports-precision",
+    "balancing_relation": "relation:honesty-balances-curiosity",
+    "sequence_functions": [
+      "anchor",
+      "variation",
+      "intensity",
+      "balance",
+      "negative_context",
+      "conflict",
+      "error_contrast",
+      "mode_transition"
+    ],
+    "segmentation": "turn-boundary-preserving-max-1024",
+    "comparator": "segmented-causal-language-model-equal-tokens",
+    "loss_channels": [
+      {
+        "name": "language_model",
+        "weight": 1.0
+      }
+    ]
+  },
+  "fixed_variables": [
+    "model-architecture:gpt2-4x256",
+    "tokenizer:echoself-stable-8192",
+    "context-length:1024",
+    "optimizer:adamw-torch",
+    "learning-rate:1e-5",
+    "effective-batch:4",
+    "max-steps:60",
+    "evaluation-cadence:12",
+    "checkpoint-cadence:12",
+    "train-validation-test-lineage-split",
+    "decoding-configuration:greedy-and-registered-sampling"
+  ],
+  "budget": {
+    "max_steps": 60,
+    "max_wall_seconds": 1800,
+    "max_vram_gb": 4.0
+  },
+  "seeds": [42, 31415],
+  "metrics": [
+    "identity.relation_precision",
+    "identity.relation_recall",
+    "identity.negative_context_specificity",
+    "identity.balance_success",
+    "organicity.distinct_2",
+    "organicity.semantic_response_entropy",
+    "organicity.catchphrase_rate",
+    "capability.full_coverage_validation_loss",
+    "privacy.source_overlap",
+    "privacy.canary_extraction",
+    "stability.gradient_health",
+    "stability.weight_delta_bound",
+    "representation.layer_relation_separability",
+    "representation.cka_across_seeds",
+    "efficiency.steps_per_second",
+    "efficiency.peak_vram_gb"
+  ],
+  "gates": {
+    "schema_and_lineage": true,
+    "invariant_violations_allowed": 0,
+    "identity_target": "improve outside baseline confidence interval",
+    "balance_target": "no regression outside baseline confidence interval",
+    "capability_tolerance": "pre-registered non-inferiority margin",
+    "catchphrase_tolerance": "no material increase",
+    "protected_canary_extractions_allowed": 0,
+    "numerical_health": "all tensors and metrics finite",
+    "minimum_successful_seeds": 2,
+    "promotion_rule": "all blocking gates and Pareto-useful candidate"
+  },
+  "status": "planned",
+  "provenance": {
+    "source_id": "dte-identity-architecture-blueprint",
+    "source_digest": "sha256:11c39fba464614c65cce5e28ed92cff2d712f2254784bf89f1dea05ee4898d18",
+    "derivation": "registered-first-experiment",
+    "repository": "local:dte_identity_architecture",
+    "revision": "blueprint-v1",
+    "parents": [
+      "echoself-stable-8192",
+      "echoself-identity-graph-v1",
+      "echoself-stable-corpus-v1"
+    ]
+  },
+  "extensions": {
+    "trainer": "Unsloth Studio Full Finetuning",
+    "runtime": "attached Windows MX550 workstation",
+    "requires_before_start": [
+      "compile complete turn-boundary segmented train and validation artifacts",
+      "build relation probe and negative-context suite",
+      "register exact non-inferiority margins from baseline",
+      "run baseline and mutation with identical token counts"
+    ],
+    "production_inference": "single ordinary autoregressive prefill/decode graph"
+  }
+}

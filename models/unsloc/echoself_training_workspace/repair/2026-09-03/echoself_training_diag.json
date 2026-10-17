@@ -1,0 +1,108 @@
+{
+  "capturedAt": "2026-09-02T19:25:55.0276646+02:00",
+  "processes": [
+    {
+      "ProcessId": 49340,
+      "Name": "wslservice.exe",
+      "ExecutablePath": null,
+      "CommandLine": null
+    },
+    {
+      "ProcessId": 59744,
+      "Name": "unsloth-studio.exe",
+      "ExecutablePath": "C:\\Users\\d\\AppData\\Local\\Unsloth Studio (Desktop)\\unsloth-studio.exe",
+      "CommandLine": "\"C:\\Users\\d\\AppData\\Local\\Unsloth Studio (Desktop)\\unsloth-studio.exe\" "
+    },
+    {
+      "ProcessId": 90588,
+      "Name": "python.exe",
+      "ExecutablePath": "C:\\Users\\d\\.unsloth\\studio\\unsloth_studio\\Scripts\\python.exe",
+      "CommandLine": "\"C:\\Users\\d\\.unsloth\\studio\\unsloth_studio\\Scripts\\python.exe\" -X utf8 -c \"import sys, os; sys.path[:1] = [x for x in sys.path[:1] if getattr(sys.flags, 'safe_path', False) or x not in ('', os.getcwd())]; sys.argv[0] = 'unsloth'; from unsloth_cli import app; sys.exit(app())\" studio --api-only -H 127.0.0.1 -p 8888"
+    },
+    {
+      "ProcessId": 43904,
+      "Name": "python.exe",
+      "ExecutablePath": "C:\\Users\\d\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "CommandLine": "\"C:\\Users\\d\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\" -X utf8 -c \"import sys, os; sys.path[:1] = [x for x in sys.path[:1] if getattr(sys.flags, 'safe_path', False) or x not in ('', os.getcwd())]; sys.argv[0] = 'unsloth'; from unsloth_cli import app; sys.exit(app())\" studio --api-only -H 127.0.0.1 -p 8888"
+    },
+    {
+      "ProcessId": 34644,
+      "Name": "python.exe",
+      "ExecutablePath": "C:\\Users\\d\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "CommandLine": "\"C:\\Users\\d\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\" -m http.server 8765"
+    }
+  ],
+  "commands": [
+    {
+      "Name": "python.exe",
+      "Source": "C:\\Users\\d\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "Version": {
+        "Major": 3,
+        "Minor": 12,
+        "Build": 10150,
+        "Revision": 1013,
+        "MajorRevision": 0,
+        "MinorRevision": 1013
+      }
+    },
+    {
+      "Name": "python3.exe",
+      "Source": "C:\\Users\\d\\AppData\\Local\\Microsoft\\WindowsApps\\python3.exe",
+      "Version": {
+        "Major": 0,
+        "Minor": 0,
+        "Build": 0,
+        "Revision": 0,
+        "MajorRevision": 0,
+        "MinorRevision": 0
+      }
+    },
+    {
+      "Name": "py.exe",
+      "Source": "C:\\Users\\d\\AppData\\Local\\Programs\\Python\\Launcher\\py.exe",
+      "Version": {
+        "Major": 3,
+        "Minor": 13,
+        "Build": 5150,
+        "Revision": 1013,
+        "MajorRevision": 0,
+        "MinorRevision": 1013
+      }
+    },
+    {
+      "Name": "nvidia-smi.exe",
+      "Source": "C:\\windows\\system32\\nvidia-smi.exe",
+      "Version": {
+        "Major": 10,
+        "Minor": 0,
+        "Build": 10011,
+        "Revision": 16384,
+        "MajorRevision": 0,
+        "MinorRevision": 16384
+      }
+    }
+  ],
+  "nvidia": "Failed to initialize NVML: Unknown Error\r\n",
+  "assets": [
+    {
+      "FullName": "C:\\m\\echoself-complete\\config.json",
+      "Length": 483,
+      "LastWriteTime": "2026-08-30T19:58:37+02:00"
+    },
+    {
+      "FullName": "C:\\m\\echoself-complete\\echoself_training_complete.jsonl",
+      "Length": 1315336,
+      "LastWriteTime": "2026-08-31T09:25:28.7201874+02:00"
+    },
+    {
+      "FullName": "C:\\m\\echoself-complete\\train_echoself_unsloth.py",
+      "Length": 4850,
+      "LastWriteTime": "2026-08-31T09:25:44.1213256+02:00"
+    },
+    {
+      "FullName": "C:\\m\\echoself-complete\\echoself-complete\\config.json",
+      "Length": 483,
+      "LastWriteTime": "2026-08-31T09:31:05.809785+02:00"
+    }
+  ]
+}

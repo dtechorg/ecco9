@@ -1,0 +1,296 @@
+[
+  {
+    "name": "archive_echoself_repair.ps1",
+    "bytes": 3556,
+    "sha256": "337d3ca06d99f17b4281cae4a08f33b81df1173fc6784a31117c12a00f40960d",
+    "modified_utc": "2026-09-03T04:36:15.3420900Z"
+  },
+  {
+    "name": "capture_cpt_dataset.ps1",
+    "bytes": 721,
+    "sha256": "175ef06e4f6397fe76bb24d3c24148c7726feb4c8c42f0e3a845d117c95080f9",
+    "modified_utc": "2026-09-03T04:11:32.5558500Z"
+  },
+  {
+    "name": "capture_defaults_loader.ps1",
+    "bytes": 531,
+    "sha256": "1310cc42c2952e4574b44dcf91fc94fe59a497cf60fdff3ba648215885371e17",
+    "modified_utc": "2026-09-03T04:09:20.0308179Z"
+  },
+  {
+    "name": "capture_echoself_diag.ps1",
+    "bytes": 904,
+    "sha256": "778e505c5dcb19d3893c1a75ce28a4bff6963b05760f31b205a72ee1f01850ae",
+    "modified_utc": "2026-09-02T17:25:06.4294950Z"
+  },
+  {
+    "name": "capture_model_defaults.ps1",
+    "bytes": 1006,
+    "sha256": "9dee1461a0b524773528989908568c73176fc75f83271c7764278168c2158191",
+    "modified_utc": "2026-09-03T04:08:15.3576359Z"
+  },
+  {
+    "name": "capture_stable_files.ps1",
+    "bytes": 626,
+    "sha256": "0229f370ce6ed3da01fc68914201a31dfde97d1591cb6e2a013a8c200974c2cb",
+    "modified_utc": "2026-09-03T03:58:27.5004464Z"
+  },
+  {
+    "name": "capture_stable_training.ps1",
+    "bytes": 1314,
+    "sha256": "6a4ced6eaee92d760e0b8c0b860a9dbbde8d9ad9b5b92bc0784ff5e9014ca1c3",
+    "modified_utc": "2026-09-03T03:54:54.0264261Z"
+  },
+  {
+    "name": "capture_target_resolution.ps1",
+    "bytes": 674,
+    "sha256": "0210dab170bd8847a7432d8ae80592508c2d4eee68c975a89a0f23cb680a8e87",
+    "modified_utc": "2026-09-03T04:07:28.8621518Z"
+  },
+  {
+    "name": "capture_text_column_resolution.ps1",
+    "bytes": 552,
+    "sha256": "fc52d5dfa7e2f825388526d5e4ca817fd09069237920144e911101cffec9cfac",
+    "modified_utc": "2026-09-03T04:12:51.3238359Z"
+  },
+  {
+    "name": "capture_trainer_source.ps1",
+    "bytes": 1210,
+    "sha256": "c7298e5679c787956065929650114b074b8678b3c8783074b36b8035b5c20db9",
+    "modified_utc": "2026-09-03T04:06:18.4900242Z"
+  },
+  {
+    "name": "cpt_dataset_context.txt",
+    "bytes": 6483,
+    "sha256": "479b4f60172440769dea2ce6b384de26371bed9b65d348cae234984b04c87306",
+    "modified_utc": "2026-09-03T04:11:40.7456783Z"
+  },
+  {
+    "name": "dataset_column_source.txt",
+    "bytes": 95,
+    "sha256": "08f0712eb9b319aaf04b807e412d73c4db2f6285615674d091b12c48d46fc05d",
+    "modified_utc": "2026-09-03T04:18:57.5958243Z"
+  },
+  {
+    "name": "defaults_loader_context.txt",
+    "bytes": 22369,
+    "sha256": "4e678dd735e1655a770794aeaad71185a830074ce366c478ea1509ef74d65455",
+    "modified_utc": "2026-09-03T04:09:29.6316403Z"
+  },
+  {
+    "name": "echoself_cpt_smoke_result.json",
+    "bytes": 1624,
+    "sha256": "753274750e7f2536b26ced065cb95558fac8a486a03b31ec5c00a8beb0687c19",
+    "modified_utc": "2026-09-03T04:27:44.5120907Z"
+  },
+  {
+    "name": "echoself_cpt_smoke.exit.txt",
+    "bytes": 3,
+    "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "modified_utc": "2026-09-03T04:27:48.1419827Z"
+  },
+  {
+    "name": "echoself_cpt_smoke.stderr.log",
+    "bytes": 1901,
+    "sha256": "42723d148e44d539ee5bb9a5a693b2de854f8e05f884e4686f1ee809374ec51c",
+    "modified_utc": "2026-09-03T04:27:44.5045790Z"
+  },
+  {
+    "name": "echoself_cpt_smoke.stdout.log",
+    "bytes": 2745,
+    "sha256": "f82b5676e27278cd0921904873ec7045d7170267948f69e2287377650c46adea",
+    "modified_utc": "2026-09-03T04:27:44.5172678Z"
+  },
+  {
+    "name": "echoself_defaults_result.json",
+    "bytes": 483,
+    "sha256": "d4d7f85836e131fd0a7714c605843e2dcc128cfb60ca1609d7e07a495b8d0e00",
+    "modified_utc": "2026-09-03T04:35:48.6158905Z"
+  },
+  {
+    "name": "echoself_training_diag.json",
+    "bytes": 3829,
+    "sha256": "515c8064fb0f7947f60d76931126eb4a9c92cd31cf103cf2121ee705becc36d3",
+    "modified_utc": "2026-09-02T17:25:55.0927536Z"
+  },
+  {
+    "name": "echoself-stable-8192.yaml",
+    "bytes": 948,
+    "sha256": "b0bfe7e66ce7ae1bdbb966e058501e3ec2404f74f28ff27b9a8d3d93694a2afc",
+    "modified_utc": "2026-09-03T04:10:47.3753874Z"
+  },
+  {
+    "name": "extract_stable_job.ps1",
+    "bytes": 800,
+    "sha256": "2f358820ea56e2543707a7e5cdb271efb2952376179276f0519cfe47a43c0ff0",
+    "modified_utc": "2026-09-03T04:03:20.3573279Z"
+  },
+  {
+    "name": "extract_unsloth_errors.ps1",
+    "bytes": 752,
+    "sha256": "2d8743031c50a834344a6837c52899d776f46665f02c06ca97eb4101b873786e",
+    "modified_utc": "2026-09-02T17:27:17.5395398Z"
+  },
+  {
+    "name": "find_dataset_column_source.ps1",
+    "bytes": 831,
+    "sha256": "3e422ad520f68554a0697df1dbee4b2c3ffdf379f4c180014ed99192514ca23a",
+    "modified_utc": "2026-09-03T04:17:17.4011780Z"
+  },
+  {
+    "name": "find_latest_target_error.ps1",
+    "bytes": 1695,
+    "sha256": "869707837af498d2546df42a1fea65645d949a5df2c8045defd9ef04a5a50f6f",
+    "modified_utc": "2026-09-03T04:04:13.1685212Z"
+  },
+  {
+    "name": "inspect_echoself_training.ps1",
+    "bytes": 1257,
+    "sha256": "fd0de1d894d6ecf49205ac9c178d0783fc37f69da4793faa925c010b1a07e3cf",
+    "modified_utc": "2026-09-02T17:23:32.7796636Z"
+  },
+  {
+    "name": "inspect_safetensor_keys.py",
+    "bytes": 1164,
+    "sha256": "a30197eb5cd7cb612e6c8198e0741215880b4b6acfe989b3111db1412d2a3b1e",
+    "modified_utc": "2026-09-03T04:05:08.4007395Z"
+  },
+  {
+    "name": "inspect_stable_model.py",
+    "bytes": 2414,
+    "sha256": "ce2a9a80633f3ff8e51f08db0bd52fd8b5544e8aba11c474eb9da47fa25a659e",
+    "modified_utc": "2026-09-03T03:54:38.8671770Z"
+  },
+  {
+    "name": "latest_target_error.txt",
+    "bytes": 9169,
+    "sha256": "f7eb1f0093e2f450002adc2a5178e4f8c4725714ae7158123b69b609a007ffc5",
+    "modified_utc": "2026-09-03T04:04:43.1631086Z"
+  },
+  {
+    "name": "model_defaults_context.txt",
+    "bytes": 252225,
+    "sha256": "b625b374f4e0983010b9bba90565f742a5f439000702269af04e3158987754a7",
+    "modified_utc": "2026-09-03T04:08:40.7123864Z"
+  },
+  {
+    "name": "prepare_echoself_cpt_dataset.py",
+    "bytes": 2831,
+    "sha256": "77b5a6611a91761f8b3c6cb5e3ef85c7d086d200f16c9a075974ab5bb4e92776",
+    "modified_utc": "2026-09-03T04:12:13.4417086Z"
+  },
+  {
+    "name": "repair_echoself_unsloth.py",
+    "bytes": 3226,
+    "sha256": "d52541667d01fe024baae47f14f011c3d6be0cf249ed949d2fdc27a8a6224045",
+    "modified_utc": "2026-09-03T04:10:34.5765417Z"
+  },
+  {
+    "name": "run_echoself_cpt_smoke.ps1",
+    "bytes": 792,
+    "sha256": "0e03139a518e6d701ce1761ffb53a0c8c5eccc8cbf4d10c3b604da0430c39329",
+    "modified_utc": "2026-09-03T04:19:57.0862599Z"
+  },
+  {
+    "name": "run_key_inspection.ps1",
+    "bytes": 508,
+    "sha256": "cd83495096b0014628a3d0dab9a99dd49bbbcd90c7207e1977ae6ecea12c47c6",
+    "modified_utc": "2026-09-03T04:05:24.7558036Z"
+  },
+  {
+    "name": "smoke_echoself_cpt.py",
+    "bytes": 7307,
+    "sha256": "d43c4fc3c9c811a315148ee9a44729c13436c91c70da3527a406d3c48b1bf4a3",
+    "modified_utc": "2026-09-03T04:24:22.8353110Z"
+  },
+  {
+    "name": "stable_job_context.txt",
+    "bytes": 48289,
+    "sha256": "57e0218bec71a753dfc7cb31ae8b8711558266af0810f11aa05fa5a6aee54287",
+    "modified_utc": "2026-09-03T04:03:31.6284744Z"
+  },
+  {
+    "name": "stable_model_files.json",
+    "bytes": 10493,
+    "sha256": "00befca72324717fe4947946f73ea343ac6f230919808c02b5d6fbec27b83a63",
+    "modified_utc": "2026-09-03T04:10:36.8109463Z"
+  },
+  {
+    "name": "stable_safetensor_keys.json",
+    "bytes": 1640,
+    "sha256": "fa459306fd1941b0ef8b737b9ec40f38b5a1e386ad8d68633ab8758d9c1c5297",
+    "modified_utc": "2026-09-03T04:05:43.0838542Z"
+  },
+  {
+    "name": "studio_gpt2_patch_result.json",
+    "bytes": 541,
+    "sha256": "0b88a443a6ccb485a1398ae403bb63a1ed50e40b83e846b6022d9723b5ca257b",
+    "modified_utc": "2026-09-03T04:32:02.1408911Z"
+  },
+  {
+    "name": "target_resolution_context.txt",
+    "bytes": 63651,
+    "sha256": "df7c514a635501bdb4b32e4d1b3baa2af85656c08818a19349a7cf6844a54762",
+    "modified_utc": "2026-09-03T04:07:37.0625448Z"
+  },
+  {
+    "name": "text_column_resolution_context.txt",
+    "bytes": 30127,
+    "sha256": "e2f493532f2a5637389022f108cdc65381368004f4219719156128e8e1eb08b2",
+    "modified_utc": "2026-09-03T04:13:00.6620243Z"
+  },
+  {
+    "name": "trainer_installed.py",
+    "bytes": 209531,
+    "sha256": "8a06fbfb6fd9b257aabfca25e2df2a9233e8af43aa13f81c9819bb40dc1e585a",
+    "modified_utc": "2026-09-03T04:28:40.1286888Z"
+  },
+  {
+    "name": "trainer_source_context.txt",
+    "bytes": 30302,
+    "sha256": "165266e9082e25acd20e5f0c8090b5cb780762f4c30228f4db104e05d60a3401",
+    "modified_utc": "2026-09-03T04:06:28.3444097Z"
+  },
+  {
+    "name": "trainer.py.original",
+    "bytes": 207573,
+    "sha256": "4cc406688f4171f296b67e13ff6ee58950b686a7c05ab436d16e776ae6860a70",
+    "modified_utc": "2026-08-29T17:05:36.8960249Z"
+  },
+  {
+    "name": "trainer.py.patched",
+    "bytes": 209531,
+    "sha256": "8a06fbfb6fd9b257aabfca25e2df2a9233e8af43aa13f81c9819bb40dc1e585a",
+    "modified_utc": "2026-09-03T04:28:40.1286888Z"
+  },
+  {
+    "name": "unsloth_latest_errors.txt",
+    "bytes": 64315,
+    "sha256": "5b73e331cb07957a7809b0b6384e81d91389e0c75e204eae6a9d0715e1d8e08f",
+    "modified_utc": "2026-09-02T17:28:00.4436918Z"
+  },
+  {
+    "name": "unsloth_training_repair.json",
+    "bytes": 964,
+    "sha256": "9ed5b2e909adc9e762001086da08bb9d98ef3553382a04b81ad238f68171ac27",
+    "modified_utc": "2026-09-03T04:10:47.3773865Z"
+  },
+  {
+    "name": "unsloth-studio-gpt2-native-peft.patch",
+    "bytes": 4123,
+    "sha256": "44ab39ba13757804fbe62434a27537d623d45f1f2ce77a8186081fb8da6586c8",
+    "modified_utc": "2026-09-03T04:36:28.2288139Z"
+  },
+  {
+    "name": "validate_echoself_defaults.py",
+    "bytes": 1661,
+    "sha256": "15450a10adfb2fbc9ed97224d6099d5ec2fe3a92b93308a7c1a00fc70562d022",
+    "modified_utc": "2026-09-03T04:35:38.8026284Z"
+  },
+  {
+    "name": "validate_studio_gpt2_patch.py",
+    "bytes": 3374,
+    "sha256": "5a235aaa71c16b7d58ba038b664974a56e0019e663903f9742a7547c226a02ed",
+    "modified_utc": "2026-09-03T04:30:07.8241373Z"
+  }
+]

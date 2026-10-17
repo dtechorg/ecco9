@@ -1,0 +1,56 @@
+{
+  "source_model": "C:\\m\\echoself-complete",
+  "prepared_model": "C:\\m\\echoself-trainable",
+  "dataset": "C:\\m\\echoself_training_complete.jsonl",
+  "architecture": {
+    "model_type": "gpt2",
+    "vocab_size": 50257,
+    "n_layer": 4,
+    "n_head": 4,
+    "n_embd": 256
+  },
+  "special_tokens": {
+    "bos_token_id": 50256,
+    "eos_token_id": 50256,
+    "pad_token_id": 50256,
+    "pad_token": "<|endoftext|>"
+  },
+  "dataset_validation": {
+    "rows": 278,
+    "messages": 578
+  },
+  "files": {
+    "config.json": {
+      "bytes": 540,
+      "sha256": "740f40f87cd150ca6bfea2e1818d1ae58f72e1d314bdf6e9ffc4b2fea09ff528"
+    },
+    "generation_config.json": {
+      "bytes": 114,
+      "sha256": "8a776ae0e3b3a914a29394dbdc051be7848ab943617fa835b61b3bdbe22fe9c2"
+    },
+    "merges.txt": {
+      "bytes": 456318,
+      "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+    },
+    "pytorch_model.bin": {
+      "bytes": 116630182,
+      "sha256": "68fbe83fb93329806a5dbf4a69640c43d4e1713df067d16c6aa59515c0fe7cfb"
+    },
+    "special_tokens_map.json": {
+      "bytes": 137,
+      "sha256": "259f2e7dd02184bad76951125cc8b79cd2f3a8c44ca7dc66737742e5e4f8ed9b"
+    },
+    "tokenizer.json": {
+      "bytes": 1355256,
+      "sha256": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6"
+    },
+    "tokenizer_config.json": {
+      "bytes": 250,
+      "sha256": "ef1df1ada9a4c559d0d411f0eaf51d7c5b06894710ca9a9eebc6e94d21c36b46"
+    },
+    "vocab.json": {
+      "bytes": 1042301,
+      "sha256": "196139668be63f3b5d6574427317ae82f612a97c5d1cdaf36ed2256dbf636783"
+    }
+  }
+}

@@ -1,0 +1,142 @@
+MODELS_ROOT=C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3501:    getattr(logger, level)(message)
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3502:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3503:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3504:def defaults_lookup_names(model_name: str) -> List[str]:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3505:    """Names to look a model id up under in configs/model_defaults, most specific first.
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3506:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3507:    A repo id is used as-is. A local path also contributes its last two and last one path
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3508:    components, so a model on disk resolves to the same config as the id it came from: an
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3509:    LM Studio or custom scan folder is laid out `<root>/<publisher>/<model>`, and an adapter
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3510:    can point at `<root>/Spark-TTS-0.5B/LLM`. The drive or root is dropped: it is part of no
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3511:    id, and it makes rglob raise "Non-relative patterns are unsupported" on Windows.
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3512:    """
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3513:    if not is_local_path(model_name):
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3514:        return [model_name]
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3515:    # Normalize Windows backslashes: pathlib treats them as literals on POSIX/WSL.
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3516:    path = Path(normalize_path(model_name))
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3517:    parts = path.parts[1:] if path.anchor else path.parts
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3518:    return ["/".join(parts[-depth:]) for depth in (2, 1) if len(parts) >= depth]
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3519:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3520:
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3521:def load_model_defaults(model_name: str) -> Dict[str, Any]:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3522:    """Load default training parameters for a model from a YAML file.
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3523:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3524:    Looks in configs/model_defaults/ (incl. subfolders) by model name or its
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3525:    MODEL_NAME_MAPPING aliases, else falls back to default.yaml. Returns the
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3526:    parameter dict, or {} if none found.
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3527:    """
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3528:    # No model selected (or a non-string id): nothing to load. Guard before the .lower() calls
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3529:    # so this doesn't raise and get logged as "'NoneType' object has no attribute 'lower'".
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3530:    if not isinstance(model_name, str) or not model_name:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3531:        return {}
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3532:    try:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3533:        script_dir = Path(__file__).parent.parent.parent
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3534:        defaults_dir = script_dir / "assets" / "configs" / "model_defaults"
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3535:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3536:        lookup_names = defaults_lookup_names(model_name)
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3537:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3538:        for name in lookup_names:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3539:            canonical_file = _REVERSE_MODEL_MAPPING.get(name.lower())
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3540:            if canonical_file is None:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3541:                continue
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3542:            for config_path in defaults_dir.rglob(canonical_file):
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3543:                if config_path.is_file():
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3544:                    with open(config_path, "r", encoding = "utf-8") as f:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3545:                        config = yaml.safe_load(f) or {}
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3546:                        _log_model_defaults(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3547:                            f"Loaded model defaults from {config_path} (via mapping '{name}')",
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3548:                            f"{model_name}|{config_path}|mapping",
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3549:                        )
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3550:                        return config
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3551:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3552:        # org/model -> org_model.yaml. Runs after the whole registry so an alias never loses to
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3553:        # a filename, and over every lookup name so a config covers its own id from a local path
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3554:        # too, without having to repeat that id in MODEL_NAME_MAPPING.
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3555:        for name in lookup_names:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3556:            for config_path in defaults_dir.rglob(name.replace("/", "_") + ".yaml"):
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3557:                if config_path.is_file():
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3558:                    with open(config_path, "r", encoding = "utf-8") as f:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3559:                        config = yaml.safe_load(f) or {}
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3560:                        _log_model_defaults(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3561:                            f"Loaded model defaults from {config_path} (via name '{name}')",
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3562:                            f"{model_name}|{config_path}|exact",
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3563:                        )
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3564:                        return config
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3565:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3566:        default_config_path = defaults_dir / "default.yaml"
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3567:        if default_config_path.exists():
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3568:            with open(default_config_path, "r", encoding = "utf-8") as f:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3569:                config = yaml.safe_load(f) or {}
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3570:                _log_model_defaults(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3571:                    f"Loaded default model defaults from {default_config_path}",
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3572:                    f"{model_name}|{default_config_path}|fallback",
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3573:                )
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3574:                return config
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3575:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3576:        _log_model_defaults(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3577:            f"No default config found for model {model_name}",
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3578:            f"{model_name}|<missing>",
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3579:            level = "warning",
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3580:        )
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3581:        return {}
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3582:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3583:    except Exception as e:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3584:        logger.error(f"Error loading model defaults for {model_name}: {e}")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3585:        return {}
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3586:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3587:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3588:@dataclass
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3589:class ModelConfig:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3590:    """Configuration for a model to load."""
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3591:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3592:    identifier: str  # Clean model identifier (org/name or path)
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3593:    display_name: str  # Original UI display name
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3594:    path: str  # Normalized filesystem path
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3595:    is_local: bool  # Local file vs HF model?
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3596:    is_cached: bool  # Already in HF cache?
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3597:    is_vision: bool  # Vision model?
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3598:    is_lora: bool  # LoRA adapter?
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3599:    is_gguf: bool = False  # GGUF model?
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3600:    is_audio: bool = False  # TTS audio model?
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3601:    audio_type: Optional[str] = None  # Audio codec type: 'snac', 'csm', 'bicodec', 'dac'
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3602:    has_audio_input: bool = False  # Accepts audio input (ASR/speech understanding)
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3603:    gguf_file: Optional[str] = None  # Full path to the .gguf file (local mode)
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3604:    # ``(repo, variant, path, sizes)`` for a GGUF verified during config resolution;
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3605:    # ``sizes`` covers that file and every shard beside it.
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3606:    gguf_verified: Optional[tuple[str, str, str, tuple[tuple[str, int], ...]]] = None
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3607:    gguf_mmproj_file: Optional[str] = None  # Full path to the mmproj .gguf file (vision projection)
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3608:    gguf_mtp_file: Optional[str] = None  # Full path to the separate MTP drafter (local mode)
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3609:    gguf_dspark_file: Optional[str] = None  # Full path to a DSpark sidecar (local mode)
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3610:    gguf_dflash_file: Optional[str] = None  # Full path to a DFlash sidecar (local mode)
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3611:    gguf_hf_repo: Optional[str] = (
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3612:        None  # HF repo ID for -hf mode (e.g. "unsloth/gemma-3-4b-it-GGUF")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3613:    )
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3614:    gguf_variant: Optional[str] = None  # Quantization variant (e.g. "Q4_K_M")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3615:    base_model: Optional[str] = None  # Base model (for LoRAs)
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3616:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3617:    @classmethod
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3618:    def from_lora_path(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3619:        cls,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3620:        lora_path: str,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3621:        hf_token: Optional[str] = None,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3622:    ) -> Optional["ModelConfig"]:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3623:        """Create ModelConfig from a local LoRA adapter path, auto-detecting the
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3624:        base model from adapter config.
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3625:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3626:        Args:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3627:            lora_path: Path to the LoRA adapter directory
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3628:            hf_token: HF token for vision detection
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3629:        """
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3630:        try:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3631:            lora_path_obj = Path(lora_path)
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3632:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3633:            if not lora_path_obj.exists():
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3634:                logger.error(f"LoRA path does not exist: {lora_path}")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3635:                return None
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3636:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3637:            base_model = get_base_model_from_lora(lora_path)
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3638:            if not base_model:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3639:                logger.error(f"Could not determine base model for LoRA: {lora_path}")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3640:                return None
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\utils\models\model_config.py:3641:

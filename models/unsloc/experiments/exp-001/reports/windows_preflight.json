@@ -1,0 +1,56 @@
+{
+  "schema": "https://schemas.deep-tree-echo.org/dte.exp001-windows-preflight/v1",
+  "validated_at": "2026-09-03T05:07:33.7140863Z",
+  "runs": [
+    {
+      "config": "dte-exp001-baseline-seed-31415.json",
+      "validation": "pass",
+      "model_type": "gpt2",
+      "vocab_size": 8192,
+      "dataset_rows": 240,
+      "eval_dataset_rows": 99,
+      "max_steps": 60,
+      "eval_interval_steps": 12,
+      "save_steps": 12,
+      "started": false
+    },
+    {
+      "config": "dte-exp001-baseline-seed-42.json",
+      "validation": "pass",
+      "model_type": "gpt2",
+      "vocab_size": 8192,
+      "dataset_rows": 240,
+      "eval_dataset_rows": 99,
+      "max_steps": 60,
+      "eval_interval_steps": 12,
+      "save_steps": 12,
+      "started": false
+    },
+    {
+      "config": "dte-exp001-relation_balanced-seed-31415.json",
+      "validation": "pass",
+      "model_type": "gpt2",
+      "vocab_size": 8192,
+      "dataset_rows": 240,
+      "eval_dataset_rows": 99,
+      "max_steps": 60,
+      "eval_interval_steps": 12,
+      "save_steps": 12,
+      "started": false
+    },
+    {
+      "config": "dte-exp001-relation_balanced-seed-42.json",
+      "validation": "pass",
+      "model_type": "gpt2",
+      "vocab_size": 8192,
+      "dataset_rows": 240,
+      "eval_dataset_rows": 99,
+      "max_steps": 60,
+      "eval_interval_steps": 12,
+      "save_steps": 12,
+      "started": false
+    }
+  ],
+  "all_passed": true,
+  "training_started": false
+}

@@ -657,8 +657,8 @@ func (e *Engine) GetDeepTreeEchoStatus() map[string]interface{} {
 
 	dte := e.deepTreeEcho
 	return map[string]interface{}{
-		"system_health":      dte.SystemHealth,
-		"core_status":        dte.CoreStatus,
+		"system_health":      string(dte.SystemHealth),
+		"core_status":        string(dte.CoreStatus),
 		"thought_count":      dte.ThoughtCount,
 		"recursive_depth":    dte.RecursiveDepth,
 		"identity_coherence": dte.IdentityCoherence,

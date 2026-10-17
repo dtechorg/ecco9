@@ -1,0 +1,76 @@
+{
+  "started_at": "2026-09-02T11:30:40.286298+00:00",
+  "base_url": "http://127.0.0.1:18088",
+  "checks": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 32,
+      "body_preview": "{\n  \"status\": \"healthy\",\n  \"mock\": true,\n  \"platform\": \"windows\"\n}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/status",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 1,
+      "body_preview": "{\n  \"initialized\": true,\n  \"default_username\": \"demo\",\n  \"requires_password_change\": false\n}"
+    },
+    {
+      "method": "GET",
+      "path": "/openapi.json",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 1,
+      "body_preview": "{\n  \"openapi\": \"3.1.0\",\n  \"info\": {\n    \"title\": \"Mock Unsloth Studio API\",\n    \"version\": \"test-1.0\"\n  },\n  \"servers\": [\n    {\n      \"url\": \"http://127.0.0.1:18088\"\n    }\n  ],\n  \"paths\": {\n    \"/api/health\": {\n      \"get\": {\n        \"summary\": \"Health check\",\n        \"tags\": [\n          \"system\"\n        ],\n        \"responses\": {\n          \"200\": {\n            \"description\": \"OK\"\n          }\n        }\n      }\n    },\n    \"/api/auth/status\": {\n      \"get\": {\n        \"summary\": \"Authentication stat..."
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 1,
+      "body_preview": "<sensitive response omitted>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/inference/status",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 1,
+      "body_preview": "{\n  \"loaded\": true,\n  \"model\": \"demo-model\",\n  \"backend\": \"mock\"\n}"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 1,
+      "body_preview": "{\n  \"object\": \"list\",\n  \"data\": [\n    {\n      \"id\": \"demo-model\",\n      \"object\": \"model\"\n    }\n  ]\n}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/train/hardware",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 1,
+      "body_preview": "{\n  \"device\": \"Mock GPU\",\n  \"vram_gb\": 8,\n  \"cuda\": true\n}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/datasets/local",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 1,
+      "body_preview": "{\n  \"datasets\": [\n    {\n      \"name\": \"demo-dataset\",\n      \"rows\": 3\n    }\n  ]\n}"
+    }
+  ],
+  "schema_operation_count": 10,
+  "discovered_models": [
+    "demo-model"
+  ],
+  "chat": null,
+  "completed_at": "2026-09-02T11:30:40.323987+00:00"
+}

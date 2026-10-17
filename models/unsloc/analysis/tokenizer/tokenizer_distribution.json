@@ -1,0 +1,1114 @@
+{
+  "tokenizer": "/home/ubuntu/echoself_training_workspace/models/echoself-stable-8192/tokenizer.json",
+  "vocab_size": 8192,
+  "registered_special_token_count": 4,
+  "structural_control_token_count": 48,
+  "unk_token": "<|unk|>",
+  "unk_token_id": 1,
+  "vocabulary_classes": {
+    "ascii_alpha": 3192,
+    "ascii_mixed": 4477,
+    "non_ascii_alpha": 181,
+    "non_ascii_mixed": 43,
+    "numeric": 28,
+    "punctuation": 178,
+    "special_or_structural": 48,
+    "whitespace": 45
+  },
+  "vocabulary_token_length": {
+    "character_mean": 6.1678466796875,
+    "character_p50": 6.0,
+    "character_p95": 12.0,
+    "character_max": 33,
+    "utf8_byte_mean": 6.8179931640625,
+    "utf8_byte_p95": 13.0,
+    "utf8_byte_max": 64
+  },
+  "splits": {
+    "train": {
+      "rows": 222,
+      "characters": 1115881,
+      "utf8_bytes": 1120940,
+      "tokens": 246943,
+      "tokens_per_row_mean": 1112.355855855856,
+      "chars_per_token": 4.518779637406203,
+      "bytes_per_token": 4.539266146438652,
+      "active_vocab_types": 7718,
+      "active_vocab_fraction": 0.942138671875,
+      "singleton_types": 254,
+      "unknown_tokens": 0,
+      "unknown_fraction": 0.0,
+      "roundtrip_failures": 0,
+      "entropy_bits": 10.03095682184478,
+      "effective_vocab_size": 1046.2100524021434,
+      "sequence_length": {
+        "min": 117,
+        "p50": 1119.5,
+        "p90": 1821.9,
+        "p95": 1988.8,
+        "p99": 3910.6399999999985,
+        "max": 5118,
+        "mean": 1112.355855855856,
+        "over_256": 201,
+        "over_512": 169,
+        "over_1024": 125
+      }
+    },
+    "validation": {
+      "rows": 34,
+      "characters": 150855,
+      "utf8_bytes": 151556,
+      "tokens": 35763,
+      "tokens_per_row_mean": 1051.8529411764705,
+      "chars_per_token": 4.218186393758913,
+      "bytes_per_token": 4.2377876576349855,
+      "active_vocab_types": 4571,
+      "active_vocab_fraction": 0.5579833984375,
+      "singleton_types": 1582,
+      "unknown_tokens": 0,
+      "unknown_fraction": 0.0,
+      "roundtrip_failures": 0,
+      "entropy_bits": 9.758603080978139,
+      "effective_vocab_size": 866.228050611435,
+      "sequence_length": {
+        "min": 212,
+        "p50": 1141.0,
+        "p90": 1880.1999999999998,
+        "p95": 2509.1,
+        "p99": 2613.5000000000005,
+        "max": 2663,
+        "mean": 1051.8529411764705,
+        "over_256": 31,
+        "over_512": 24,
+        "over_1024": 18
+      }
+    },
+    "test": {
+      "rows": 22,
+      "characters": 109303,
+      "utf8_bytes": 109746,
+      "tokens": 25380,
+      "tokens_per_row_mean": 1153.6363636363637,
+      "chars_per_token": 4.306658786446021,
+      "bytes_per_token": 4.324113475177305,
+      "active_vocab_types": 3772,
+      "active_vocab_fraction": 0.46044921875,
+      "singleton_types": 1464,
+      "unknown_tokens": 0,
+      "unknown_fraction": 0.0,
+      "roundtrip_failures": 0,
+      "entropy_bits": 9.656996211238228,
+      "effective_vocab_size": 807.3196580725499,
+      "sequence_length": {
+        "min": 215,
+        "p50": 988.5,
+        "p90": 1870.9000000000003,
+        "p95": 1965.55,
+        "p99": 2763.949999999999,
+        "max": 2975,
+        "mean": 1153.6363636363637,
+        "over_256": 20,
+        "over_512": 19,
+        "over_1024": 10
+      }
+    }
+  },
+  "all_splits": {
+    "tokens": 308086,
+    "active_vocab_types": 7752,
+    "active_vocab_fraction": 0.9462890625,
+    "unseen_vocab_types": 440,
+    "unseen_vocab_fraction": 0.0537109375,
+    "singleton_types": 191,
+    "entropy_bits": 10.04711623086916,
+    "effective_vocab_size": 1057.9943669762465,
+    "top_10_fraction": 0.22765396674954397,
+    "top_50_fraction": 0.3898164798140779,
+    "top_100_fraction": 0.45625896665216853,
+    "top_500_fraction": 0.6495199392377453,
+    "top_1000_fraction": 0.7396960588926469,
+    "top_4096_fraction": 0.9287569055393624
+  },
+  "jensen_shannon_divergence": {
+    "train_validation_bits": 0.10436033069224601,
+    "train_test_bits": 0.12931428022181454,
+    "validation_test_bits": 0.17003229553069227
+  },
+  "id_band_usage": [
+    {
+      "start": 0,
+      "end": 255,
+      "token_occurrences": 67370,
+      "occurrence_fraction": 0.21867270826976884,
+      "active_types": 145
+    },
+    {
+      "start": 256,
+      "end": 1023,
+      "token_occurrences": 124825,
+      "occurrence_fraction": 0.4051628441409217,
+      "active_types": 710
+    },
+    {
+      "start": 1024,
+      "end": 2047,
+      "token_occurrences": 40954,
+      "occurrence_fraction": 0.1329304155333251,
+      "active_types": 960
+    },
+    {
+      "start": 2048,
+      "end": 4095,
+      "token_occurrences": 38886,
+      "occurrence_fraction": 0.12621800406380038,
+      "active_types": 1952
+    },
+    {
+      "start": 4096,
+      "end": 8191,
+      "token_occurrences": 36051,
+      "occurrence_fraction": 0.117016027992184,
+      "active_types": 3985
+    }
+  ],
+  "structural_token_usage": [
+    {
+      "token": "<|pad|>",
+      "token_id": 0,
+      "train_count": 0,
+      "validation_count": 0,
+      "test_count": 0,
+      "total_count": 0
+    },
+    {
+      "token": "<|unk|>",
+      "token_id": 1,
+      "train_count": 0,
+      "validation_count": 0,
+      "test_count": 0,
+      "total_count": 0
+    },
+    {
+      "token": "<|echo_begin|>",
+      "token_id": 2,
+      "train_count": 222,
+      "validation_count": 34,
+      "test_count": 22,
+      "total_count": 278
+    },
+    {
+      "token": "<|echo_end|>",
+      "token_id": 3,
+      "train_count": 222,
+      "validation_count": 34,
+      "test_count": 22,
+      "total_count": 278
+    },
+    {
+      "token": "<|turn_end|>",
+      "token_id": 4,
+      "train_count": 1010,
+      "validation_count": 146,
+      "test_count": 96,
+      "total_count": 1252
+    },
+    {
+      "token": "<|mode_stable|>",
+      "token_id": 5,
+      "train_count": 222,
+      "validation_count": 34,
+      "test_count": 22,
+      "total_count": 278
+    },
+    {
+      "token": "<|affective_memory|>",
+      "token_id": 6,
+      "train_count": 0,
+      "validation_count": 0,
+      "test_count": 0,
+      "total_count": 0
+    },
+    {
+      "token": "<|core_self|>",
+      "token_id": 7,
+      "train_count": 241,
+      "validation_count": 36,
+      "test_count": 23,
+      "total_count": 300
+    },
+    {
+      "token": "<|creative_process|>",
+      "token_id": 8,
+      "train_count": 0,
+      "validation_count": 0,
+      "test_count": 0,
+      "total_count": 0
+    },
+    {
+      "token": "<|environment|>",
+      "token_id": 9,
+      "train_count": 222,
+      "validation_count": 34,
+      "test_count": 22,
+      "total_count": 278
+    },
+    {
+      "token": "<|episodic_memory|>",
+      "token_id": 10,
+      "train_count": 0,
+      "validation_count": 0,
+      "test_count": 0,
+      "total_count": 0
+    },
+    {
+      "token": "<|integrator|>",
+      "token_id": 11,
+      "train_count": 194,
+      "validation_count": 26,
+      "test_count": 18,
+      "total_count": 238
+    },
+    {
+      "token": "<|procedural_memory|>",
+      "token_id": 12,
+      "train_count": 0,
+      "validation_count": 0,
+      "test_count": 0,
+      "total_count": 0
+    },
+    {
+      "token": "<|reflective_process|>",
+      "token_id": 13,
+      "train_count": 0,
+      "validation_count": 0,
+      "test_count": 0,
+      "total_count": 0
+    },
+    {
+      "token": "<|semantic_memory|>",
+      "token_id": 14,
+      "train_count": 131,
+      "validation_count": 16,
+      "test_count": 11,
+      "total_count": 158
+    },
+    {
+      "token": "<|working_memory|>",
+      "token_id": 15,
+      "train_count": 222,
+      "validation_count": 34,
+      "test_count": 22,
+      "total_count": 278
+    },
+    {
+      "token": "<|acting|>",
+      "token_id": 16,
+      "train_count": 222,
+      "validation_count": 34,
+      "test_count": 22,
+      "total_count": 278
+    },
+    {
+      "token": "<|attending|>",
+      "token_id": 17,
+      "train_count": 222,
+      "validation_count": 34,
+      "test_count": 22,
+      "total_count": 278
+    },
+    {
+      "token": "<|creating|>",
+      "token_id": 18,
+      "train_count": 0,
+      "validation_count": 0,
+      "test_count": 0,
+      "total_count": 0
+    },
+    {
+      "token": "<|dreaming|>",
+      "token_id": 19,
+      "train_count": 0,
+      "validation_count": 0,
+      "test_count": 0,
+      "total_count": 0
+    },
+    {
+      "token": "<|feeling|>",
+      "token_id": 20,
+      "train_count": 0,
+      "validation_count": 0,
+      "test_count": 0,
+      "total_count": 0
+    },
+    {
+      "token": "<|integrating|>",
+      "token_id": 21,
+      "train_count": 194,
+      "validation_count": 26,
+      "test_count": 18,
+      "total_count": 238
+    },
+    {
+      "token": "<|learning|>",
+      "token_id": 22,
+      "train_count": 116,
+      "validation_count": 15,
+      "test_count": 9,
+      "total_count": 140
+    },
+    {
+      "token": "<|perceiving|>",
+      "token_id": 23,
+      "train_count": 222,
+      "validation_count": 34,
+      "test_count": 22,
+      "total_count": 278
+    },
+    {
+      "token": "<|planning|>",
+      "token_id": 24,
+      "train_count": 0,
+      "validation_count": 0,
+      "test_count": 0,
+      "total_count": 0
+    },
+    {
+      "token": "<|reflecting|>",
+      "token_id": 25,
+      "train_count": 19,
+      "validation_count": 2,
+      "test_count": 1,
+      "total_count": 22
+    },
+    {
+      "token": "<|remembering|>",
+      "token_id": 26,
+      "train_count": 15,
+      "validation_count": 1,
+      "test_count": 2,
+      "total_count": 18
+    },
+    {
+      "token": "<|resting|>",
+      "token_id": 27,
+      "train_count": 0,
+      "validation_count": 0,
+      "test_count": 0,
+      "total_count": 0
+    },
+    {
+      "token": "<|valence_negative|>",
+      "token_id": 28,
+      "train_count": 0,
+      "validation_count": 0,
+      "test_count": 0,
+      "total_count": 0
+    },
+    {
+      "token": "<|valence_neutral|>",
+      "token_id": 29,
+      "train_count": 24,
+      "validation_count": 5,
+      "test_count": 1,
+      "total_count": 30
+    },
+    {
+      "token": "<|valence_positive|>",
+      "token_id": 30,
+      "train_count": 198,
+      "validation_count": 29,
+      "test_count": 21,
+      "total_count": 248
+    },
+    {
+      "token": "<|arousal_low|>",
+      "token_id": 31,
+      "train_count": 0,
+      "validation_count": 0,
+      "test_count": 0,
+      "total_count": 0
+    },
+    {
+      "token": "<|arousal_medium|>",
+      "token_id": 32,
+      "train_count": 222,
+      "validation_count": 34,
+      "test_count": 22,
+      "total_count": 278
+    },
+    {
+      "token": "<|arousal_high|>",
+      "token_id": 33,
+      "train_count": 0,
+      "validation_count": 0,
+      "test_count": 0,
+      "total_count": 0
+    },
+    {
+      "token": "<|mode_exploratory|>",
+      "token_id": 34,
+      "train_count": 0,
+      "validation_count": 0,
+      "test_count": 0,
+      "total_count": 0
+    },
+    {
+      "token": "<|mode_focused|>",
+      "token_id": 35,
+      "train_count": 206,
+      "validation_count": 31,
+      "test_count": 21,
+      "total_count": 258
+    },
+    {
+      "token": "<|mode_maintenance|>",
+      "token_id": 36,
+      "train_count": 0,
+      "validation_count": 0,
+      "test_count": 0,
+      "total_count": 0
+    },
+    {
+      "token": "<|mode_reflective|>",
+      "token_id": 37,
+      "train_count": 16,
+      "validation_count": 3,
+      "test_count": 1,
+      "total_count": 20
+    },
+    {
+      "token": "<|mode_resting|>",
+      "token_id": 38,
+      "train_count": 0,
+      "validation_count": 0,
+      "test_count": 0,
+      "total_count": 0
+    },
+    {
+      "token": "<|mode_reward|>",
+      "token_id": 39,
+      "train_count": 0,
+      "validation_count": 0,
+      "test_count": 0,
+      "total_count": 0
+    },
+    {
+      "token": "<|mode_social|>",
+      "token_id": 40,
+      "train_count": 0,
+      "validation_count": 0,
+      "test_count": 0,
+      "total_count": 0
+    },
+    {
+      "token": "<|mode_stressed|>",
+      "token_id": 41,
+      "train_count": 0,
+      "validation_count": 0,
+      "test_count": 0,
+      "total_count": 0
+    },
+    {
+      "token": "<|mode_threat|>",
+      "token_id": 42,
+      "train_count": 0,
+      "validation_count": 0,
+      "test_count": 0,
+      "total_count": 0
+    },
+    {
+      "token": "<|mode_vigilant|>",
+      "token_id": 43,
+      "train_count": 0,
+      "validation_count": 0,
+      "test_count": 0,
+      "total_count": 0
+    },
+    {
+      "token": "<|observed|>",
+      "token_id": 44,
+      "train_count": 406,
+      "validation_count": 61,
+      "test_count": 41,
+      "total_count": 508
+    },
+    {
+      "token": "<|quoted|>",
+      "token_id": 45,
+      "train_count": 17,
+      "validation_count": 2,
+      "test_count": 1,
+      "total_count": 20
+    },
+    {
+      "token": "<|derived|>",
+      "token_id": 46,
+      "train_count": 587,
+      "validation_count": 83,
+      "test_count": 54,
+      "total_count": 724
+    },
+    {
+      "token": "<|uncertain|>",
+      "token_id": 47,
+      "train_count": 0,
+      "validation_count": 0,
+      "test_count": 0,
+      "total_count": 0
+    }
+  ],
+  "top_50_tokens": [
+    {
+      "token_id": 246,
+      "token": "Ċ",
+      "class": "whitespace",
+      "train_count": 13414,
+      "validation_count": 1991,
+      "test_count": 1214,
+      "total_count": 16619
+    },
+    {
+      "token_id": 61,
+      "token": ".",
+      "class": "punctuation",
+      "train_count": 8028,
+      "validation_count": 1128,
+      "test_count": 718,
+      "total_count": 9874
+    },
+    {
+      "token_id": 322,
+      "token": "Ġ**",
+      "class": "ascii_mixed",
+      "train_count": 6471,
+      "validation_count": 875,
+      "test_count": 541,
+      "total_count": 7887
+    },
+    {
+      "token_id": 59,
+      "token": ",",
+      "class": "punctuation",
+      "train_count": 6337,
+      "validation_count": 825,
+      "test_count": 710,
+      "total_count": 7872
+    },
+    {
+      "token_id": 323,
+      "token": "Ġthe",
+      "class": "ascii_mixed",
+      "train_count": 5576,
+      "validation_count": 627,
+      "test_count": 552,
+      "total_count": 6755
+    },
+    {
+      "token_id": 340,
+      "token": "Ġand",
+      "class": "ascii_mixed",
+      "train_count": 4221,
+      "validation_count": 562,
+      "test_count": 461,
+      "total_count": 5244
+    },
+    {
+      "token_id": 60,
+      "token": "-",
+      "class": "punctuation",
+      "train_count": 4071,
+      "validation_count": 499,
+      "test_count": 343,
+      "total_count": 4913
+    },
+    {
+      "token_id": 350,
+      "token": "Ġof",
+      "class": "ascii_mixed",
+      "train_count": 3337,
+      "validation_count": 344,
+      "test_count": 346,
+      "total_count": 4027
+    },
+    {
+      "token_id": 358,
+      "token": "Ġ-",
+      "class": "ascii_mixed",
+      "train_count": 2811,
+      "validation_count": 475,
+      "test_count": 248,
+      "total_count": 3534
+    },
+    {
+      "token_id": 354,
+      "token": "Ġto",
+      "class": "ascii_mixed",
+      "train_count": 2771,
+      "validation_count": 373,
+      "test_count": 268,
+      "total_count": 3412
+    },
+    {
+      "token_id": 306,
+      "token": "Ġa",
+      "class": "ascii_mixed",
+      "train_count": 2720,
+      "validation_count": 324,
+      "test_count": 279,
+      "total_count": 3323
+    },
+    {
+      "token_id": 307,
+      "token": "**",
+      "class": "punctuation",
+      "train_count": 2648,
+      "validation_count": 356,
+      "test_count": 231,
+      "total_count": 3235
+    },
+    {
+      "token_id": 364,
+      "token": "**:",
+      "class": "punctuation",
+      "train_count": 2320,
+      "validation_count": 330,
+      "test_count": 145,
+      "total_count": 2795
+    },
+    {
+      "token_id": 73,
+      "token": ":",
+      "class": "punctuation",
+      "train_count": 2105,
+      "validation_count": 388,
+      "test_count": 164,
+      "total_count": 2657
+    },
+    {
+      "token_id": 130,
+      "token": "s",
+      "class": "ascii_alpha",
+      "train_count": 1563,
+      "validation_count": 274,
+      "test_count": 174,
+      "total_count": 2011
+    },
+    {
+      "token_id": 329,
+      "token": "Ġin",
+      "class": "ascii_mixed",
+      "train_count": 1479,
+      "validation_count": 202,
+      "test_count": 154,
+      "total_count": 1835
+    },
+    {
+      "token_id": 482,
+      "token": "###",
+      "class": "punctuation",
+      "train_count": 1447,
+      "validation_count": 222,
+      "test_count": 152,
+      "total_count": 1821
+    },
+    {
+      "token_id": 355,
+      "token": "ĊĠĠ",
+      "class": "whitespace",
+      "train_count": 1314,
+      "validation_count": 247,
+      "test_count": 153,
+      "total_count": 1714
+    },
+    {
+      "token_id": 391,
+      "token": "Ġfor",
+      "class": "ascii_mixed",
+      "train_count": 1406,
+      "validation_count": 186,
+      "test_count": 118,
+      "total_count": 1710
+    },
+    {
+      "token_id": 404,
+      "token": "Ġis",
+      "class": "ascii_mixed",
+      "train_count": 1267,
+      "validation_count": 148,
+      "test_count": 114,
+      "total_count": 1529
+    },
+    {
+      "token_id": 421,
+      "token": "âĢĻ",
+      "class": "non_ascii_alpha",
+      "train_count": 1190,
+      "validation_count": 196,
+      "test_count": 116,
+      "total_count": 1502
+    },
+    {
+      "token_id": 395,
+      "token": "Ġwith",
+      "class": "ascii_mixed",
+      "train_count": 1187,
+      "validation_count": 153,
+      "test_count": 116,
+      "total_count": 1456
+    },
+    {
+      "token_id": 413,
+      "token": "Ġas",
+      "class": "ascii_mixed",
+      "train_count": 1087,
+      "validation_count": 128,
+      "test_count": 99,
+      "total_count": 1314
+    },
+    {
+      "token_id": 414,
+      "token": "Ġor",
+      "class": "ascii_mixed",
+      "train_count": 1028,
+      "validation_count": 151,
+      "test_count": 100,
+      "total_count": 1279
+    },
+    {
+      "token_id": 434,
+      "token": "Ġthat",
+      "class": "ascii_mixed",
+      "train_count": 1063,
+      "validation_count": 105,
+      "test_count": 111,
+      "total_count": 1279
+    },
+    {
+      "token_id": 4,
+      "token": "<|turn_end|>",
+      "class": "special_or_structural",
+      "train_count": 1010,
+      "validation_count": 146,
+      "test_count": 96,
+      "total_count": 1252
+    },
+    {
+      "token_id": 436,
+      "token": "Ġ(",
+      "class": "ascii_mixed",
+      "train_count": 949,
+      "validation_count": 180,
+      "test_count": 106,
+      "total_count": 1235
+    },
+    {
+      "token_id": 110,
+      "token": "_",
+      "class": "punctuation",
+      "train_count": 910,
+      "validation_count": 171,
+      "test_count": 26,
+      "total_count": 1107
+    },
+    {
+      "token_id": 433,
+      "token": "ĊĠ",
+      "class": "whitespace",
+      "train_count": 851,
+      "validation_count": 155,
+      "test_count": 53,
+      "total_count": 1059
+    },
+    {
+      "token_id": 452,
+      "token": "Ġ\"",
+      "class": "ascii_mixed",
+      "train_count": 900,
+      "validation_count": 101,
+      "test_count": 52,
+      "total_count": 1053
+    },
+    {
+      "token_id": 56,
+      "token": ")",
+      "class": "punctuation",
+      "train_count": 669,
+      "validation_count": 109,
+      "test_count": 137,
+      "total_count": 915
+    },
+    {
+      "token_id": 502,
+      "token": "---",
+      "class": "punctuation",
+      "train_count": 706,
+      "validation_count": 127,
+      "test_count": 64,
+      "total_count": 897
+    },
+    {
+      "token_id": 453,
+      "token": "Ġyou",
+      "class": "ascii_mixed",
+      "train_count": 655,
+      "validation_count": 127,
+      "test_count": 103,
+      "total_count": 885
+    },
+    {
+      "token_id": 462,
+      "token": "ĠThe",
+      "class": "ascii_mixed",
+      "train_count": 726,
+      "validation_count": 75,
+      "test_count": 69,
+      "total_count": 870
+    },
+    {
+      "token_id": 460,
+      "token": "..",
+      "class": "punctuation",
+      "train_count": 692,
+      "validation_count": 88,
+      "test_count": 62,
+      "total_count": 842
+    },
+    {
+      "token_id": 500,
+      "token": "**,",
+      "class": "punctuation",
+      "train_count": 700,
+      "validation_count": 74,
+      "test_count": 51,
+      "total_count": 825
+    },
+    {
+      "token_id": 427,
+      "token": "Ġit",
+      "class": "ascii_mixed",
+      "train_count": 665,
+      "validation_count": 72,
+      "test_count": 59,
+      "total_count": 796
+    },
+    {
+      "token_id": 316,
+      "token": "ing",
+      "class": "ascii_alpha",
+      "train_count": 608,
+      "validation_count": 103,
+      "test_count": 73,
+      "total_count": 784
+    },
+    {
+      "token_id": 528,
+      "token": "Ġinto",
+      "class": "ascii_mixed",
+      "train_count": 601,
+      "validation_count": 66,
+      "test_count": 61,
+      "total_count": 728
+    },
+    {
+      "token_id": 46,
+      "token": "<|derived|>",
+      "class": "special_or_structural",
+      "train_count": 587,
+      "validation_count": 83,
+      "test_count": 54,
+      "total_count": 724
+    },
+    {
+      "token_id": 449,
+      "token": "ĠEcho",
+      "class": "ascii_mixed",
+      "train_count": 590,
+      "validation_count": 55,
+      "test_count": 78,
+      "total_count": 723
+    },
+    {
+      "token_id": 451,
+      "token": "Ġon",
+      "class": "ascii_mixed",
+      "train_count": 594,
+      "validation_count": 48,
+      "test_count": 63,
+      "total_count": 705
+    },
+    {
+      "token_id": 566,
+      "token": "Ġmemory",
+      "class": "ascii_mixed",
+      "train_count": 502,
+      "validation_count": 129,
+      "test_count": 74,
+      "total_count": 705
+    },
+    {
+      "token_id": 64,
+      "token": "1",
+      "class": "numeric",
+      "train_count": 549,
+      "validation_count": 85,
+      "test_count": 48,
+      "total_count": 682
+    },
+    {
+      "token_id": 65,
+      "token": "2",
+      "class": "numeric",
+      "train_count": 516,
+      "validation_count": 87,
+      "test_count": 69,
+      "total_count": 672
+    },
+    {
+      "token_id": 472,
+      "token": "Ġan",
+      "class": "ascii_mixed",
+      "train_count": 531,
+      "validation_count": 54,
+      "test_count": 51,
+      "total_count": 636
+    },
+    {
+      "token_id": 535,
+      "token": "Ġare",
+      "class": "ascii_mixed",
+      "train_count": 530,
+      "validation_count": 59,
+      "test_count": 41,
+      "total_count": 630
+    },
+    {
+      "token_id": 564,
+      "token": "**.",
+      "class": "punctuation",
+      "train_count": 503,
+      "validation_count": 56,
+      "test_count": 47,
+      "total_count": 606
+    },
+    {
+      "token_id": 554,
+      "token": "Ġcan",
+      "class": "ascii_mixed",
+      "train_count": 492,
+      "validation_count": 42,
+      "test_count": 51,
+      "total_count": 585
+    },
+    {
+      "token_id": 579,
+      "token": "Ġthis",
+      "class": "ascii_mixed",
+      "train_count": 454,
+      "validation_count": 78,
+      "test_count": 52,
+      "total_count": 584
+    }
+  ],
+  "unseen_token_ids_sample": [
+    0,
+    1,
+    6,
+    8,
+    10,
+    12,
+    13,
+    18,
+    19,
+    20,
+    24,
+    27,
+    28,
+    31,
+    33,
+    34,
+    36,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    47,
+    51,
+    147,
+    148,
+    150,
+    152,
+    154,
+    155,
+    160,
+    162,
+    163,
+    166,
+    167,
+    168,
+    170,
+    172,
+    173,
+    176,
+    177,
+    178,
+    179,
+    180,
+    181,
+    182,
+    184,
+    185,
+    186,
+    188,
+    189,
+    190,
+    191,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    202,
+    203,
+    205,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    230,
+    231,
+    232,
+    233,
+    234,
+    235,
+    236,
+    237,
+    238,
+    239,
+    240,
+    241,
+    242
+  ]
+}

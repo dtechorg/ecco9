@@ -1,0 +1,22 @@
+{
+  "model_type": "gpt2",
+  "architectures": [
+    "GPT2LMHeadModel"
+  ],
+  "vocab_size": 50257,
+  "n_embd": 256,
+  "n_head": 4,
+  "n_layer": 4,
+  "n_positions": 1024,
+  "embd_pdrop": 0.1,
+  "attn_pdrop": 0.1,
+  "resid_pdrop": 0.1,
+  "layer_norm_epsilon": 1e-05,
+  "initializer_range": 0.02,
+  "bos_token_id": 0,
+  "eos_token_id": 0,
+  "echo_self_version": "1.0",
+  "echo_self_persona_dimensions": [],
+  "echo_self_adaptive_attention": true,
+  "echo_self_recursive_reasoning": true
+}

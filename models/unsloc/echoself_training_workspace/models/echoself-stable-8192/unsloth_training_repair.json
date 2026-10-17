@@ -1,0 +1,33 @@
+{
+  "schema": "echoself.unsloth-training-repair.v1",
+  "applied_at": "2026-09-03T04:10:47.376385+00:00",
+  "model_name": "echoself-stable-8192",
+  "model_type": "gpt2",
+  "source_defaults": "C:\\Users\\d\\.unsloth\\studio\\unsloth_studio\\Lib\\site-packages\\studio\\backend\\assets\\configs\\model_defaults\\default.yaml",
+  "model_defaults": "C:\\Users\\d\\.unsloth\\studio\\unsloth_studio\\Lib\\site-packages\\studio\\backend\\assets\\configs\\model_defaults\\echoself-stable-8192.yaml",
+  "backup": null,
+  "target_modules": [
+    "c_attn",
+    "c_proj",
+    "c_fc"
+  ],
+  "modules_to_save": [],
+  "max_seq_length": 512,
+  "batch_size": 1,
+  "gradient_accumulation_steps": 4,
+  "before": {
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "modules_to_save": null,
+    "max_seq_length": null,
+    "batch_size": 2,
+    "gradient_accumulation_steps": 4
+  }
+}

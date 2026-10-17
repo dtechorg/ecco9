@@ -1,0 +1,128 @@
+{
+  "schema": "https://schemas.deep-tree-echo.org/dte.exp001-unsloth-matrix/v1",
+  "experiment_id": "exp-001-relation-balanced-curriculum",
+  "trainer": "Unsloth Studio Full Finetuning",
+  "base_model": "C:\\m\\unsloc\\echoself_training_workspace\\models\\echoself-stable-8192",
+  "base_model_digest": "sha256:3eb042ff5772293b10e20885642ff0877e63b82a92cfb2edfe5f1db1974cb6eb",
+  "fixed": {
+    "model_architecture": "gpt2-4x256",
+    "tokenizer": "echoself-stable-8192",
+    "context_length": 1024,
+    "optimizer": "adamw_torch",
+    "learning_rate": "1e-5",
+    "effective_batch": 4,
+    "max_steps": 60,
+    "eval_steps": 12,
+    "save_steps": 12,
+    "samples_per_arm_seed": 240,
+    "tokens_per_arm_seed": 65668
+  },
+  "execution_order": [
+    "exp001-baseline-seed-42",
+    "exp001-relation_balanced-seed-42",
+    "exp001-baseline-seed-31415",
+    "exp001-relation_balanced-seed-31415"
+  ],
+  "runs": [
+    {
+      "run_id": "exp001-baseline-seed-42",
+      "arm": "baseline",
+      "seed": 42,
+      "dataset": "dte-exp001-baseline-seed-42.train.alpaca.jsonl",
+      "dataset_digest": "sha256:ba0a0f73f5e9806765a64c48602e656cb5a0b568fc3f03cf70722140f4e37563",
+      "config": "dte-exp001-baseline-seed-42.json",
+      "config_digest": "sha256:51e528c13e72b960317aa4e223f54c094f9536e4b6b2bb07d3cb4a25dbe36752",
+      "validation": "dte-exp001-validation.probe.alpaca.jsonl",
+      "validation_digest": "sha256:1a8594a3bce5b33e5992ad6a2c84701d5ccbb4ad75204846a899ed17b81f31ab",
+      "test": "dte-exp001-test.probe.alpaca.jsonl",
+      "test_digest": "sha256:db02abaa792ccc85faf66b365cf0b3a1d6b476f46cb10e38bad0cd6155dc9c23",
+      "expected_steps": 60,
+      "checkpoint_steps": [
+        12,
+        24,
+        36,
+        48,
+        60
+      ],
+      "status": "configured"
+    },
+    {
+      "run_id": "exp001-relation_balanced-seed-42",
+      "arm": "relation_balanced",
+      "seed": 42,
+      "dataset": "dte-exp001-relation_balanced-seed-42.train.alpaca.jsonl",
+      "dataset_digest": "sha256:7250a1f02e642f7a883af683203911023bc264b8e448d08d839414467241b5c2",
+      "config": "dte-exp001-relation_balanced-seed-42.json",
+      "config_digest": "sha256:34938bb4d95b275f31eebb7bc55e9e6c38ebf1a91e6f22349dd1954a78b00c93",
+      "validation": "dte-exp001-validation.probe.alpaca.jsonl",
+      "validation_digest": "sha256:1a8594a3bce5b33e5992ad6a2c84701d5ccbb4ad75204846a899ed17b81f31ab",
+      "test": "dte-exp001-test.probe.alpaca.jsonl",
+      "test_digest": "sha256:db02abaa792ccc85faf66b365cf0b3a1d6b476f46cb10e38bad0cd6155dc9c23",
+      "expected_steps": 60,
+      "checkpoint_steps": [
+        12,
+        24,
+        36,
+        48,
+        60
+      ],
+      "status": "configured"
+    },
+    {
+      "run_id": "exp001-baseline-seed-31415",
+      "arm": "baseline",
+      "seed": 31415,
+      "dataset": "dte-exp001-baseline-seed-31415.train.alpaca.jsonl",
+      "dataset_digest": "sha256:7b869fda2b403119ecdb1d71396912bd7b036576864d65f1dfe84186d2cef08c",
+      "config": "dte-exp001-baseline-seed-31415.json",
+      "config_digest": "sha256:f1f7a808968a2284ddee70231ec2eb1fa5572daa0d302aff3061da5d5484a2cc",
+      "validation": "dte-exp001-validation.probe.alpaca.jsonl",
+      "validation_digest": "sha256:1a8594a3bce5b33e5992ad6a2c84701d5ccbb4ad75204846a899ed17b81f31ab",
+      "test": "dte-exp001-test.probe.alpaca.jsonl",
+      "test_digest": "sha256:db02abaa792ccc85faf66b365cf0b3a1d6b476f46cb10e38bad0cd6155dc9c23",
+      "expected_steps": 60,
+      "checkpoint_steps": [
+        12,
+        24,
+        36,
+        48,
+        60
+      ],
+      "status": "configured"
+    },
+    {
+      "run_id": "exp001-relation_balanced-seed-31415",
+      "arm": "relation_balanced",
+      "seed": 31415,
+      "dataset": "dte-exp001-relation_balanced-seed-31415.train.alpaca.jsonl",
+      "dataset_digest": "sha256:10ce7d20c11502703051e4320cd20fcd20bdb5c0c957c539f935eeeb386245a0",
+      "config": "dte-exp001-relation_balanced-seed-31415.json",
+      "config_digest": "sha256:2261306ce2e5b8dcf42918f4c51987ad80f530fe18226f5159f241740388486b",
+      "validation": "dte-exp001-validation.probe.alpaca.jsonl",
+      "validation_digest": "sha256:1a8594a3bce5b33e5992ad6a2c84701d5ccbb4ad75204846a899ed17b81f31ab",
+      "test": "dte-exp001-test.probe.alpaca.jsonl",
+      "test_digest": "sha256:db02abaa792ccc85faf66b365cf0b3a1d6b476f46cb10e38bad0cd6155dc9c23",
+      "expected_steps": 60,
+      "checkpoint_steps": [
+        12,
+        24,
+        36,
+        48,
+        60
+      ],
+      "status": "configured"
+    }
+  ],
+  "blocking_before_start": [
+    "copy all datasets into the Studio datasets/uploads root and verify digests",
+    "validate all four payloads against live OpenAPI",
+    "verify runtime sampler order against each sampler manifest",
+    "obtain explicit confirmation before starting the four-run GPU matrix"
+  ],
+  "post_run": [
+    "run numerical/tokenizer/weight checkpoint gate per run",
+    "evaluate relation-group held-out losses and layer signatures",
+    "compare both seeds and arms under the preregistered promotion rule",
+    "do not promote from test-set performance"
+  ]
+}

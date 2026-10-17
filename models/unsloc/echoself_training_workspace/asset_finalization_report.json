@@ -1,0 +1,152 @@
+{
+  "schema": "https://schemas.deep-tree-echo.org/dte.asset-finalization/v1",
+  "source_dataset": {
+    "path": "/home/ubuntu/echoself_reference/echoself_training_complete.jsonl",
+    "digest": "sha256:701bc7107934b3019485a4017519a9b250fa9987989ef325879a0cfd9b816f73"
+  },
+  "variants": [
+    {
+      "variant": "stable",
+      "vocab_size": 8192,
+      "canonical_rows": 278,
+      "split_counts": {
+        "train": 222,
+        "validation": 34,
+        "test": 22
+      },
+      "model_path": "/home/ubuntu/echoself_training_workspace/models/echoself-stable-8192",
+      "model_artifact": {
+        "schema": "https://schemas.deep-tree-echo.org/dte.artifact/v1",
+        "digest": "sha256:b937c638a70c374e775525198ca2a159cf54279cc48e78f4af679125f0151488",
+        "kind": "model",
+        "media_type": "application/vnd.deep-tree-echo.directory+tree",
+        "bytes": 22774919,
+        "locations": [
+          "file:///home/ubuntu/echoself_training_workspace/models/echoself-stable-8192"
+        ],
+        "producer_run": "echoself-model-adaptation/1.0.0",
+        "parents": [],
+        "compatibility": {
+          "tokenizer_digest": "sha256:3dd8f5a82b43e4a0c3feccf519c0c94267ba3da8b3bf4ca1ebb101fdc363d493",
+          "vocab_size": 8192,
+          "grammar": "dte.cognitive-grammar/1.0.0",
+          "mode": "stable"
+        },
+        "extensions": {}
+      },
+      "tokenizer_path": "/home/ubuntu/echoself_training_workspace/tokenizers/stable-8192",
+      "tokenizer_artifact": {
+        "schema": "https://schemas.deep-tree-echo.org/dte.artifact/v1",
+        "digest": "sha256:5cfce01ee59d135cda9a937ff5af146888a2d242a0ca059cf91a3933da55de1e",
+        "kind": "tokenizer",
+        "media_type": "application/vnd.deep-tree-echo.directory+tree",
+        "bytes": 692985,
+        "locations": [
+          "file:///home/ubuntu/echoself_training_workspace/tokenizers/stable-8192"
+        ],
+        "producer_run": "echoself-tokenizer-training/1.0.0",
+        "parents": [],
+        "compatibility": {
+          "ordered_vocabulary_digest": "sha256:e1b098814de1fed47372a479239397f3e95d3b15b6b93fe089757109c86209e0",
+          "vocab_size": 8192,
+          "mode": "stable"
+        },
+        "extensions": {}
+      },
+      "corpus_path": "/home/ubuntu/echoself_training_workspace/corpora/stable",
+      "dataset_artifact": {
+        "schema": "https://schemas.deep-tree-echo.org/dte.artifact/v1",
+        "digest": "sha256:bf9e40cde0e117b84f2086e13f57205d92a39977f63036f6617283aba860228d",
+        "kind": "dataset",
+        "media_type": "application/vnd.deep-tree-echo.directory+tree",
+        "bytes": 7781215,
+        "locations": [
+          "file:///home/ubuntu/echoself_training_workspace/corpora/stable"
+        ],
+        "producer_run": "dte-corpus-compiler/1.0.0",
+        "parents": [
+          "sha256:701bc7107934b3019485a4017519a9b250fa9987989ef325879a0cfd9b816f73"
+        ],
+        "compatibility": {
+          "schema": "dte.training-example/v1",
+          "grammar": "dte.cognitive-grammar/1.0.0",
+          "tokenizer_digest": "sha256:3dd8f5a82b43e4a0c3feccf519c0c94267ba3da8b3bf4ca1ebb101fdc363d493",
+          "mode": "stable"
+        },
+        "extensions": {}
+      }
+    },
+    {
+      "variant": "experimental",
+      "vocab_size": 8204,
+      "canonical_rows": 278,
+      "split_counts": {
+        "train": 222,
+        "validation": 34,
+        "test": 22
+      },
+      "model_path": "/home/ubuntu/echoself_training_workspace/models/echoself-experimental-8204",
+      "model_artifact": {
+        "schema": "https://schemas.deep-tree-echo.org/dte.artifact/v1",
+        "digest": "sha256:7dcf8b599d375e787408c3b05b55b0f4572c80a143a2c56a0341f9448b084418",
+        "kind": "model",
+        "media_type": "application/vnd.deep-tree-echo.directory+tree",
+        "bytes": 22791200,
+        "locations": [
+          "file:///home/ubuntu/echoself_training_workspace/models/echoself-experimental-8204"
+        ],
+        "producer_run": "echoself-model-adaptation/1.0.0",
+        "parents": [],
+        "compatibility": {
+          "tokenizer_digest": "sha256:f6db1a177b0aef1c3878b355780cf49f4874bddde5ed2884491b3f886f247645",
+          "vocab_size": 8204,
+          "grammar": "dte.cognitive-grammar/1.0.0",
+          "mode": "experimental"
+        },
+        "extensions": {}
+      },
+      "tokenizer_path": "/home/ubuntu/echoself_training_workspace/tokenizers/experimental-8192",
+      "tokenizer_artifact": {
+        "schema": "https://schemas.deep-tree-echo.org/dte.artifact/v1",
+        "digest": "sha256:c2dab1948563ac7a8c6f66de14d25ff260b4b5f7e5100a0461822686ecbe4e16",
+        "kind": "tokenizer",
+        "media_type": "application/vnd.deep-tree-echo.directory+tree",
+        "bytes": 696972,
+        "locations": [
+          "file:///home/ubuntu/echoself_training_workspace/tokenizers/experimental-8192"
+        ],
+        "producer_run": "echoself-tokenizer-training/1.0.0",
+        "parents": [],
+        "compatibility": {
+          "ordered_vocabulary_digest": "sha256:a9593d302c2ff1ad3e2205fbd9f3fa717f8d2ea9fd8b23202a33eb366f27bb5b",
+          "vocab_size": 8204,
+          "mode": "experimental"
+        },
+        "extensions": {}
+      },
+      "corpus_path": "/home/ubuntu/echoself_training_workspace/corpora/experimental",
+      "dataset_artifact": {
+        "schema": "https://schemas.deep-tree-echo.org/dte.artifact/v1",
+        "digest": "sha256:e806724f074795f79c71a338db1f01c16d5203a0ae450399f90b7b6658e4dcb2",
+        "kind": "dataset",
+        "media_type": "application/vnd.deep-tree-echo.directory+tree",
+        "bytes": 8323965,
+        "locations": [
+          "file:///home/ubuntu/echoself_training_workspace/corpora/experimental"
+        ],
+        "producer_run": "dte-corpus-compiler/1.0.0",
+        "parents": [
+          "sha256:701bc7107934b3019485a4017519a9b250fa9987989ef325879a0cfd9b816f73"
+        ],
+        "compatibility": {
+          "schema": "dte.training-example/v1",
+          "grammar": "dte.cognitive-grammar/1.0.0",
+          "tokenizer_digest": "sha256:f6db1a177b0aef1c3878b355780cf49f4874bddde5ed2884491b3f886f247645",
+          "mode": "experimental"
+        },
+        "extensions": {}
+      }
+    }
+  ],
+  "capability_path": "/home/ubuntu/echoself_training_workspace/dte-capability.json"
+}

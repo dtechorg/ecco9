@@ -505,19 +505,27 @@ func (gi *GlobalIntegrator) Integrate(step int, embodied []*CognitiveStream, glo
 	return nil
 }
 
-// determineStabilizer determines which channel holds coherence at this step
-func (gi *GlobalIntegrator) determineStabilizer(step int) Stabilizer {
+// Switchgear is the 12-step interface between ecco9's own 3-phase flow and a
+// guest 3-phase subsystem. g2 (opponent) and g3 (narrative) are the two
+// coordination channels. When one shifts, the other holds. Steps 0, 4, 8 are
+// the synchronized reset (Both): the only beat where both may cross.
+func Switchgear(step int) Stabilizer {
+	if step < 0 {
+		step = 0
+	}
 	switch step % 12 {
 	case 1, 3, 5, 7, 9, 11:
-		// g2 holds while g3 shifts
 		return Stabilizer_OpponentProcess
 	case 2, 6, 10:
-		// g3 holds while g2 shifts
 		return Stabilizer_NarrativeProcess
 	case 0, 4, 8:
-		// Both shift (synchronized reset)
 		return Stabilizer_Both
 	default:
 		return Stabilizer_None
 	}
+}
+
+// determineStabilizer determines which channel holds coherence at this step
+func (gi *GlobalIntegrator) determineStabilizer(step int) Stabilizer {
+	return Switchgear(step)
 }

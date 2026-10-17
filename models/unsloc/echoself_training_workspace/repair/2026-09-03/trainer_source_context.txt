@@ -1,0 +1,261 @@
+TRAINER=C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py
+=== trainer.py lines 1400-1495 ===
+1400:                     r = lora_r,
+1401:                     target_modules = target_modules,
+1402:                     modules_to_save = modules_to_save,
+1403:                     lora_alpha = lora_alpha,
+1404:                     lora_dropout = lora_dropout,
+1405:                     bias = "none",
+1406:                     use_gradient_checkpointing = use_gradient_checkpointing,
+1407:                     random_state = 3407,
+1408:                     use_rslora = use_rslora,
+1409:                     use_dora = use_dora,
+1410:                     loftq_config = {"loftq_bits": 4, "loftq_iter": 1} if use_loftq else None,
+1411:                     task_type = None,
+1412:                 )
+1413: 
+1414:             elif self._audio_type == "snac":
+1415:                 logger.info(f"Audio model ({self._audio_type}) LoRA configuration:")
+1416:                 logger.info(f"  - Target modules: {target_modules}\n")
+1417: 
+1418:                 self.model = FastLanguageModel.get_peft_model(
+1419:                     self.model,
+1420:                     r = lora_r,
+1421:                     target_modules = target_modules,
+1422:                     modules_to_save = modules_to_save,
+1423:                     lora_alpha = lora_alpha,
+1424:                     lora_dropout = lora_dropout,
+1425:                     bias = "none",
+1426:                     use_gradient_checkpointing = use_gradient_checkpointing,
+1427:                     random_state = 3407,
+1428:                     use_rslora = use_rslora,
+1429:                     use_dora = use_dora,
+1430:                     loftq_config = {"loftq_bits": 4, "loftq_iter": 1} if use_loftq else None,
+1431:                 )
+1432: 
+1433:             elif self.is_vlm:
+1434:                 logger.info(f"Vision model LoRA configuration:")
+1435:                 logger.info(f"  - Finetune vision layers: {finetune_vision_layers}")
+1436:                 logger.info(f"  - Finetune language layers: {finetune_language_layers}")
+1437:                 logger.info(f"  - Finetune attention modules: {finetune_attention_modules}")
+1438:                 logger.info(f"  - Finetune MLP modules: {finetune_mlp_modules}\n")
+1439: 
+1440:                 self.model = FastVisionModel.get_peft_model(
+1441:                     self.model,
+1442:                     finetune_vision_layers = finetune_vision_layers,
+1443:                     finetune_language_layers = finetune_language_layers,
+1444:                     finetune_attention_modules = finetune_attention_modules,
+1445:                     finetune_mlp_modules = finetune_mlp_modules,
+1446:                     r = lora_r,
+1447:                     target_modules = target_modules,
+1448:                     lora_alpha = lora_alpha,
+1449:                     lora_dropout = lora_dropout,
+1450:                     bias = "none",
+1451:                     use_gradient_checkpointing = use_gradient_checkpointing,
+1452:                     random_state = 3407,
+1453:                     use_rslora = use_rslora,
+1454:                     use_dora = use_dora,
+1455:                     loftq_config = {"loftq_bits": 4, "loftq_iter": 1} if use_loftq else None,
+1456:                     modules_to_save = modules_to_save,
+1457:                 )
+1458:             else:
+1459:                 logger.info(f"Text model LoRA configuration:")
+1460:                 logger.info(f"  - Target modules: {target_modules}\n")
+1461:                 if modules_to_save:
+1462:                     logger.info(f"  - Modules to save: {modules_to_save}\n")
+1463: 
+1464:                 self.model = FastLanguageModel.get_peft_model(
+1465:                     self.model,
+1466:                     r = lora_r,
+1467:                     target_modules = target_modules,
+1468:                     lora_alpha = lora_alpha,
+1469:                     lora_dropout = lora_dropout,
+1470:                     bias = "none",
+1471:                     use_gradient_checkpointing = use_gradient_checkpointing,
+1472:                     random_state = 3407,
+1473:                     use_rslora = use_rslora,
+1474:                     use_dora = use_dora,
+1475:                     loftq_config = {"loftq_bits": 4, "loftq_iter": 1} if use_loftq else None,
+1476:                     modules_to_save = modules_to_save,
+1477:                 )
+1478: 
+1479:             if self.should_stop:
+1480:                 logger.info("Stopped during LoRA configuration\n")
+1481:                 return False
+1482: 
+1483:             self._update_progress(status_message = "LoRA adapters configured")
+1484:             logger.info("LoRA adapters configured successfully\n")
+1485:             return True
+1486: 
+1487:         except Exception as e:
+1488:             import traceback
+1489:             import sys
+1490: 
+1491:             error_details = (
+1492:                 f"{type(e).__name__}: {str(e)}" if str(e) else f"{type(e).__name__} (no message)"
+1493:             )
+1494:             full_traceback = traceback.format_exc()
+1495:             logger.error(f"Error preparing model: {error_details}")
+=== default.yaml ===
+# Default model training parameters
+# Used for models without specific configurations
+
+training:
+  max_seq_length: 2048
+  # num_epochs: 4
+  num_epochs: 0
+  learning_rate: 2e-4
+  batch_size: 2
+  gradient_accumulation_steps: 4
+  warmup_ratio: 0.1
+  max_steps: 30
+  save_steps: 30
+  weight_decay: 0.001
+  random_seed: 3407
+  packing: false
+  train_on_completions: true
+  gradient_checkpointing: "unsloth"
+  optim: "adamw_8bit"
+  lr_scheduler_type: "linear"
+
+lora:
+  lora_r: 16
+  lora_alpha: 16
+  lora_dropout: 0.0
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+  use_rslora: false
+  use_loftq: false
+  use_dora: false
+  finetune_vision_layers: true
+  finetune_language_layers: true
+  finetune_attention_modules: true
+  finetune_mlp_modules: true
+
+
+logging:
+  enable_wandb: false
+  wandb_project: "llm-finetuning"
+  enable_tensorboard: false
+  tensorboard_dir: "runs"
+  log_frequency: 10
+
+inference:
+  temperature: 0.7
+  top_p: 0.95
+  top_k: -1
+  min_p: 0.01
+
+=== backend log lines 3560-3665 ===
+3560: [1788370214010][stdout] {"timestamp": "2026-09-02T17:30:14.009104Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 10.02}
+3561: [1788370224084][stdout] {"timestamp": "2026-09-02T17:30:24.083525Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 22.77}
+3562: [1788370234167][stdout] {"timestamp": "2026-09-02T17:30:34.166865Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 10.94}
+3563: [1788370234774][stdout] {"timestamp": "2026-09-02T17:30:34.773584Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/hub/datasets/local", "status_code": 200, "process_time_ms": 12.04}
+3564: [1788370234786][stdout] {"timestamp": "2026-09-02T17:30:34.785870Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/models/list", "status_code": 200, "process_time_ms": 28.52}
+3565: [1788370235153][stdout] {"timestamp": "2026-09-02T17:30:35.152033Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/status", "status_code": 200, "process_time_ms": 394.7}
+3566: [1788370241966][stdout] {"timestamp": "2026-09-02T17:30:41.966010Z", "level": "info", "event": "request_completed", "method": "POST", "path": "/api/hub/datasets/upload", "status_code": 200, "process_time_ms": 217.54}
+3567: [1788370242016][stdout] {"timestamp": "2026-09-02T17:30:42.015184Z", "level": "info", "event": "Checking format for dataset: C:\\Users\\d\\.unsloth\\studio\\assets\\datasets\\uploads\\90fb3a153bcf44f8903c79adadbc7d1b_echoself-cognitive-stable.canonical.jsonl"}
+3568: [1788370242065][stdout] {"timestamp": "2026-09-02T17:30:42.063580Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/hub/datasets/local", "status_code": 200, "process_time_ms": 22.13}
+3569: [1788370242300][stdout] {"timestamp": "2026-09-02T17:30:42.299526Z", "level": "info", "event": "Cached dataset scan: roots=1 inspected=10 returned=0"}
+3570: [1788370242612][stdout] {"timestamp": "2026-09-02T17:30:42.611608Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/hub/datasets/cached", "status_code": 200, "process_time_ms": 562.26}
+3571: [1788370242619][stdout] {"timestamp": "2026-09-02T17:30:42.619153Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/models/list", "status_code": 200, "process_time_ms": 581.75}
+3572: [1788370242629][stdout] {"timestamp": "2026-09-02T17:30:42.629383Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/hub/hidden-models", "status_code": 200, "process_time_ms": 584.93}
+3573: [1788370242991][stdout] {"timestamp": "2026-09-02T17:30:42.990871Z", "level": "info", "event": "Format check result: requires_mapping=True, format=unknown, is_image=False"}
+3574: [1788370243009][stdout] {"timestamp": "2026-09-02T17:30:43.008017Z", "level": "info", "event": "request_completed", "method": "POST", "path": "/api/hub/datasets/check-format", "status_code": 200, "process_time_ms": 1002.26}
+3575: [1788370243153][stdout] {"timestamp": "2026-09-02T17:30:43.152971Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/hub/cached-gguf", "status_code": 200, "process_time_ms": 441.14}
+3576: [1788370243744][stdout] {"timestamp": "2026-09-02T17:30:43.743877Z", "level": "info", "event": "Cached model scan: inspected=10 skipped_gguf=4 skipped_no_weights=0 returned=4"}
+3577: [1788370243745][stdout] {"timestamp": "2026-09-02T17:30:43.744894Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/hub/cached-models", "status_code": 200, "process_time_ms": 1070.27}
+3578: [1788370244148][stdout] {"timestamp": "2026-09-02T17:30:44.147514Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/hub/local", "status_code": 200, "process_time_ms": 1459.45}
+3579: [1788370244202][stdout] {"timestamp": "2026-09-02T17:30:44.201938Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 10.07}
+3580: [1788370244460][stdout] {"timestamp": "2026-09-02T17:30:44.459646Z", "level": "info", "event": "Checking format for dataset: C:\\Users\\d\\.unsloth\\studio\\assets\\datasets\\uploads\\90fb3a153bcf44f8903c79adadbc7d1b_echoself-cognitive-stable.canonical.jsonl"}
+3581: [1788370244821][stdout] {"timestamp": "2026-09-02T17:30:44.821588Z", "level": "info", "event": "Format check result: requires_mapping=True, format=unknown, is_image=False"}
+3582: [1788370244827][stdout] {"timestamp": "2026-09-02T17:30:44.826613Z", "level": "info", "event": "request_completed", "method": "POST", "path": "/api/hub/datasets/check-format", "status_code": 200, "process_time_ms": 375.02}
+3583: [1788370251351][stdout] {"timestamp": "2026-09-02T17:30:51.350460Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/liveness", "status_code": 200, "process_time_ms": 1.22}
+3584: [1788370253697][stdout] {"timestamp": "2026-09-02T17:30:53.697463Z", "level": "info", "event": "Checking format for dataset: C:\\Users\\d\\.unsloth\\studio\\assets\\datasets\\uploads\\90fb3a153bcf44f8903c79adadbc7d1b_echoself-cognitive-stable.canonical.jsonl"}
+3585: [1788370254244][stdout] {"timestamp": "2026-09-02T17:30:54.244483Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 9.51}
+3586: [1788370254749][stdout] {"timestamp": "2026-09-02T17:30:54.748872Z", "level": "info", "event": "Format check result: requires_mapping=True, format=unknown, is_image=False"}
+3587: [1788370254753][stdout] {"timestamp": "2026-09-02T17:30:54.753345Z", "level": "info", "event": "request_completed", "method": "POST", "path": "/api/hub/datasets/check-format", "status_code": 200, "process_time_ms": 1064.17}
+3588: [1788370254861][stdout] {"timestamp": "2026-09-02T17:30:54.860071Z", "level": "info", "event": "request_completed", "method": "POST", "path": "/api/inference/transformers-upgrade-check", "status_code": 200, "process_time_ms": 64.61}
+3589: [1788370254913][stdout] {"timestamp": "2026-09-02T17:30:54.912713Z", "level": "info", "event": "request_completed", "method": "POST", "path": "/api/models/remote-code-scan", "status_code": 200, "process_time_ms": 25.81}
+3590: [1788370254938][stdout] {"timestamp": "2026-09-02T17:30:54.937611Z", "level": "info", "event": "Starting training job with model: C:\\m\\unsloc\\echoself_training_workspace\\models\\echoself-stable-8192"}
+3591: [1788370254940][stdout] {"timestamp": "2026-09-02T17:30:54.939651Z", "level": "info", "event": "Found local dataset file: C:\\Users\\d\\.unsloth\\studio\\assets\\datasets\\uploads\\90fb3a153bcf44f8903c79adadbc7d1b_echoself-cognitive-stable.canonical.jsonl"}
+3592: [1788370254968][stdout] {"timestamp": "2026-09-02T17:30:54.967310Z", "level": "info", "event": "video.unloaded"}
+3593: [1788370255301][stdout] {"timestamp": "2026-09-02T17:30:55.301365Z", "level": "info", "event": "Training subprocess started (pid=76504)"}
+3594: [1788370255344][stdout] {"timestamp": "2026-09-02T17:30:55.343450Z", "level": "info", "event": "request_completed", "method": "POST", "path": "/api/train/start", "status_code": 200, "process_time_ms": 416.69}
+3595: [1788370255570][stdout] {"timestamp": "2026-09-02T17:30:55.569436Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/train/runs/job_20260902_193054_3138d0c2", "status_code": 200, "process_time_ms": 89.61}
+3596: [1788370255970][stdout] {"timestamp": "2026-09-02T17:30:55.970283Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/train/runs", "status_code": 200, "process_time_ms": 482.2}
+3597: [1788370259324][stdout] {"timestamp": "2026-09-02T17:30:59.323598Z", "level": "info", "event": "Applied gpu_ids: CUDA_VISIBLE_DEVICES='0'"}
+3598: [1788370259380][stdout] Hardware detected: CUDA -- NVIDIA GeForce MX550
+3599: [1788370259380][stdout] {"timestamp": "2026-09-02T17:30:59.379784Z", "level": "info", "event": "Transformers tier default (5.5.0) selected for C:\\m\\unsloc\\echoself_training_workspace\\models\\echoself-stable-8192 (local config.json no match)"}
+3600: [1788370259381][stdout] {"timestamp": "2026-09-02T17:30:59.379784Z", "level": "info", "event": "Using default transformers (5.5.0) for C:\\m\\unsloc\\echoself_training_workspace\\models\\echoself-stable-8192"}
+3601: [1788370259453][stdout] {"timestamp": "2026-09-02T17:30:59.452474Z", "level": "info", "event": "Loaded default model defaults from C:\\Users\\d\\.unsloth\\studio\\unsloth_studio\\Lib\\site-packages\\studio\\backend\\assets\\configs\\model_defaults\\default.yaml"}
+3602: [1788370262070][stdout] {"timestamp": "2026-09-02T17:31:02.070245Z", "level": "info", "event": "causal-conv1d requirement resolved from model architecture: False"}
+3603: [1788370262071][stdout] {"timestamp": "2026-09-02T17:31:02.071277Z", "level": "info", "event": "Installed fast-path hook on is_flash_linear_attention_available (rebound 0 modules)"}
+3604: [1788370262233][stdout] {"timestamp": "2026-09-02T17:31:02.232692Z", "level": "info", "event": "Triton available \u2014 torch.compile enabled"}
+3605: [1788370264324][stdout] {"timestamp": "2026-09-02T17:31:04.324087Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 10.3}
+3606: [1788370266209][stdout] {"timestamp": "2026-09-02T17:31:06.208090Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/train/runs", "status_code": 200, "process_time_ms": 217.65}
+3607: [1788370267294][stderr] W0902 19:31:07.291000 76504 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+3608: [1788370274413][stdout] {"timestamp": "2026-09-02T17:31:14.412517Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 12.97}
+3609: [1788370276603][stdout] {"timestamp": "2026-09-02T17:31:16.602390Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/train/runs", "status_code": 200, "process_time_ms": 614.72}
+3610: [1788370281215][stdout] 🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning.
+3611: [1788370281215][stdout] 🦥 Unsloth Zoo will now patch everything to make training faster!
+3612: [1788370281215][stdout] {"timestamp": "2026-09-02T17:31:21.215466Z", "level": "info", "event": "Subprocess loaded transformers 5.5.0"}
+3613: [1788370281244][stdout] {"timestamp": "2026-09-02T17:31:21.243626Z", "level": "info", "event": "Transformers tier default (5.5.0) selected for C:/m/unsloc/echoself_training_workspace/models/echoself-stable-8192 (local config.json no match)"}
+3614: [1788370281244][stdout] {"timestamp": "2026-09-02T17:31:21.243626Z", "level": "info", "event": "pre_detect: audio_type=None, is_audio=False, is_audio_vlm=False, is_vlm=False"}
+3615: [1788370281318][stdout] {"timestamp": "2026-09-02T17:31:21.317241Z", "level": "info", "event": "Pre-loaded tokenizer for C:\\m\\unsloc\\echoself_training_workspace\\models\\echoself-stable-8192"}
+3616: [1788370281319][stdout] {"timestamp": "2026-09-02T17:31:21.319308Z", "level": "info", "event": "torchcodec is unusable; decoding dataset audio with soundfile"}
+3617: [1788370282995][stdout] {"timestamp": "2026-09-02T17:31:22.994150Z", "level": "info", "event": "Loaded 278 samples from local files\n"}
+3618: [1788370282995][stdout] {"timestamp": "2026-09-02T17:31:22.994150Z", "level": "info", "event": "[DEBUG] Dataset cache_files: [{'filename': 'C:\\\\Users\\\\d\\\\.cache\\\\huggingface\\\\datasets\\\\json\\\\default-79057e271b2bef8f\\\\0.0.0\\\\4d80ec5faec344ea842e25017a662668bf00c8eec2b59a13536060e6e7492b91\\\\json-train.arrow'}]\n"}
+3619: [1788370282995][stdout] {"timestamp": "2026-09-02T17:31:22.995197Z", "level": "info", "event": "Cpt mode: bypassing chat template, using raw text\n"}
+3620: [1788370283430][stdout] {"timestamp": "2026-09-02T17:31:23.429484Z", "level": "warning", "event": "Cpt: dataset has 4 string columns (['schema', 'id', 'serialization', 'split']); auto-selecting 'schema' as the training text. Rename the intended column to 'text' to override."}
+3621: [1788370283430][stdout] {"timestamp": "2026-09-02T17:31:23.429484Z", "level": "info", "event": "Cpt: renaming column 'schema' -> 'text' for the train split\n"}
+3622: [1788370283431][stdout] {"timestamp": "2026-09-02T17:31:23.430484Z", "level": "info", "event": "Raw-text dataset ready (278 samples)\n"}
+3623: [1788370283447][stdout] {"timestamp": "2026-09-02T17:31:23.446281Z", "level": "info", "event": "\nClearing GPU memory before training..."}
+3624: [1788370283773][stdout] {"timestamp": "2026-09-02T17:31:23.772666Z", "level": "info", "event": "Cleaning unsloth compiled cache (preserving ['Unsloth*Trainer.py']): C:\\Users\\d\\.unsloth\\studio\\compiled_cache"}
+3625: [1788370283791][stdout] {"timestamp": "2026-09-02T17:31:23.790886Z", "level": "info", "event": "Audio type: None, is_audio: False, is_audio_vlm: False"}
+3626: [1788370283792][stdout] {"timestamp": "2026-09-02T17:31:23.791786Z", "level": "info", "event": "Dataset has images: False, audio: False"}
+3627: [1788370283792][stdout] {"timestamp": "2026-09-02T17:31:23.791786Z", "level": "info", "event": "Using VLM path: False"}
+3628: [1788370283793][stdout] {"timestamp": "2026-09-02T17:31:23.791786Z", "level": "info", "event": "\nLoading text model: C:\\m\\unsloc\\echoself_training_workspace\\models\\echoself-stable-8192"}
+3629: [1788370283793][stdout] {"timestamp": "2026-09-02T17:31:23.791786Z", "level": "info", "event": "Using device_map='sequential' (1 GPU(s) visible)"}
+3630: [1788370284499][stdout] {"timestamp": "2026-09-02T17:31:24.498336Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 12.68}
+3631: [1788370288124][stdout] ==((====))==  Unsloth 2026.8.22: Fast Gpt2 patching. Transformers: 5.5.0.
+3632: [1788370288124][stdout]    \\   /|    NVIDIA GeForce MX550. Num GPUs = 1. Max memory: 2.0 GB. Platform: Windows.
+3633: [1788370288125][stdout] O^O/ \_/ \    Torch: 2.10.0+cu130. CUDA: 7.5. CUDA Toolkit: 13.0. Triton: 3.6.0
+3634: [1788370288125][stdout] \        /    Bfloat16 = FALSE. FA [Xformers = 0.0.34. FA2 = False]
+3635: [1788370288125][stdout]  "-____-"     Free license: http://github.com/unslothai/unsloth
+3636: [1788370288125][stdout] Unsloth: Fast downloading is enabled - ignore downloading bars which are red colored!
+3637: [1788370288125][stdout] Unsloth: QLoRA and full finetuning all not selected. Switching to 16bit LoRA.
+3638: [1788370288125][stdout] {"timestamp": "2026-09-02T17:31:28.123666Z", "level": "info", "event": "Loaded text model"}
+3639: [1788370288126][stdout] {"timestamp": "2026-09-02T17:31:28.124676Z", "level": "info", "event": "Model loaded successfully"}
+3640: [1788370288126][stdout] {"timestamp": "2026-09-02T17:31:28.124676Z", "level": "info", "event": "Configuring LoRA adapters (r=128, alpha=32)...\n"}
+3641: [1788370288126][stdout] {"timestamp": "2026-09-02T17:31:28.125677Z", "level": "info", "event": "Gradient checkpointing: unsloth (type: str)\n"}
+3642: [1788370288126][stdout] {"timestamp": "2026-09-02T17:31:28.125677Z", "level": "info", "event": "Text model LoRA configuration:"}
+3643: [1788370288126][stdout] {"timestamp": "2026-09-02T17:31:28.125677Z", "level": "info", "event": "  - Target modules: ['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj']\n"}
+3644: [1788370288127][stdout] {"timestamp": "2026-09-02T17:31:28.126682Z", "level": "info", "event": "  - Modules to save: ['embed_tokens', 'lm_head']\n"}
+3645: [1788370288251][stdout] Unsloth: Explicit target_modules are constrained by the finetune_(vision|language|attention|mlp) filters; adapters attach only where both select.
+3646: [1788370288252][stdout] {"timestamp": "2026-09-02T17:31:28.251552Z", "level": "error", "event": "Error preparing model: RuntimeError: Unsloth: No layers to finetune? You most likely specified target_modules = ['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj'] incorrectly!"}
+3647: [1788370288253][stdout] {"timestamp": "2026-09-02T17:31:28.251552Z", "level": "error", "event": "Full traceback:\nTraceback (most recent call last):\n  File \"C:\\Users\\d\\.unsloth\\studio\\unsloth_studio\\Lib\\site-packages\\studio\\backend\\core\\training\\trainer.py\", line 1464, in prepare_model_for_training\n    self.model = FastLanguageModel.get_peft_model(\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\d\\.unsloth\\studio\\unsloth_studio\\Lib\\site-packages\\unsloth_zoo\\temporary_patches\\moe_grouped_modulelist.py\", line 382, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\d\\.unsloth\\studio\\unsloth_studio\\Lib\\site-packages\\unsloth\\models\\llama.py\", line 3201, in get_peft_model\n    return FastBaseModel.get_peft_model(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\d\\.unsloth\\studio\\unsloth_studio\\Lib\\site-packages\\unsloth_zoo\\temporary_patches\\moe_grouped_modulelist.py\", line 382, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\d\\.unsloth\\studio\\unsloth_studio\\Lib\\site-packages\\unsloth\\models\\vision.py\", line 2120, in get_peft_model\n    target_modules = get_peft_regex(\n                     ^^^^^^^^^^^^^^^\n  File \"C:\\Users\\d\\.unsloth\\studio\\unsloth_studio\\Lib\\site-packages\\unsloth_zoo\\peft_utils.py\", line 251, in get_peft_regex\n    raise RuntimeError(\nRuntimeError: Unsloth: No layers to finetune? You most likely specified target_modules = ['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj'] incorrectly!\n"}
+3648: [1788370288255][stdout] {"timestamp": "2026-09-02T17:31:28.251552Z", "level": "info", "event": "\n[ERROR] Error preparing model: RuntimeError: Unsloth: No layers to finetune? You most likely specified target_modules = ['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj'] incorrectly!"}
+3649: [1788370288255][stdout] {"timestamp": "2026-09-02T17:31:28.251552Z", "level": "info", "event": "[ERROR] Full traceback:\nTraceback (most recent call last):\n  File \"C:\\Users\\d\\.unsloth\\studio\\unsloth_studio\\Lib\\site-packages\\studio\\backend\\core\\training\\trainer.py\", line 1464, in prepare_model_for_training\n    self.model = FastLanguageModel.get_peft_model(\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\d\\.unsloth\\studio\\unsloth_studio\\Lib\\site-packages\\unsloth_zoo\\temporary_patches\\moe_grouped_modulelist.py\", line 382, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\d\\.unsloth\\studio\\unsloth_studio\\Lib\\site-packages\\unsloth\\models\\llama.py\", line 3201, in get_peft_model\n    return FastBaseModel.get_peft_model(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\d\\.unsloth\\studio\\unsloth_studio\\Lib\\site-packages\\unsloth_zoo\\temporary_patches\\moe_grouped_modulelist.py\", line 382, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\d\\.unsloth\\studio\\unsloth_studio\\Lib\\site-packages\\unsloth\\models\\vision.py\", line 2120, in get_peft_model\n    target_modules = get_peft_regex(\n                     ^^^^^^^^^^^^^^^\n  File \"C:\\Users\\d\\.unsloth\\studio\\unsloth_studio\\Lib\\site-packages\\unsloth_zoo\\peft_utils.py\", line 251, in get_peft_regex\n    raise RuntimeError(\nRuntimeError: Unsloth: No layers to finetune? You most likely specified target_modules = ['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj'] incorrectly!\n"}
+3650: [1788370288255][stdout] {"timestamp": "2026-09-02T17:31:28.254044Z", "level": "error", "event": "Training error: RuntimeError: Unsloth: No layers to finetune? You most likely specified target_modules = ['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj'] incorrectly!"}
+3651: [1788370288667][stdout] {"timestamp": "2026-09-02T17:31:28.667202Z", "level": "info", "event": "request_completed", "method": "POST", "path": "/api/train/progress", "status_code": 200, "process_time_ms": 32258.38}
+3652: [1788370291169][stdout] {"timestamp": "2026-09-02T17:31:31.168767Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/train/runs", "status_code": 200, "process_time_ms": 174.06}
+3653: [1788370294561][stdout] {"timestamp": "2026-09-02T17:31:34.560195Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 12.41}
+3654: [1788370304638][stdout] {"timestamp": "2026-09-02T17:31:44.637899Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 15.07}
+3655: [1788370311464][stdout] {"timestamp": "2026-09-02T17:31:51.463740Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/liveness", "status_code": 200, "process_time_ms": 3.19}
+3656: [1788370314868][stdout] {"timestamp": "2026-09-02T17:31:54.868547Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 24.82}
+3657: [1788370324967][stdout] {"timestamp": "2026-09-02T17:32:04.967199Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 19.38}
+3658: [1788370335056][stdout] {"timestamp": "2026-09-02T17:32:15.055411Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 27.76}
+3659: [1788370345197][stdout] {"timestamp": "2026-09-02T17:32:25.197014Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 25.09}
+3660: [1788370355319][stdout] {"timestamp": "2026-09-02T17:32:35.318551Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 28.12}
+3661: [1788370365436][stdout] {"timestamp": "2026-09-02T17:32:45.435697Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 19.61}
+3662: [1788370371631][stdout] {"timestamp": "2026-09-02T17:32:51.630654Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/liveness", "status_code": 200, "process_time_ms": 2.64}
+3663: [1788370375520][stdout] {"timestamp": "2026-09-02T17:32:55.520462Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 24.89}
+3664: [1788370385625][stdout] {"timestamp": "2026-09-02T17:33:05.624693Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 30.7}
+3665: [1788370395716][stdout] {"timestamp": "2026-09-02T17:33:15.716197Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 11.96}

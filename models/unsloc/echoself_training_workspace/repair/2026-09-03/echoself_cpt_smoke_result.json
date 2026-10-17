@@ -1,0 +1,61 @@
+{
+  "schema": "echoself.cpt-smoke.v1",
+  "started_at": "2026-09-03T04:26:14.628584+00:00",
+  "model": "C:\\m\\unsloc\\echoself_training_workspace\\models\\echoself-stable-8192",
+  "dataset": "C:\\m\\unsloc\\echoself_training_workspace\\data\\echoself-cognitive-stable.cpt-text.jsonl",
+  "target_modules": [
+    "c_attn",
+    "c_proj",
+    "c_fc"
+  ],
+  "max_seq_length": 128,
+  "max_steps": 1,
+  "status": "passed",
+  "runtime": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "torch": "2.10.0+cu130",
+    "cuda_available": true,
+    "cuda_device_count": 1,
+    "cuda_device": "NVIDIA GeForce MX550",
+    "cuda_capability": [
+      7,
+      5
+    ],
+    "vram_total_bytes": 2147221504,
+    "vram_free_before_bytes": 1600228352
+  },
+  "tokenizer": {
+    "pad_token": "<|pad|>",
+    "pad_token_id": 0,
+    "eos_token": "<|echo_end|>",
+    "eos_token_id": 3,
+    "vocab_size": 8192
+  },
+  "adapter_backend": "peft-native-gpt2",
+  "parameters": {
+    "total": 5584384,
+    "trainable": 65536,
+    "trainable_percent": 1.173558265334189
+  },
+  "dataset_info": {
+    "rows_used": 8,
+    "columns": [
+      "text"
+    ],
+    "first_text_chars": 1442,
+    "has_echo_begin": true,
+    "has_echo_end": true
+  },
+  "metrics": {
+    "train_runtime": 33.1297,
+    "train_samples_per_second": 0.03,
+    "train_steps_per_second": 0.03,
+    "total_flos": 2476867584.0,
+    "train_loss": 9.065631866455078,
+    "epoch": 0.125
+  },
+  "loss": 9.065631866455078,
+  "vram_free_after_bytes": 1558285312,
+  "elapsed_seconds": 89.875,
+  "completed_at": "2026-09-03T04:27:44.509580+00:00"
+}

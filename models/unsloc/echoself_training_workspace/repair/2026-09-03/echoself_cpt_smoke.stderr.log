@@ -1,0 +1,15 @@
+Skipping import of cpp extensions due to incompatible torch version. Please upgrade to torch >= 2.11.0 (found 2.10.0+cu130).
+W0903 06:26:37.870000 45532 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\unsloth\__init__.py:1531: UserWarning: WARNING: Unsloth should be imported before [transformers, peft] to ensure all optimizations are applied. Your code may run slower or encounter memory issues without these optimizations.
+
+Please restructure your imports with 'import unsloth' at the top of your file.
+  from ._gpu_init import *
+Loading weights:   0%|          | 0/52 [00:00<?, ?it/s]Loading weights: 100%|██████████| 52/52 [00:00<00:00, 1438.18it/s]
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 278 examples [00:00, 8274.79 examples/s]
+Unsloth: Tokenizing ["text"]:   0%|          | 0/8 [00:00<?, ? examples/s]Unsloth: Tokenizing ["text"]: 100%|██████████| 8/8 [00:00<00:00, 174.10 examples/s]
+==((====))==  Unsloth - 2x faster free finetuning | Num GPUs used = 1
+   \\   /|    Num examples = 8 | Num Epochs = 1 | Total steps = 1
+O^O/ \_/ \    Batch size per device = 1 | Gradient accumulation steps = 1
+\        /    Data Parallel GPUs = 1 | Total batch size (1 x 1 x 1) = 1
+ "-____-"     Trainable parameters = 65,536 of 5,584,384 (1.17% trained)
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:33<00:00, 33.10s/it]                                             100%|██████████| 1/1 [00:33<00:00, 33.10s/it]                                             100%|██████████| 1/1 [00:33<00:00, 33.10s/it]100%|██████████| 1/1 [00:33<00:00, 33.13s/it]

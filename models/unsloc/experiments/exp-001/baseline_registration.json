@@ -1,0 +1,169 @@
+{
+  "schema": "https://schemas.deep-tree-echo.org/dte.exp001-baseline-registration/v1",
+  "experiment_id": "exp-001-relation-balanced-curriculum",
+  "status": "registered",
+  "relations": {
+    "relation:honesty-balances-curiosity": {
+      "schema": "https://schemas.deep-tree-echo.org/dte.identity-relation/v1",
+      "id": "relation:honesty-balances-curiosity",
+      "namespace": "stable",
+      "source": "value:epistemic-honesty",
+      "target": "trait:curiosity",
+      "relation_type": "balances",
+      "polarity": 1.0,
+      "base_strength": 0.9,
+      "confidence": 0.9,
+      "evidence_diversity": 0.6,
+      "context": [
+        {
+          "dimension": "evidence_strength",
+          "operator": "lt",
+          "value": 0.5
+        }
+      ],
+      "evidence_ids": [
+        "evidence:identity-invariants:epistemic-separation"
+      ],
+      "contradiction_ids": [],
+      "status": "stable",
+      "provenance": {
+        "source_id": "identity-invariants",
+        "source_digest": "sha256:308d22fd09d589b438e36105400b6f9664103aa2cf461c494ccb7dbbd236a985",
+        "derivation": "identity-compiler/1.0.0",
+        "parents": []
+      },
+      "extensions": {}
+    },
+    "relation:semantic-supports-precision": {
+      "schema": "https://schemas.deep-tree-echo.org/dte.identity-relation/v1",
+      "id": "relation:semantic-supports-precision",
+      "namespace": "stable",
+      "source": "memory:semantic",
+      "target": "trait:precision",
+      "relation_type": "supports",
+      "polarity": 1.0,
+      "base_strength": 0.8,
+      "confidence": 0.7,
+      "evidence_diversity": 0.4,
+      "context": [
+        {
+          "dimension": "task_type",
+          "operator": "in",
+          "value": [
+            "technical",
+            "analytical",
+            "explanatory"
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "evidence:authentic-conversations:technical"
+      ],
+      "contradiction_ids": [
+        "evidence:error:overconfident-detail"
+      ],
+      "status": "stable",
+      "provenance": {
+        "source_id": "cogpy/deltecho-chat",
+        "derivation": "identity-compiler/1.0.0",
+        "repository": "cogpy/deltecho-chat",
+        "parents": []
+      },
+      "extensions": {}
+    }
+  },
+  "model": {
+    "model_type": "gpt2",
+    "n_layer": 4,
+    "n_head": 4,
+    "n_embd": 256,
+    "n_positions": 1024,
+    "vocab_size": 8192,
+    "pad_token_id": 0,
+    "bos_token_id": 2,
+    "eos_token_id": 3,
+    "tokenizer_model_max_length": 1024
+  },
+  "corpus": {
+    "canonical_rows": 278,
+    "split_rows": {
+      "train": 222,
+      "validation": 34,
+      "test": 22
+    },
+    "canonical_ids_unique": true,
+    "alpaca_fields_strict": true
+  },
+  "fixed_variables": [
+    "model-architecture:gpt2-4x256",
+    "tokenizer:echoself-stable-8192",
+    "context-length:1024",
+    "optimizer:adamw-torch",
+    "learning-rate:1e-5",
+    "effective-batch:4",
+    "max-steps:60",
+    "evaluation-cadence:12",
+    "checkpoint-cadence:12",
+    "train-validation-test-lineage-split",
+    "decoding-configuration:greedy-and-registered-sampling"
+  ],
+  "budget": {
+    "max_steps": 60,
+    "max_wall_seconds": 1800,
+    "max_vram_gb": 4.0
+  },
+  "seeds": [
+    42,
+    31415
+  ],
+  "artifacts": {
+    "contract_schema": {
+      "path": "/home/ubuntu/dte_identity_architecture/schemas/dte-identity-contracts.v1.schema.json",
+      "digest": "sha256:34a69c5ff3366e6515b7d5e742c0e676c03e130b043216dc8d5899505a556868"
+    },
+    "identity_graph": {
+      "path": "/home/ubuntu/dte_identity_architecture/schemas/echoself-identity-graph.v1.example.json",
+      "digest": "sha256:11c39fba464614c65cce5e28ed92cff2d712f2254784bf89f1dea05ee4898d18"
+    },
+    "experiment": {
+      "path": "/home/ubuntu/dte_identity_architecture/experiments/exp-001-relation-balanced-curriculum.json",
+      "digest": "sha256:494581c7204fc9b0805801a0ce7b355cca1bc218933fd8e52fff4c9aac6967d6"
+    },
+    "model_weights": {
+      "path": "/home/ubuntu/echoself_training_workspace/models/echoself-stable-8192/model.safetensors",
+      "digest": "sha256:3eb042ff5772293b10e20885642ff0877e63b82a92cfb2edfe5f1db1974cb6eb"
+    },
+    "tokenizer": {
+      "path": "/home/ubuntu/echoself_training_workspace/models/echoself-stable-8192/tokenizer.json",
+      "digest": "sha256:3dd8f5a82b43e4a0c3feccf519c0c94267ba3da8b3bf4ca1ebb101fdc363d493"
+    },
+    "canonical_corpus": {
+      "path": "/home/ubuntu/echoself_training_workspace/corpora/stable/echoself-cognitive-stable.canonical.jsonl",
+      "digest": "sha256:c908fb7578378a197d22e2b868a05951ae03b76535d05663ca8afd668459768c"
+    },
+    "splits": {
+      "train": {
+        "path": "/home/ubuntu/echoself_training_workspace/corpora/stable/echoself-cognitive-stable.train.alpaca.jsonl",
+        "digest": "sha256:d781b6ab0d745d87dae44e46b42b5f1c1e5a40e21e6fc56e80b88a2d05093837",
+        "rows": 222
+      },
+      "validation": {
+        "path": "/home/ubuntu/echoself_training_workspace/corpora/stable/echoself-cognitive-stable.validation.alpaca.jsonl",
+        "digest": "sha256:fcd37f6171c61b477d44e5e5da824cccf9ed371bdf3b7d484951cf1bf5c3527e",
+        "rows": 34
+      },
+      "test": {
+        "path": "/home/ubuntu/echoself_training_workspace/corpora/stable/echoself-cognitive-stable.test.alpaca.jsonl",
+        "digest": "sha256:f4fc5bef8c014dac3e5afb289b3cb7044fe8c3b115c6ff90f26055297d336b2a",
+        "rows": 22
+      }
+    }
+  },
+  "validation": {
+    "relation_ids_resolve": true,
+    "stable_relations_only": true,
+    "model_tokenizer_compatible": true,
+    "split_counts_match": true,
+    "ready_for_curriculum_compilation": true
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "requested_vocab_size": 8192,
+  "actual_stable_vocab_size": 8192,
+  "actual_experimental_vocab_size": 8204,
+  "stable_directory": "/home/ubuntu/echoself_tokenizers/stable-8192",
+  "experimental_directory": "/home/ubuntu/echoself_tokenizers/experimental-8192",
+  "stable_heldout": {
+    "rows": 56,
+    "total_characters": 257638,
+    "total_utf8_bytes": 258782,
+    "total_tokens": 60247,
+    "characters_per_token": 4.276362308496688,
+    "bytes_per_token": 4.295350805849254,
+    "tokens_per_episode": {
+      "mean": 1075.8392857142858,
+      "median": 1042.5,
+      "p95": 2492.5,
+      "max": 2959
+    },
+    "unknown_token_count": 0,
+    "roundtrip_failures": 0,
+    "special_tokens_single_id": true,
+    "invalid_special_tokens": [],
+    "embedding_parameters": 2097152,
+    "embedding_mebibytes_fp32": 8.0,
+    "embedding_mebibytes_fp16": 4.0
+  },
+  "experimental_before_extension": {
+    "rows": 56,
+    "total_characters": 274604,
+    "total_utf8_bytes": 275748,
+    "total_tokens": 64748,
+    "characters_per_token": 4.241119416815963,
+    "bytes_per_token": 4.258787916229073,
+    "tokens_per_episode": {
+      "mean": 1156.2142857142858,
+      "median": 1131.0,
+      "p95": 2563.0,
+      "max": 3055
+    },
+    "unknown_token_count": 0,
+    "roundtrip_failures": 0,
+    "special_tokens_single_id": true,
+    "invalid_special_tokens": [],
+    "embedding_parameters": 2097152,
+    "embedding_mebibytes_fp32": 8.0,
+    "embedding_mebibytes_fp16": 4.0
+  },
+  "experimental_after_extension": {
+    "rows": 56,
+    "total_characters": 274604,
+    "total_utf8_bytes": 275748,
+    "total_tokens": 62664,
+    "characters_per_token": 4.382165198519086,
+    "bytes_per_token": 4.400421294523171,
+    "tokens_per_episode": {
+      "mean": 1119.0,
+      "median": 1090.5,
+      "p95": 2523.25,
+      "max": 3015
+    },
+    "unknown_token_count": 0,
+    "roundtrip_failures": 0,
+    "special_tokens_single_id": true,
+    "invalid_special_tokens": [],
+    "embedding_parameters": 2100224,
+    "embedding_mebibytes_fp32": 8.01171875,
+    "embedding_mebibytes_fp16": 4.005859375
+  },
+  "stable_ids_preserved": true
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "https://schemas.deep-tree-echo.org/dte.capability/v1",
+  "component": "echoself-local-training-workspace",
+  "version": "1.0.0",
+  "provides": [
+    "dte.training-example/v1",
+    "dte.training-run/v1",
+    "dte.artifact/v1",
+    "dte.tokenizer/v1",
+    "echoself.manifest/v1"
+  ],
+  "consumes": [
+    "dte.persona/v1",
+    "dte.memory/v1",
+    "dte.affect/v1",
+    "dte.rl-trajectory/v1"
+  ],
+  "transports": [
+    "file",
+    "http"
+  ],
+  "artifacts": [
+    "sha256:b937c638a70c374e775525198ca2a159cf54279cc48e78f4af679125f0151488",
+    "sha256:7dcf8b599d375e787408c3b05b55b0f4572c80a143a2c56a0341f9448b084418",
+    "sha256:5cfce01ee59d135cda9a937ff5af146888a2d242a0ca059cf91a3933da55de1e",
+    "sha256:c2dab1948563ac7a8c6f66de14d25ff260b4b5f7e5100a0461822686ecbe4e16",
+    "sha256:bf9e40cde0e117b84f2086e13f57205d92a39977f63036f6617283aba860228d",
+    "sha256:e806724f074795f79c71a338db1f01c16d5203a0ae450399f90b7b6658e4dcb2"
+  ],
+  "deployment_targets": [
+    "Windows Unsloth Studio",
+    "Hugging Face Transformers",
+    "NanEcho/nanoGPT adapter"
+  ],
+  "owner": "Deep Tree Echo",
+  "lifecycle": "experimental",
+  "extensions": {
+    "platform_contract": "dte.platform/v1"
+  }
+}

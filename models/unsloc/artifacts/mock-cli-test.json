@@ -1,0 +1,88 @@
+{
+  "started_at": "2026-09-02T11:26:34.966275+00:00",
+  "base_url": "http://127.0.0.1:18088",
+  "checks": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 31,
+      "body_preview": "{\n  \"status\": \"healthy\",\n  \"mock\": true,\n  \"platform\": \"windows\"\n}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/status",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 1,
+      "body_preview": "{\n  \"initialized\": true,\n  \"default_username\": \"demo\",\n  \"requires_password_change\": false\n}"
+    },
+    {
+      "method": "GET",
+      "path": "/openapi.json",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 1,
+      "body_preview": "{\n  \"openapi\": \"3.1.0\",\n  \"info\": {\n    \"title\": \"Mock Unsloth Studio API\",\n    \"version\": \"test-1.0\"\n  },\n  \"servers\": [\n    {\n      \"url\": \"http://127.0.0.1:18088\"\n    }\n  ],\n  \"paths\": {\n    \"/api/health\": {\n      \"get\": {\n        \"summary\": \"Health check\",\n        \"tags\": [\n          \"system\"\n        ],\n        \"responses\": {\n          \"200\": {\n            \"description\": \"OK\"\n          }\n        }\n      }\n    },\n    \"/api/auth/status\": {\n      \"get\": {\n        \"summary\": \"Authentication stat..."
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 1,
+      "body_preview": "<sensitive response omitted>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/inference/status",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 1,
+      "body_preview": "{\n  \"loaded\": true,\n  \"model\": \"demo-model\",\n  \"backend\": \"mock\"\n}"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 1,
+      "body_preview": "{\n  \"object\": \"list\",\n  \"data\": [\n    {\n      \"id\": \"demo-model\",\n      \"object\": \"model\"\n    }\n  ]\n}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/train/hardware",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 1,
+      "body_preview": "{\n  \"device\": \"Mock GPU\",\n  \"vram_gb\": 8,\n  \"cuda\": true\n}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/datasets/local",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 1,
+      "body_preview": "{\n  \"datasets\": [\n    {\n      \"name\": \"demo-dataset\",\n      \"rows\": 3\n    }\n  ]\n}"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 1,
+      "body_preview": "{\n  \"id\": \"chatcmpl-mock-001\",\n  \"object\": \"chat.completion\",\n  \"model\": \"demo-model\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"This is a mock Unsloth response to: Explain in three short points why local model inference can be useful.\"\n      },\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 8,\n    \"completion_tokens\": 12,\n    \"total_tokens\": 20\n  }\n}"
+    }
+  ],
+  "schema_operation_count": 10,
+  "discovered_models": [
+    "demo-model"
+  ],
+  "chat": {
+    "model": "demo-model",
+    "prompt": "Explain in three short points why local model inference can be useful.",
+    "answer": "This is a mock Unsloth response to: Explain in three short points why local model inference can be useful."
+  },
+  "completed_at": "2026-09-02T11:26:35.004787+00:00"
+}

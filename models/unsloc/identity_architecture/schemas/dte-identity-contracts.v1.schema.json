@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.deep-tree-echo.org/dte-identity-contracts/v1",
+  "title": "Deep Tree Echo Identity-as-Architecture Contract Family v1",
+  "oneOf": [
+    { "$ref": "#/$defs/IdentityNode" },
+    { "$ref": "#/$defs/IdentityRelation" },
+    { "$ref": "#/$defs/TraitEvidence" },
+    { "$ref": "#/$defs/CharacterSignature" },
+    { "$ref": "#/$defs/IdentityGraph" },
+    { "$ref": "#/$defs/CurriculumUnit" },
+    { "$ref": "#/$defs/ArchitectureExperiment" }
+  ],
+  "$defs": {
+    "Identifier": { "type": "string", "minLength": 1, "maxLength": 512 },
+    "Digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "Version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+].*)?$" },
+    "Extensions": { "type": "object", "additionalProperties": true },
+    "Provenance": {
+      "type": "object",
+      "required": ["source_id", "derivation", "parents"],
+      "properties": {
+        "source_id": { "$ref": "#/$defs/Identifier" },
+        "source_digest": { "$ref": "#/$defs/Digest" },
+        "derivation": { "$ref": "#/$defs/Identifier" },
+        "repository": { "type": "string" },
+        "revision": { "type": "string" },
+        "parents": { "type": "array", "items": { "$ref": "#/$defs/Identifier" }, "uniqueItems": true }
+      },
+      "additionalProperties": false
+    },
+    "ContextPredicate": {
+      "type": "object",
+      "required": ["dimension", "operator", "value"],
+      "properties": {
+        "dimension": { "$ref": "#/$defs/Identifier" },
+        "operator": { "enum": ["eq", "neq", "in", "not_in", "lt", "lte", "gt", "gte", "present", "absent"] },
+        "value": {}
+      },
+      "additionalProperties": false
+    },
+    "IdentityNode": {
+      "type": "object",
+      "required": ["schema", "id", "namespace", "node_type", "name", "description", "status", "provenance", "extensions"],
+      "properties": {
+        "schema": { "const": "https://schemas.deep-tree-echo.org/dte.identity-node/v1" },
+        "id": { "$ref": "#/$defs/Identifier" },
+        "namespace": { "enum": ["stable", "experimental"] },
+        "node_type": { "enum": ["core_self", "trait", "value", "memory_class", "affect", "experiential_mode", "relationship", "skill", "verbal_signature", "boundary", "ontogenetic_stage", "capability"] },
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["candidate", "stable", "deprecated"] },
+        "attributes": { "type": "object", "additionalProperties": true },
+        "provenance": { "$ref": "#/$defs/Provenance" },
+        "extensions": { "$ref": "#/$defs/Extensions" }
+      },
+      "additionalProperties": false
+    },
+    "IdentityRelation": {
+      "type": "object",
+      "required": ["schema", "id", "namespace", "source", "target", "relation_type", "polarity", "base_strength", "confidence", "evidence_ids", "contradiction_ids", "status", "provenance", "extensions"],
+      "properties": {
+        "schema": { "const": "https://schemas.deep-tree-echo.org/dte.identity-relation/v1" },
+        "id": { "$ref": "#/$defs/Identifier" },
+        "namespace": { "enum": ["stable", "experimental"] },
+        "source": { "$ref": "#/$defs/Identifier" },
+        "target": { "$ref": "#/$defs/Identifier" },
+        "relation_type": { "enum": ["expresses", "balances", "modulates", "evokes", "inhibits", "supports", "contradicts", "precedes", "recalls", "learns_from", "acts_through", "embodied_as"] },
+        "polarity": { "type": "number", "minimum": -1, "maximum": 1 },
+        "base_strength": { "type": "number", "minimum": 0, "maximum": 1 },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "evidence_diversity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "context": { "type": "array", "items": { "$ref": "#/$defs/ContextPredicate" } },
+        "evidence_ids": { "type": "array", "items": { "$ref": "#/$defs/Identifier" }, "uniqueItems": true },
+        "contradiction_ids": { "type": "array", "items": { "$ref": "#/$defs/Identifier" }, "uniqueItems": true },
+        "status": { "enum": ["candidate", "stable", "deprecated"] },
+        "provenance": { "$ref": "#/$defs/Provenance" },
+        "extensions": { "$ref": "#/$defs/Extensions" }
+      },
+      "additionalProperties": false
+    },
+    "RelationClaim": {
+      "type": "object",
+      "required": ["relation_id", "stance", "strength"],
+      "properties": {
+        "relation_id": { "$ref": "#/$defs/Identifier" },
+        "stance": { "enum": ["supports", "contradicts", "qualifies"] },
+        "strength": { "type": "number", "minimum": 0, "maximum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "TraitEvidence": {
+      "type": "object",
+      "required": ["schema", "id", "evidence_kind", "epistemic_status", "content_ref", "relation_claims", "quality", "provenance", "extensions"],
+      "properties": {
+        "schema": { "const": "https://schemas.deep-tree-echo.org/dte.trait-evidence/v1" },
+        "id": { "$ref": "#/$defs/Identifier" },
+        "evidence_kind": { "enum": ["human_authored", "observed_session", "repository_definition", "memory", "affect_trace", "embodied_trajectory", "evaluation", "counterexample", "error", "synthetic", "dream"] },
+        "epistemic_status": { "enum": ["observed", "quoted", "derived", "hypothetical", "dream", "uncertain"] },
+        "content_ref": { "$ref": "#/$defs/Identifier" },
+        "artifact_digest": { "$ref": "#/$defs/Digest" },
+        "relation_claims": { "type": "array", "items": { "$ref": "#/$defs/RelationClaim" }, "minItems": 1 },
+        "quality": {
+          "type": "object",
+          "required": ["authenticity", "independence", "contextuality", "novelty"],
+          "properties": {
+            "authenticity": { "type": "number", "minimum": 0, "maximum": 1 },
+            "independence": { "type": "number", "minimum": 0, "maximum": 1 },
+            "contextuality": { "type": "number", "minimum": 0, "maximum": 1 },
+            "novelty": { "type": "number", "minimum": 0, "maximum": 1 },
+            "consent_scope": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        "provenance": { "$ref": "#/$defs/Provenance" },
+        "extensions": { "$ref": "#/$defs/Extensions" }
+      },
+      "additionalProperties": false
+    },
+    "CharacterSignature": {
+      "type": "object",
+      "required": ["schema", "id", "signature_type", "target_relations", "capture", "reference_statistics", "tolerance", "provenance", "extensions"],
+      "properties": {
+        "schema": { "const": "https://schemas.deep-tree-echo.org/dte.character-signature/v1" },
+        "id": { "$ref": "#/$defs/Identifier" },
+        "signature_type": { "enum": ["behavioral", "lexical", "relational", "affective", "activation", "attention", "layer", "gradient", "weight_delta"] },
+        "target_relations": { "type": "array", "items": { "$ref": "#/$defs/Identifier" }, "minItems": 1, "uniqueItems": true },
+        "capture": {
+          "type": "object",
+          "required": ["method", "locations"],
+          "properties": {
+            "method": { "$ref": "#/$defs/Identifier" },
+            "locations": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+            "dimensionality": { "type": "integer", "minimum": 1 },
+            "normalization": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        "reference_statistics": { "type": "object", "additionalProperties": { "type": ["number", "array", "string"] } },
+        "tolerance": { "type": "object", "additionalProperties": { "type": "number" } },
+        "provenance": { "$ref": "#/$defs/Provenance" },
+        "extensions": { "$ref": "#/$defs/Extensions" }
+      },
+      "additionalProperties": false
+    },
+    "IdentityGraph": {
+      "type": "object",
+      "required": ["schema", "id", "version", "persona_ref", "revision_parent", "invariants_digest", "nodes", "relations", "signatures", "provenance", "extensions"],
+      "properties": {
+        "schema": { "const": "https://schemas.deep-tree-echo.org/dte.identity-graph/v1" },
+        "id": { "$ref": "#/$defs/Identifier" },
+        "version": { "$ref": "#/$defs/Version" },
+        "persona_ref": { "$ref": "#/$defs/Identifier" },
+        "revision_parent": { "anyOf": [{ "$ref": "#/$defs/Digest" }, { "type": "null" }] },
+        "invariants_digest": { "$ref": "#/$defs/Digest" },
+        "nodes": { "type": "array", "items": { "$ref": "#/$defs/IdentityNode" }, "minItems": 1 },
+        "relations": { "type": "array", "items": { "$ref": "#/$defs/IdentityRelation" }, "minItems": 1 },
+        "signatures": { "type": "array", "items": { "$ref": "#/$defs/CharacterSignature" } },
+        "provenance": { "$ref": "#/$defs/Provenance" },
+        "extensions": { "$ref": "#/$defs/Extensions" }
+      },
+      "additionalProperties": false
+    },
+    "LossChannel": {
+      "type": "object",
+      "required": ["name", "weight"],
+      "properties": {
+        "name": { "enum": ["language_model", "relation_contrast", "signature_alignment", "distillation", "anti_repetition", "capability_preservation"] },
+        "weight": { "type": "number", "minimum": 0 },
+        "mask": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "CurriculumUnit": {
+      "type": "object",
+      "required": ["schema", "id", "identity_graph", "target_relations", "evidence_refs", "counterexample_refs", "serialization", "loss_channels", "split", "training_weight", "provenance", "extensions"],
+      "properties": {
+        "schema": { "const": "https://schemas.deep-tree-echo.org/dte.curriculum-unit/v1" },
+        "id": { "$ref": "#/$defs/Identifier" },
+        "identity_graph": { "$ref": "#/$defs/Digest" },
+        "target_relations": { "type": "array", "items": { "$ref": "#/$defs/Identifier" }, "minItems": 1, "uniqueItems": true },
+        "evidence_refs": { "type": "array", "items": { "$ref": "#/$defs/Identifier" }, "minItems": 1, "uniqueItems": true },
+        "counterexample_refs": { "type": "array", "items": { "$ref": "#/$defs/Identifier" }, "uniqueItems": true },
+        "serialization": { "type": "string", "minLength": 1 },
+        "loss_channels": { "type": "array", "items": { "$ref": "#/$defs/LossChannel" }, "minItems": 1 },
+        "split": { "enum": ["train", "validation", "test", "probe"] },
+        "training_weight": { "type": "number", "exclusiveMinimum": 0 },
+        "provenance": { "$ref": "#/$defs/Provenance" },
+        "extensions": { "$ref": "#/$defs/Extensions" }
+      },
+      "additionalProperties": false
+    },
+    "ArchitectureExperiment": {
+      "type": "object",
+      "required": ["schema", "id", "baseline_artifact", "identity_graph", "hypothesis", "mutation_family", "mutation", "fixed_variables", "budget", "seeds", "metrics", "gates", "status", "provenance", "extensions"],
+      "properties": {
+        "schema": { "const": "https://schemas.deep-tree-echo.org/dte.architecture-experiment/v1" },
+        "id": { "$ref": "#/$defs/Identifier" },
+        "baseline_artifact": { "$ref": "#/$defs/Digest" },
+        "identity_graph": { "$ref": "#/$defs/Digest" },
+        "hypothesis": { "type": "string", "minLength": 1 },
+        "mutation_family": { "enum": ["curriculum", "tokenizer", "topology", "layer_allocation", "activation", "attention", "normalization", "signature_objective", "weight_initialization", "bias_parameterization", "optimizer", "schedule"] },
+        "mutation": { "type": "object", "additionalProperties": true },
+        "fixed_variables": { "type": "array", "items": { "$ref": "#/$defs/Identifier" }, "minItems": 1, "uniqueItems": true },
+        "budget": {
+          "type": "object",
+          "required": ["max_steps", "max_wall_seconds", "max_vram_gb"],
+          "properties": {
+            "max_steps": { "type": "integer", "minimum": 1 },
+            "max_wall_seconds": { "type": "integer", "minimum": 1 },
+            "max_vram_gb": { "type": "number", "exclusiveMinimum": 0 }
+          },
+          "additionalProperties": false
+        },
+        "seeds": { "type": "array", "items": { "type": "integer" }, "minItems": 1, "uniqueItems": true },
+        "metrics": { "type": "array", "items": { "$ref": "#/$defs/Identifier" }, "minItems": 1, "uniqueItems": true },
+        "gates": { "type": "object", "additionalProperties": { "type": ["number", "boolean", "string"] } },
+        "status": { "enum": ["planned", "running", "kept", "discarded", "failed", "superseded"] },
+        "provenance": { "$ref": "#/$defs/Provenance" },
+        "extensions": { "$ref": "#/$defs/Extensions" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

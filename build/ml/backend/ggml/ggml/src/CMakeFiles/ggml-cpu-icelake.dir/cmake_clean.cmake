@@ -1,0 +1,36 @@
+file(REMOVE_RECURSE
+  "../../../../../lib/ollama/libggml-cpu-icelake.pdb"
+  "../../../../../lib/ollama/libggml-cpu-icelake.so"
+  "CMakeFiles/ggml-cpu-icelake.dir/link.d"
+  "CMakeFiles/ggml-cpu-icelake.dir/ggml-cpu/amx/amx.cpp.o"
+  "CMakeFiles/ggml-cpu-icelake.dir/ggml-cpu/amx/amx.cpp.o.d"
+  "CMakeFiles/ggml-cpu-icelake.dir/ggml-cpu/amx/mmq.cpp.o"
+  "CMakeFiles/ggml-cpu-icelake.dir/ggml-cpu/amx/mmq.cpp.o.d"
+  "CMakeFiles/ggml-cpu-icelake.dir/ggml-cpu/binary-ops.cpp.o"
+  "CMakeFiles/ggml-cpu-icelake.dir/ggml-cpu/binary-ops.cpp.o.d"
+  "CMakeFiles/ggml-cpu-icelake.dir/ggml-cpu/ggml-cpu-aarch64.cpp.o"
+  "CMakeFiles/ggml-cpu-icelake.dir/ggml-cpu/ggml-cpu-aarch64.cpp.o.d"
+  "CMakeFiles/ggml-cpu-icelake.dir/ggml-cpu/ggml-cpu-hbm.cpp.o"
+  "CMakeFiles/ggml-cpu-icelake.dir/ggml-cpu/ggml-cpu-hbm.cpp.o.d"
+  "CMakeFiles/ggml-cpu-icelake.dir/ggml-cpu/ggml-cpu-quants.c.o"
+  "CMakeFiles/ggml-cpu-icelake.dir/ggml-cpu/ggml-cpu-quants.c.o.d"
+  "CMakeFiles/ggml-cpu-icelake.dir/ggml-cpu/ggml-cpu-traits.cpp.o"
+  "CMakeFiles/ggml-cpu-icelake.dir/ggml-cpu/ggml-cpu-traits.cpp.o.d"
+  "CMakeFiles/ggml-cpu-icelake.dir/ggml-cpu/ggml-cpu.c.o"
+  "CMakeFiles/ggml-cpu-icelake.dir/ggml-cpu/ggml-cpu.c.o.d"
+  "CMakeFiles/ggml-cpu-icelake.dir/ggml-cpu/ggml-cpu.cpp.o"
+  "CMakeFiles/ggml-cpu-icelake.dir/ggml-cpu/ggml-cpu.cpp.o.d"
+  "CMakeFiles/ggml-cpu-icelake.dir/ggml-cpu/llamafile/sgemm.cpp.o"
+  "CMakeFiles/ggml-cpu-icelake.dir/ggml-cpu/llamafile/sgemm.cpp.o.d"
+  "CMakeFiles/ggml-cpu-icelake.dir/ggml-cpu/ops.cpp.o"
+  "CMakeFiles/ggml-cpu-icelake.dir/ggml-cpu/ops.cpp.o.d"
+  "CMakeFiles/ggml-cpu-icelake.dir/ggml-cpu/unary-ops.cpp.o"
+  "CMakeFiles/ggml-cpu-icelake.dir/ggml-cpu/unary-ops.cpp.o.d"
+  "CMakeFiles/ggml-cpu-icelake.dir/ggml-cpu/vec.cpp.o"
+  "CMakeFiles/ggml-cpu-icelake.dir/ggml-cpu/vec.cpp.o.d"
+)
+
+# Per-language clean rules from dependency scanning.
+foreach(lang C CXX)
+  include(CMakeFiles/ggml-cpu-icelake.dir/cmake_clean_${lang}.cmake OPTIONAL)
+endforeach()

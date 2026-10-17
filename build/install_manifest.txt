@@ -1,0 +1,8 @@
+/usr/local/lib/ollama/libggml-base.so
+/usr/local/lib/ollama/libggml-cpu-alderlake.so
+/usr/local/lib/ollama/libggml-cpu-haswell.so
+/usr/local/lib/ollama/libggml-cpu-icelake.so
+/usr/local/lib/ollama/libggml-cpu-sandybridge.so
+/usr/local/lib/ollama/libggml-cpu-skylakex.so
+/usr/local/lib/ollama/libggml-cpu-sse42.so
+/usr/local/lib/ollama/libggml-cpu-x64.so

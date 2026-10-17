@@ -59,7 +59,7 @@ type AdvancedReasoningChain struct {
 // ReasoningStep is a single step in a reasoning chain
 type ReasoningStep struct {
 	Order        int
-	StepType     StepType
+	StepType     ReasoningStepType
 	Premise      string
 	Inference    string
 	Conclusion   string
@@ -69,18 +69,19 @@ type ReasoningStep struct {
 	Evidence     []string
 }
 
-// StepType categorizes reasoning steps
-type StepType int
+// ReasoningStepType categorizes reasoning steps.
+// Named distinctly from echobeats.StepType so core has one StepType declaration.
+type ReasoningStepType int
 
 const (
-	StepDeduction StepType = iota
+	StepDeduction ReasoningStepType = iota
 	StepInduction
 	StepAbduction
 	StepAnalogy
 	StepSynthesis
 )
 
-func (st StepType) String() string {
+func (st ReasoningStepType) String() string {
 	return [...]string{"Deduction", "Induction", "Abduction", "Analogy", "Synthesis"}[st]
 }
 
@@ -288,7 +289,7 @@ func (are *AdvancedReasoningEngine) StartReasoningChain(goal string) string {
 }
 
 // AddReasoningStep adds a step to an active reasoning chain
-func (are *AdvancedReasoningEngine) AddReasoningStep(chainID string, stepType StepType, premise, inference, conclusion string, confidence float64) {
+func (are *AdvancedReasoningEngine) AddReasoningStep(chainID string, stepType ReasoningStepType, premise, inference, conclusion string, confidence float64) {
 	are.mu.Lock()
 	defer are.mu.Unlock()
 

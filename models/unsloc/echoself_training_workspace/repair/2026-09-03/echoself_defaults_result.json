@@ -1,0 +1,20 @@
+{
+  "schema": "echoself.unsloth-defaults-validation.v1",
+  "model_name": "echoself-stable-8192",
+  "model_path": "C:\\m\\unsloc\\echoself_training_workspace\\models\\echoself-stable-8192",
+  "targets_by_name": [
+    "c_attn",
+    "c_proj",
+    "c_fc"
+  ],
+  "targets_by_path": [
+    "c_attn",
+    "c_proj",
+    "c_fc"
+  ],
+  "modules_to_save_by_name": [],
+  "max_seq_length_by_name": 512,
+  "batch_size_by_name": 1,
+  "gradient_accumulation_steps_by_name": 4,
+  "status": "passed"
+}

@@ -1,0 +1,322 @@
+LOG=C:\Users\d\.unsloth\studio\logs\backend-backend-1788024050053-3-s03.log
+SIZE=736275
+MODIFIED=2026-09-02T19:26:32.3711150+02:00
+=== MATCHES ===
+[1788347862466][stdout] {"timestamp": "2026-09-02T11:17:42.464858Z", "level": "info", "event": "llama update: success", "to_tag": "b10715-mix-86bd2d3", "backend": "cuda"}
+[1788349181502][stdout] {"timestamp": "2026-09-02T11:39:41.501701Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/hub/datasets/local", "status_code": 200, "process_time_ms": 278.33}
+[1788349236807][stdout] {"timestamp": "2026-09-02T11:40:36.807118Z", "level": "info", "event": "Checking format for dataset: C:\\Users\\d\\.unsloth\\studio\\assets\\datasets\\uploads\\5684896197f14928b78f136514235aad_training_dataset.jsonl"}
+[1788349238280][stdout] {"timestamp": "2026-09-02T11:40:38.279508Z", "level": "info", "event": "request_completed", "method": "POST", "path": "/api/hub/datasets/check-format", "status_code": 200, "process_time_ms": 1496.09}
+[1788349380624][stdout] {"timestamp": "2026-09-02T11:43:00.622896Z", "level": "info", "event": "Checking format for dataset: C:\\Users\\d\\.unsloth\\studio\\assets\\datasets\\uploads\\5684896197f14928b78f136514235aad_training_dataset.jsonl"}
+[1788349381422][stdout] {"timestamp": "2026-09-02T11:43:01.421924Z", "level": "info", "event": "request_completed", "method": "POST", "path": "/api/hub/datasets/check-format", "status_code": 200, "process_time_ms": 846.39}
+[1788349382884][stdout] {"timestamp": "2026-09-02T11:43:02.884366Z", "level": "info", "event": "Starting training job with model: drzo/echoself"}
+[1788349382887][stdout] {"timestamp": "2026-09-02T11:43:02.886919Z", "level": "info", "event": "Found local dataset file: C:\\Users\\d\\.unsloth\\studio\\assets\\datasets\\uploads\\5684896197f14928b78f136514235aad_training_dataset.jsonl"}
+[1788349384985][stdout] {"timestamp": "2026-09-02T11:43:04.984416Z", "level": "info", "event": "Training subprocess started (pid=85764)"}
+[1788349393126][stdout] {"timestamp": "2026-09-02T11:43:13.125397Z", "level": "info", "event": "Applied gpu_ids: CUDA_VISIBLE_DEVICES='0'"}
+[1788349394777][stdout] Hardware detected: CUDA -- NVIDIA GeForce MX550
+[1788350252308][stdout] 🦥 Unsloth Zoo will now patch everything to make training faster!
+[1788350252899][stdout] {"timestamp": "2026-09-02T11:57:32.898659Z", "level": "info", "event": "Pre-loaded tokenizer for drzo/echoself"}
+[1788350252947][stdout] {"timestamp": "2026-09-02T11:57:32.947362Z", "level": "info", "event": "torchcodec is unusable; decoding dataset audio with soundfile"}
+[1788350256028][stdout] {"timestamp": "2026-09-02T11:57:36.027711Z", "level": "info", "event": "[DEBUG] Dataset cache_files: [{'filename': 'C:\\\\Users\\\\d\\\\.cache\\\\huggingface\\\\datasets\\\\json\\\\default-b2a88db542cbc112\\\\0.0.0\\\\4d80ec5faec344ea842e25017a662668bf00c8eec2b59a13536060e6e7492b91\\\\json-train.arrow'}]\n"}
+[1788350256159][stdout] {"timestamp": "2026-09-02T11:57:36.158938Z", "level": "warning", "event": "Cpt: dataset has 2 string columns (['prompt', 'completion']); auto-selecting 'prompt' as the training text. Rename the intended column to 'text' to override."}
+[1788350256160][stdout] {"timestamp": "2026-09-02T11:57:36.158938Z", "level": "info", "event": "Raw-text dataset ready (256 samples)\n"}
+[1788350256296][stdout] {"timestamp": "2026-09-02T11:57:36.294935Z", "level": "info", "event": "\nClearing GPU memory before training..."}
+[1788350256726][stdout] {"timestamp": "2026-09-02T11:57:36.725870Z", "level": "info", "event": "Cleaning unsloth compiled cache (preserving ['Unsloth*Trainer.py']): C:\\Users\\d\\.unsloth\\studio\\compiled_cache"}
+[1788350256794][stdout] {"timestamp": "2026-09-02T11:57:36.792910Z", "level": "info", "event": "Dataset has images: False, audio: False"}
+[1788350263527][stderr] - MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[1788350264859][stdout] O^O/ \_/ \    Torch: 2.10.0+cu130. CUDA: 7.5. CUDA Toolkit: 13.0. Triton: 3.6.0
+[1788350264860][stdout] Unsloth: C:\Users\d\.cache\huggingface\hub\models--drzo--echoself\snapshots\d544a107272696a7926ec74e1788a95189ac46f8 had a bad pad_token (<|endoftext|>). Using pad_token = <｜PAD▁TOKEN｜>.
+[1788350264861][stdout] Unsloth: C:\Users\d\.cache\huggingface\hub\models--drzo--echoself\snapshots\d544a107272696a7926ec74e1788a95189ac46f8 had a bad pad_token (<|endoftext|>). Using pad_token = <｜PAD▁TOKEN｜>.
+[1788350264861][stdout] {"timestamp": "2026-09-02T11:57:44.858196Z", "level": "error", "event": "Error loading model: Unsloth: Could not find a valid pad token for C:\\Users\\d\\.cache\\huggingface\\hub\\models--drzo--echoself\\snapshots\\d544a107272696a7926ec74e1788a95189ac46f8 - please inspect the tokenizer. A temporary '<\uff5cPAD\u2581TOKEN\uff5c>' was added."}
+[1788350264967][stdout] {"timestamp": "2026-09-02T11:57:44.965802Z", "level": "error", "event": "Training error: Unsloth: Could not find a valid pad token for C:\\Users\\d\\.cache\\huggingface\\hub\\models--drzo--echoself\\snapshots\\d544a107272696a7926ec74e1788a95189ac46f8 - please inspect the tokenizer. A temporary '<\uff5cPAD\u2581TOKEN\uff5c>' was added."}
+[1788350741716][stdout] {"timestamp": "2026-09-02T12:05:41.716025Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/hub/datasets/local", "status_code": 200, "process_time_ms": 31.81}
+[1788350887686][stdout] {"timestamp": "2026-09-02T12:08:07.686163Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/hub/datasets/local", "status_code": 200, "process_time_ms": 54.51}
+[1788352886920][stdout] {"timestamp": "2026-09-02T12:41:26.919446Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/hub/datasets/local", "status_code": 200, "process_time_ms": 194.11}
+[1788358577727][stdout] {"timestamp": "2026-09-02T14:16:17.726201Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/hub/datasets/local", "status_code": 200, "process_time_ms": 38.64}
+[1788358583489][stdout] {"timestamp": "2026-09-02T14:16:23.487945Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/hub/datasets/local", "status_code": 200, "process_time_ms": 21.05}
+[1788358592862][stdout] {"timestamp": "2026-09-02T14:16:32.862282Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/hub/datasets/local", "status_code": 200, "process_time_ms": 63.84}
+[1788362660958][stdout] {"timestamp": "2026-09-02T15:24:20.957858Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/hub/datasets/local", "status_code": 200, "process_time_ms": 804.4}
+[1788362704358][stdout] {"timestamp": "2026-09-02T15:25:04.358202Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/hub/datasets/local", "status_code": 200, "process_time_ms": 79.54}
+[1788366617520][stdout] {"timestamp": "2026-09-02T16:30:17.520143Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/hub/datasets/local", "status_code": 200, "process_time_ms": 100.99}
+[1788367248782][stdout] {"timestamp": "2026-09-02T16:40:48.782043Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/hub/datasets/local", "status_code": 200, "process_time_ms": 500.96}
+[1788367255609][stdout] {"timestamp": "2026-09-02T16:40:55.608346Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/hub/datasets/local", "status_code": 200, "process_time_ms": 50.5}
+[1788367592411][stdout] {"timestamp": "2026-09-02T16:46:32.411160Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/hub/datasets/local", "status_code": 200, "process_time_ms": 35.15}
+[1788367593048][stdout] {"timestamp": "2026-09-02T16:46:33.047990Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/hub/datasets/local", "status_code": 200, "process_time_ms": 250.38}
+[1788367593957][stdout] {"timestamp": "2026-09-02T16:46:33.956447Z", "level": "info", "event": "Cached dataset scan: roots=1 inspected=10 returned=0"}
+[1788367593959][stdout] {"timestamp": "2026-09-02T16:46:33.958447Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/hub/datasets/cached", "status_code": 200, "process_time_ms": 1586.2}
+[1788367613067][stdout] {"timestamp": "2026-09-02T16:46:53.066713Z", "level": "info", "event": "Could not determine whether C:\\Users\\d\\AppData\\Local\\Unsloth Studio (Desktop)\\ech is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788367615138][stdout] {"timestamp": "2026-09-02T16:46:55.137864Z", "level": "info", "event": "Could not determine whether ./ech is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788367616809][stdout] {"timestamp": "2026-09-02T16:46:56.808482Z", "level": "info", "event": "Could not determine whether ./ech is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788367641679][stdout] {"timestamp": "2026-09-02T16:47:21.678474Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/hub/datasets/local", "status_code": 200, "process_time_ms": 252.89}
+[1788367763736][stdout] {"timestamp": "2026-09-02T16:49:23.735646Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/hub/datasets/local", "status_code": 200, "process_time_ms": 394.09}
+[1788367779265][stdout] {"timestamp": "2026-09-02T16:49:39.263869Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete\\pytorch_model.bin is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788367780656][stdout] {"timestamp": "2026-09-02T16:49:40.655874Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete\\pytorch_model.bin is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788367782441][stdout] {"timestamp": "2026-09-02T16:49:42.441172Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete\\pytorch_model.bin is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788367788338][stdout] {"timestamp": "2026-09-02T16:49:48.337846Z", "level": "info", "event": "Checking format for dataset: C:\\Users\\d\\.unsloth\\studio\\assets\\datasets\\uploads\\5684896197f14928b78f136514235aad_training_dataset.jsonl"}
+[1788367789187][stdout] {"timestamp": "2026-09-02T16:49:49.186551Z", "level": "info", "event": "request_completed", "method": "POST", "path": "/api/hub/datasets/check-format", "status_code": 200, "process_time_ms": 869.4}
+[1788367789569][stdout] {"timestamp": "2026-09-02T16:49:49.568666Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete\\pytorch_model.bin is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788367789661][stdout] {"timestamp": "2026-09-02T16:49:49.661494Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete\\pytorch_model.bin is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788367789732][stdout] {"timestamp": "2026-09-02T16:49:49.732573Z", "level": "info", "event": "Starting training job with model: C:\\m\\echoself-complete\\pytorch_model.bin"}
+[1788367789736][stdout] {"timestamp": "2026-09-02T16:49:49.736135Z", "level": "info", "event": "Found local dataset file: C:\\Users\\d\\.unsloth\\studio\\assets\\datasets\\uploads\\5684896197f14928b78f136514235aad_training_dataset.jsonl"}
+[1788367817390][stdout] {"timestamp": "2026-09-02T16:50:17.389665Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/hub/datasets/local", "status_code": 200, "process_time_ms": 29.39}
+[1788367848760][stdout] {"timestamp": "2026-09-02T16:50:48.760469Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788367848793][stdout] {"timestamp": "2026-09-02T16:50:48.792945Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788367848894][stdout] {"timestamp": "2026-09-02T16:50:48.892934Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788367852257][stdout] {"timestamp": "2026-09-02T16:50:52.256683Z", "level": "info", "event": "Checking format for dataset: C:\\Users\\d\\.unsloth\\studio\\assets\\datasets\\uploads\\5684896197f14928b78f136514235aad_training_dataset.jsonl"}
+[1788367853082][stdout] {"timestamp": "2026-09-02T16:50:53.082331Z", "level": "info", "event": "request_completed", "method": "POST", "path": "/api/hub/datasets/check-format", "status_code": 200, "process_time_ms": 864.39}
+[1788367853340][stdout] {"timestamp": "2026-09-02T16:50:53.339220Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788367853529][stdout] {"timestamp": "2026-09-02T16:50:53.529244Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788367853633][stdout] {"timestamp": "2026-09-02T16:50:53.632300Z", "level": "info", "event": "Starting training job with model: C:\\m\\echoself-complete"}
+[1788367853637][stdout] {"timestamp": "2026-09-02T16:50:53.636988Z", "level": "info", "event": "Found local dataset file: C:\\Users\\d\\.unsloth\\studio\\assets\\datasets\\uploads\\5684896197f14928b78f136514235aad_training_dataset.jsonl"}
+[1788367853792][stdout] {"timestamp": "2026-09-02T16:50:53.791332Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788367853858][stdout] {"timestamp": "2026-09-02T16:50:53.857440Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788367854753][stdout] {"timestamp": "2026-09-02T16:50:54.753565Z", "level": "info", "event": "Training subprocess started (pid=48424)"}
+[1788367871930][stdout] {"timestamp": "2026-09-02T16:51:11.929471Z", "level": "info", "event": "Applied gpu_ids: CUDA_VISIBLE_DEVICES='0'"}
+[1788367872327][stdout] Hardware detected: CUDA -- NVIDIA GeForce MX550
+[1788367872637][stdout] {"timestamp": "2026-09-02T16:51:12.636663Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788367937575][stdout] 🦥 Unsloth Zoo will now patch everything to make training faster!
+[1788367937585][stdout] {"timestamp": "2026-09-02T16:52:17.583786Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788367937686][stdout] {"timestamp": "2026-09-02T16:52:17.685413Z", "level": "info", "event": "Pre-loaded tokenizer for C:\\m\\echoself-complete"}
+[1788367937686][stdout] {"timestamp": "2026-09-02T16:52:17.686432Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788367937690][stdout] {"timestamp": "2026-09-02T16:52:17.690433Z", "level": "info", "event": "torchcodec is unusable; decoding dataset audio with soundfile"}
+[1788367939994][stdout] {"timestamp": "2026-09-02T16:52:19.992007Z", "level": "info", "event": "[DEBUG] Dataset cache_files: [{'filename': 'C:\\\\Users\\\\d\\\\.cache\\\\huggingface\\\\datasets\\\\json\\\\default-b2a88db542cbc112\\\\0.0.0\\\\4d80ec5faec344ea842e25017a662668bf00c8eec2b59a13536060e6e7492b91\\\\json-train.arrow'}]\n"}
+[1788367940024][stdout] {"timestamp": "2026-09-02T16:52:20.022959Z", "level": "warning", "event": "Cpt: dataset has 2 string columns (['prompt', 'completion']); auto-selecting 'prompt' as the training text. Rename the intended column to 'text' to override."}
+[1788367940030][stdout] {"timestamp": "2026-09-02T16:52:20.029529Z", "level": "info", "event": "Raw-text dataset ready (256 samples)\n"}
+[1788367940116][stdout] {"timestamp": "2026-09-02T16:52:20.115232Z", "level": "info", "event": "\nClearing GPU memory before training..."}
+[1788367940771][stdout] {"timestamp": "2026-09-02T16:52:20.769031Z", "level": "info", "event": "Cleaning unsloth compiled cache (preserving ['Unsloth*Trainer.py']): C:\\Users\\d\\.unsloth\\studio\\compiled_cache"}
+[1788367940797][stdout] {"timestamp": "2026-09-02T16:52:20.796154Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788367940817][stdout] {"timestamp": "2026-09-02T16:52:20.816334Z", "level": "info", "event": "Dataset has images: False, audio: False"}
+[1788367947428][stdout] O^O/ \_/ \    Torch: 2.10.0+cu130. CUDA: 7.5. CUDA Toolkit: 13.0. Triton: 3.6.0
+[1788367947430][stdout] Unsloth: C:\m\echoself-complete has no pad_token. Using pad_token = <｜PAD▁TOKEN｜>.
+[1788367947431][stdout] Unsloth: C:\m\echoself-complete has no pad_token. Using pad_token = <｜PAD▁TOKEN｜>.
+[1788367947431][stdout] {"timestamp": "2026-09-02T16:52:27.427216Z", "level": "error", "event": "Error loading model: Unsloth: Could not find a valid pad token for C:\\m\\echoself-complete - please inspect the tokenizer. A temporary '<\uff5cPAD\u2581TOKEN\uff5c>' was added."}
+[1788367947715][stdout] {"timestamp": "2026-09-02T16:52:27.713659Z", "level": "error", "event": "Training error: Unsloth: Could not find a valid pad token for C:\\m\\echoself-complete - please inspect the tokenizer. A temporary '<\uff5cPAD\u2581TOKEN\uff5c>' was added."}
+[1788368887633][stdout] {"timestamp": "2026-09-02T17:08:07.633344Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/hub/datasets/local", "status_code": 200, "process_time_ms": 15.6}
+[1788368954613][stdout] {"timestamp": "2026-09-02T17:09:14.612801Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/hub/datasets/local", "status_code": 200, "process_time_ms": 20.72}
+[1788368959956][stdout] {"timestamp": "2026-09-02T17:09:19.956163Z", "level": "info", "event": "request_completed", "method": "POST", "path": "/api/hub/datasets/upload", "status_code": 200, "process_time_ms": 92.34}
+[1788368960048][stdout] {"timestamp": "2026-09-02T17:09:20.047782Z", "level": "info", "event": "Checking format for dataset: C:\\Users\\d\\.unsloth\\studio\\assets\\datasets\\uploads\\bbfca2f1487a4275a4db89ea8d7382cc_echoself_training_complete.jsonl"}
+[1788368960117][stdout] {"timestamp": "2026-09-02T17:09:20.115356Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/hub/datasets/local", "status_code": 200, "process_time_ms": 27.35}
+[1788368960429][stdout] {"timestamp": "2026-09-02T17:09:20.428752Z", "level": "info", "event": "Cached dataset scan: roots=1 inspected=10 returned=0"}
+[1788368960498][stdout] {"timestamp": "2026-09-02T17:09:20.490486Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/hub/datasets/cached", "status_code": 200, "process_time_ms": 396.54}
+[1788368960903][stdout] {"timestamp": "2026-09-02T17:09:20.902173Z", "level": "info", "event": "request_completed", "method": "POST", "path": "/api/hub/datasets/check-format", "status_code": 200, "process_time_ms": 865.76}
+[1788368963721][stdout] {"timestamp": "2026-09-02T17:09:23.720542Z", "level": "info", "event": "Checking format for dataset: C:\\Users\\d\\.unsloth\\studio\\assets\\datasets\\uploads\\bbfca2f1487a4275a4db89ea8d7382cc_echoself_training_complete.jsonl"}
+[1788368964016][stdout] {"timestamp": "2026-09-02T17:09:24.015183Z", "level": "info", "event": "request_completed", "method": "POST", "path": "/api/hub/datasets/check-format", "status_code": 200, "process_time_ms": 307.28}
+[1788369146132][stdout] {"timestamp": "2026-09-02T17:12:26.132134Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/hub/datasets/local", "status_code": 200, "process_time_ms": 17.79}
+[1788369151642][stdout] {"timestamp": "2026-09-02T17:12:31.641807Z", "level": "info", "event": "request_completed", "method": "POST", "path": "/api/hub/datasets/upload", "status_code": 200, "process_time_ms": 172.25}
+[1788369152036][stdout] {"timestamp": "2026-09-02T17:12:32.036252Z", "level": "info", "event": "Cached dataset scan: roots=1 inspected=10 returned=0"}
+[1788369152147][stdout] {"timestamp": "2026-09-02T17:12:32.146193Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/hub/datasets/cached", "status_code": 200, "process_time_ms": 402.44}
+[1788369152150][stdout] {"timestamp": "2026-09-02T17:12:32.149719Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/hub/datasets/local", "status_code": 200, "process_time_ms": 416.18}
+[1788369167634][stdout] {"timestamp": "2026-09-02T17:12:47.633629Z", "level": "info", "event": "Checking format for dataset: C:\\Users\\d\\.unsloth\\studio\\assets\\datasets\\uploads\\bbfca2f1487a4275a4db89ea8d7382cc_echoself_training_complete.jsonl"}
+[1788369168547][stdout] {"timestamp": "2026-09-02T17:12:48.546229Z", "level": "info", "event": "request_completed", "method": "POST", "path": "/api/hub/datasets/check-format", "status_code": 200, "process_time_ms": 922.95}
+[1788369168675][stdout] {"timestamp": "2026-09-02T17:12:48.675306Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788369168774][stdout] {"timestamp": "2026-09-02T17:12:48.774108Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788369168864][stdout] {"timestamp": "2026-09-02T17:12:48.863646Z", "level": "info", "event": "Starting training job with model: C:\\m\\echoself-complete"}
+[1788369168867][stdout] {"timestamp": "2026-09-02T17:12:48.866643Z", "level": "info", "event": "Found local dataset file: C:\\Users\\d\\.unsloth\\studio\\assets\\datasets\\uploads\\bbfca2f1487a4275a4db89ea8d7382cc_echoself_training_complete.jsonl"}
+[1788369168868][stdout] {"timestamp": "2026-09-02T17:12:48.868174Z", "level": "info", "event": "Found local eval dataset file: C:\\Users\\d\\.unsloth\\studio\\assets\\datasets\\uploads\\91971b0abcca4c548aaf81885f32c7cb_a01ea2238af24006aa0662b9058622ca_deep_tree_echo_dan_conversation_fixed.jsonl"}
+[1788369168919][stdout] {"timestamp": "2026-09-02T17:12:48.918568Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788369168941][stdout] {"timestamp": "2026-09-02T17:12:48.941033Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788369169353][stdout] {"timestamp": "2026-09-02T17:12:49.352125Z", "level": "info", "event": "Training subprocess started (pid=86780)"}
+[1788369175198][stdout] {"timestamp": "2026-09-02T17:12:55.198313Z", "level": "info", "event": "Applied gpu_ids: CUDA_VISIBLE_DEVICES='0'"}
+[1788369175283][stdout] Hardware detected: CUDA -- NVIDIA GeForce MX550
+[1788369175474][stdout] {"timestamp": "2026-09-02T17:12:55.473906Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788369213328][stdout] 🦥 Unsloth Zoo will now patch everything to make training faster!
+[1788369213330][stdout] {"timestamp": "2026-09-02T17:13:33.329825Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788369213358][stdout] {"timestamp": "2026-09-02T17:13:33.357561Z", "level": "info", "event": "Pre-loaded tokenizer for C:\\m\\echoself-complete"}
+[1788369213358][stdout] {"timestamp": "2026-09-02T17:13:33.358565Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788369213360][stdout] {"timestamp": "2026-09-02T17:13:33.359746Z", "level": "info", "event": "torchcodec is unusable; decoding dataset audio with soundfile"}
+[1788369214867][stdout] {"timestamp": "2026-09-02T17:13:34.867229Z", "level": "info", "event": "[DEBUG] Dataset cache_files: [{'filename': 'C:\\\\Users\\\\d\\\\.cache\\\\huggingface\\\\datasets\\\\json\\\\default-72d455a728e5becd\\\\0.0.0\\\\4d80ec5faec344ea842e25017a662668bf00c8eec2b59a13536060e6e7492b91\\\\json-train.arrow'}]\n"}
+[1788369215216][stderr] Failed to load JSON from file 'C:\Users\d\.unsloth\studio\assets\datasets\uploads\91971b0abcca4c548aaf81885f32c7cb_a01ea2238af24006aa0662b9058622ca_deep_tree_echo_dan_conversation_fixed.jsonl' with error <class 'pyarrow.lib.ArrowInvalid'>: JSON parse error: Column() changed from object to string in row 0
+[1788369215217][stderr] [datasets.packaged_modules.json.json|ERROR]Failed to load JSON from file 'C:\Users\d\.unsloth\studio\assets\datasets\uploads\91971b0abcca4c548aaf81885f32c7cb_a01ea2238af24006aa0662b9058622ca_deep_tree_echo_dan_conversation_fixed.jsonl' with error <class 'pyarrow.lib.ArrowInvalid'>: JSON parse error: Column() changed from object to string in row 0
+[1788369215220][stdout] {"timestamp": "2026-09-02T17:13:35.219450Z", "level": "error", "event": "Error loading dataset: An error occurred while generating the dataset"}
+[1788369215225][stdout] {"timestamp": "2026-09-02T17:13:35.224979Z", "level": "error", "event": "Training error: An error occurred while generating the dataset"}
+[1788369240748][stdout] {"timestamp": "2026-09-02T17:14:00.747887Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/hub/datasets/local", "status_code": 200, "process_time_ms": 8.95}
+[1788369276382][stdout] {"timestamp": "2026-09-02T17:14:36.382376Z", "level": "info", "event": "Checking format for dataset: C:\\Users\\d\\.unsloth\\studio\\assets\\datasets\\uploads\\bbfca2f1487a4275a4db89ea8d7382cc_echoself_training_complete.jsonl"}
+[1788369277221][stdout] {"timestamp": "2026-09-02T17:14:37.221346Z", "level": "info", "event": "request_completed", "method": "POST", "path": "/api/hub/datasets/check-format", "status_code": 200, "process_time_ms": 852.8}
+[1788369277270][stdout] {"timestamp": "2026-09-02T17:14:37.269636Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788369277374][stdout] {"timestamp": "2026-09-02T17:14:37.374097Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788369277520][stdout] {"timestamp": "2026-09-02T17:14:37.519585Z", "level": "info", "event": "Starting training job with model: C:\\m\\echoself-complete"}
+[1788369277522][stdout] {"timestamp": "2026-09-02T17:14:37.521371Z", "level": "info", "event": "Found local dataset file: C:\\Users\\d\\.unsloth\\studio\\assets\\datasets\\uploads\\bbfca2f1487a4275a4db89ea8d7382cc_echoself_training_complete.jsonl"}
+[1788369277585][stdout] {"timestamp": "2026-09-02T17:14:37.584822Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788369277615][stdout] {"timestamp": "2026-09-02T17:14:37.614517Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788369278031][stdout] {"timestamp": "2026-09-02T17:14:38.030822Z", "level": "info", "event": "Training subprocess started (pid=26332)"}
+[1788369282542][stdout] {"timestamp": "2026-09-02T17:14:42.541576Z", "level": "info", "event": "Applied gpu_ids: CUDA_VISIBLE_DEVICES='0'"}
+[1788369282619][stdout] Hardware detected: CUDA -- NVIDIA GeForce MX550
+[1788369282715][stdout] {"timestamp": "2026-09-02T17:14:42.714786Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788369309527][stdout] 🦥 Unsloth Zoo will now patch everything to make training faster!
+[1788369309528][stdout] {"timestamp": "2026-09-02T17:15:09.528598Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788369309555][stdout] {"timestamp": "2026-09-02T17:15:09.555201Z", "level": "info", "event": "Pre-loaded tokenizer for C:\\m\\echoself-complete"}
+[1788369309556][stdout] {"timestamp": "2026-09-02T17:15:09.556200Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788369309558][stdout] {"timestamp": "2026-09-02T17:15:09.557199Z", "level": "info", "event": "torchcodec is unusable; decoding dataset audio with soundfile"}
+[1788369311175][stdout] {"timestamp": "2026-09-02T17:15:11.174826Z", "level": "info", "event": "[DEBUG] Dataset cache_files: [{'filename': 'C:\\\\Users\\\\d\\\\.cache\\\\huggingface\\\\datasets\\\\json\\\\default-72d455a728e5becd\\\\0.0.0\\\\4d80ec5faec344ea842e25017a662668bf00c8eec2b59a13536060e6e7492b91\\\\json-train.arrow'}]\n"}
+[1788369311175][stdout] {"timestamp": "2026-09-02T17:15:11.174826Z", "level": "info", "event": "Formatting dataset with format_type='auto'...\n"}
+[1788369311888][stdout] Unsloth: Model has no pad_token. Using pad_token = <|endoftext|>.
+[1788369311888][stdout] {"timestamp": "2026-09-02T17:15:11.887642Z", "level": "info", "event": "Dataset formatted successfully (278 samples, sharegpt)\n"}
+[1788369311904][stdout] {"timestamp": "2026-09-02T17:15:11.903479Z", "level": "info", "event": "\nClearing GPU memory before training..."}
+[1788369312223][stdout] {"timestamp": "2026-09-02T17:15:12.222458Z", "level": "info", "event": "Cleaning unsloth compiled cache (preserving ['Unsloth*Trainer.py']): C:\\Users\\d\\.unsloth\\studio\\compiled_cache"}
+[1788369312235][stdout] {"timestamp": "2026-09-02T17:15:12.233988Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788369312251][stdout] {"timestamp": "2026-09-02T17:15:12.250509Z", "level": "info", "event": "Dataset has images: False, audio: False"}
+[1788369315867][stdout] O^O/ \_/ \    Torch: 2.10.0+cu130. CUDA: 7.5. CUDA Toolkit: 13.0. Triton: 3.6.0
+[1788369315869][stdout] Unsloth: C:\m\echoself-complete has no pad_token. Using pad_token = <｜PAD▁TOKEN｜>.
+[1788369315869][stdout] Unsloth: C:\m\echoself-complete has no pad_token. Using pad_token = <｜PAD▁TOKEN｜>.
+[1788369315870][stdout] {"timestamp": "2026-09-02T17:15:15.865958Z", "level": "error", "event": "Error loading model: Unsloth: Could not find a valid pad token for C:\\m\\echoself-complete - please inspect the tokenizer. A temporary '<\uff5cPAD\u2581TOKEN\uff5c>' was added."}
+[1788369315870][stdout] {"timestamp": "2026-09-02T17:15:15.866948Z", "level": "error", "event": "Training error: Unsloth: Could not find a valid pad token for C:\\m\\echoself-complete - please inspect the tokenizer. A temporary '<\uff5cPAD\u2581TOKEN\uff5c>' was added."}
+=== LAST 160 LINES ===
+[1788369277270][stdout] {"timestamp": "2026-09-02T17:14:37.269636Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788369277287][stdout] {"timestamp": "2026-09-02T17:14:37.286674Z", "level": "info", "event": "request_completed", "method": "POST", "path": "/api/inference/transformers-upgrade-check", "status_code": 200, "process_time_ms": 56.55}
+[1788369277374][stdout] {"timestamp": "2026-09-02T17:14:37.374097Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788369277390][stdout] {"timestamp": "2026-09-02T17:14:37.390146Z", "level": "info", "event": "request_completed", "method": "POST", "path": "/api/models/remote-code-scan", "status_code": 200, "process_time_ms": 25.6}
+[1788369277520][stdout] {"timestamp": "2026-09-02T17:14:37.519585Z", "level": "info", "event": "Starting training job with model: C:\\m\\echoself-complete"}
+[1788369277522][stdout] {"timestamp": "2026-09-02T17:14:37.521371Z", "level": "info", "event": "Found local dataset file: C:\\Users\\d\\.unsloth\\studio\\assets\\datasets\\uploads\\bbfca2f1487a4275a4db89ea8d7382cc_echoself_training_complete.jsonl"}
+[1788369277558][stdout] {"timestamp": "2026-09-02T17:14:37.557471Z", "level": "info", "event": "video.unloaded"}
+[1788369277585][stdout] {"timestamp": "2026-09-02T17:14:37.584822Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788369277615][stdout] {"timestamp": "2026-09-02T17:14:37.614517Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788369277832][stdout] {"timestamp": "2026-09-02T17:14:37.832291Z", "level": "warning", "event": "Falling back to all visible GPUs; model may not fit: model=C:\\m\\echoself-complete selected=[0] usable_gb=2.0 required_gb=2.16 multi_gpu_overhead=0.85"}
+[1788369278031][stdout] {"timestamp": "2026-09-02T17:14:38.030822Z", "level": "info", "event": "Training subprocess started (pid=26332)"}
+[1788369278088][stdout] {"timestamp": "2026-09-02T17:14:38.087429Z", "level": "info", "event": "request_completed", "method": "POST", "path": "/api/train/start", "status_code": 200, "process_time_ms": 579.77}
+[1788369278339][stdout] {"timestamp": "2026-09-02T17:14:38.338029Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/train/runs/job_20260902_191437_9a3b2836", "status_code": 200, "process_time_ms": 109.84}
+[1788369278823][stdout] {"timestamp": "2026-09-02T17:14:38.822168Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/train/runs", "status_code": 200, "process_time_ms": 590.41}
+[1788369282542][stdout] {"timestamp": "2026-09-02T17:14:42.541576Z", "level": "info", "event": "Applied gpu_ids: CUDA_VISIBLE_DEVICES='0'"}
+[1788369282619][stdout] Hardware detected: CUDA -- NVIDIA GeForce MX550
+[1788369282619][stdout] {"timestamp": "2026-09-02T17:14:42.618894Z", "level": "info", "event": "Transformers tier default (5.5.0) selected for C:\\m\\echoself-complete (local config.json no match)"}
+[1788369282620][stdout] {"timestamp": "2026-09-02T17:14:42.618894Z", "level": "info", "event": "Using default transformers (5.5.0) for C:\\m\\echoself-complete"}
+[1788369282715][stdout] {"timestamp": "2026-09-02T17:14:42.714786Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788369282729][stdout] {"timestamp": "2026-09-02T17:14:42.728963Z", "level": "info", "event": "Loaded default model defaults from C:\\Users\\d\\.unsloth\\studio\\unsloth_studio\\Lib\\site-packages\\studio\\backend\\assets\\configs\\model_defaults\\default.yaml"}
+[1788369286032][stdout] {"timestamp": "2026-09-02T17:14:46.031607Z", "level": "info", "event": "causal-conv1d requirement resolved from model architecture: False"}
+[1788369286033][stdout] {"timestamp": "2026-09-02T17:14:46.032598Z", "level": "info", "event": "Installed fast-path hook on is_flash_linear_attention_available (rebound 0 modules)"}
+[1788369286204][stdout] {"timestamp": "2026-09-02T17:14:46.203292Z", "level": "info", "event": "Triton available \u2014 torch.compile enabled"}
+[1788369286552][stdout] {"timestamp": "2026-09-02T17:14:46.551437Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 16.23}
+[1788369289135][stdout] {"timestamp": "2026-09-02T17:14:49.134821Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/train/runs", "status_code": 200, "process_time_ms": 291.24}
+[1788369290167][stdout] {"timestamp": "2026-09-02T17:14:50.166439Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/liveness", "status_code": 200, "process_time_ms": 1.72}
+[1788369292651][stderr] W0902 19:14:52.649000 26332 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+[1788369296614][stdout] {"timestamp": "2026-09-02T17:14:56.613165Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 21.13}
+[1788369299181][stdout] {"timestamp": "2026-09-02T17:14:59.180988Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/train/runs", "status_code": 200, "process_time_ms": 317.59}
+[1788369306664][stdout] {"timestamp": "2026-09-02T17:15:06.663894Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 15.38}
+[1788369309517][stdout] {"timestamp": "2026-09-02T17:15:09.515538Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/train/runs", "status_code": 200, "process_time_ms": 674.86}
+[1788369309526][stdout] 🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning.
+[1788369309527][stdout] 🦥 Unsloth Zoo will now patch everything to make training faster!
+[1788369309527][stdout] {"timestamp": "2026-09-02T17:15:09.525602Z", "level": "info", "event": "Subprocess loaded transformers 5.5.0"}
+[1788369309528][stdout] {"timestamp": "2026-09-02T17:15:09.528598Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788369309542][stdout] {"timestamp": "2026-09-02T17:15:09.541648Z", "level": "info", "event": "Transformers tier default (5.5.0) selected for C:/m/echoself-complete (local config.json no match)"}
+[1788369309542][stdout] {"timestamp": "2026-09-02T17:15:09.542644Z", "level": "info", "event": "pre_detect: audio_type=None, is_audio=False, is_audio_vlm=False, is_vlm=False"}
+[1788369309555][stdout] {"timestamp": "2026-09-02T17:15:09.555201Z", "level": "info", "event": "Pre-loaded tokenizer for C:\\m\\echoself-complete"}
+[1788369309556][stdout] {"timestamp": "2026-09-02T17:15:09.556200Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788369309558][stdout] {"timestamp": "2026-09-02T17:15:09.557199Z", "level": "info", "event": "torchcodec is unusable; decoding dataset audio with soundfile"}
+[1788369311175][stdout] {"timestamp": "2026-09-02T17:15:11.174826Z", "level": "info", "event": "Loaded 278 samples from local files\n"}
+[1788369311175][stdout] {"timestamp": "2026-09-02T17:15:11.174826Z", "level": "info", "event": "[DEBUG] Dataset cache_files: [{'filename': 'C:\\\\Users\\\\d\\\\.cache\\\\huggingface\\\\datasets\\\\json\\\\default-72d455a728e5becd\\\\0.0.0\\\\4d80ec5faec344ea842e25017a662668bf00c8eec2b59a13536060e6e7492b91\\\\json-train.arrow'}]\n"}
+[1788369311175][stdout] {"timestamp": "2026-09-02T17:15:11.174826Z", "level": "info", "event": "Formatting dataset with format_type='auto'...\n"}
+[1788369311570][stdout] {"timestamp": "2026-09-02T17:15:11.569624Z", "level": "info", "event": "\ud83d\udcdd No chat template found \u2014 applying default ChatML template (base model)"}
+[1788369311570][stderr] [unsloth.chat_templates|WARNING]Unsloth: Will map <|im_end|> to EOS = <|endoftext|>.
+[1788369311888][stdout] Unsloth: Model has no pad_token. Using pad_token = <|endoftext|>.
+[1788369311888][stdout] {"timestamp": "2026-09-02T17:15:11.887642Z", "level": "info", "event": "Dataset formatted successfully (278 samples, sharegpt)\n"}
+[1788369311904][stdout] {"timestamp": "2026-09-02T17:15:11.903479Z", "level": "info", "event": "\nClearing GPU memory before training..."}
+[1788369312223][stdout] {"timestamp": "2026-09-02T17:15:12.222458Z", "level": "info", "event": "Cleaning unsloth compiled cache (preserving ['Unsloth*Trainer.py']): C:\\Users\\d\\.unsloth\\studio\\compiled_cache"}
+[1788369312235][stdout] {"timestamp": "2026-09-02T17:15:12.233988Z", "level": "info", "event": "Could not determine whether C:\\m\\echoself-complete is an audio model: tokenizer_config.json was unreadable (gated, offline or upstream error)"}
+[1788369312251][stdout] {"timestamp": "2026-09-02T17:15:12.250509Z", "level": "info", "event": "Audio type: None, is_audio: False, is_audio_vlm: False"}
+[1788369312251][stdout] {"timestamp": "2026-09-02T17:15:12.250509Z", "level": "info", "event": "Dataset has images: False, audio: False"}
+[1788369312251][stdout] {"timestamp": "2026-09-02T17:15:12.250509Z", "level": "info", "event": "Using VLM path: False"}
+[1788369312251][stdout] {"timestamp": "2026-09-02T17:15:12.250509Z", "level": "info", "event": "\nLoading text model: C:\\m\\echoself-complete"}
+[1788369312251][stdout] {"timestamp": "2026-09-02T17:15:12.250509Z", "level": "info", "event": "Using device_map='sequential' (1 GPU(s) visible)"}
+[1788369314938][stderr] The tied weights mapping and config for this model specifies to tie transformer.wte.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+[1788369315866][stdout] ==((====))==  Unsloth 2026.8.22: Fast Gpt2 patching. Transformers: 5.5.0.
+[1788369315867][stdout]    \\   /|    NVIDIA GeForce MX550. Num GPUs = 1. Max memory: 2.0 GB. Platform: Windows.
+[1788369315867][stdout] O^O/ \_/ \    Torch: 2.10.0+cu130. CUDA: 7.5. CUDA Toolkit: 13.0. Triton: 3.6.0
+[1788369315867][stdout] \        /    Bfloat16 = FALSE. FA [Xformers = 0.0.34. FA2 = False]
+[1788369315868][stdout]  "-____-"     Free license: http://github.com/unslothai/unsloth
+[1788369315868][stdout] Unsloth: Fast downloading is enabled - ignore downloading bars which are red colored!
+[1788369315869][stdout] Unsloth: Float16 full finetuning uses more memory since we upcast weights to float32.
+[1788369315869][stdout] Unsloth: C:\m\echoself-complete has no pad_token. Using pad_token = <｜PAD▁TOKEN｜>.
+[1788369315869][stdout] Unsloth: C:\m\echoself-complete has no pad_token. Using pad_token = <｜PAD▁TOKEN｜>.
+[1788369315870][stdout] {"timestamp": "2026-09-02T17:15:15.865958Z", "level": "error", "event": "Error loading model: Unsloth: Could not find a valid pad token for C:\\m\\echoself-complete - please inspect the tokenizer. A temporary '<\uff5cPAD\u2581TOKEN\uff5c>' was added."}
+[1788369315870][stdout] {"timestamp": "2026-09-02T17:15:15.866948Z", "level": "error", "event": "Training error: Unsloth: Could not find a valid pad token for C:\\m\\echoself-complete - please inspect the tokenizer. A temporary '<\uff5cPAD\u2581TOKEN\uff5c>' was added."}
+[1788369316717][stdout] {"timestamp": "2026-09-02T17:15:16.716341Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 16.34}
+[1788369316857][stdout] {"timestamp": "2026-09-02T17:15:16.856506Z", "level": "info", "event": "request_completed", "method": "POST", "path": "/api/train/progress", "status_code": 200, "process_time_ms": 38315.7}
+[1788369326766][stdout] {"timestamp": "2026-09-02T17:15:26.765706Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 21.24}
+[1788369336823][stdout] {"timestamp": "2026-09-02T17:15:36.822491Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 15.12}
+[1788369346895][stdout] {"timestamp": "2026-09-02T17:15:46.894723Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 18.11}
+[1788369350271][stdout] {"timestamp": "2026-09-02T17:15:50.270942Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/liveness", "status_code": 200, "process_time_ms": 2.75}
+[1788369356978][stdout] {"timestamp": "2026-09-02T17:15:56.977449Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 15.12}
+[1788369367032][stdout] {"timestamp": "2026-09-02T17:16:07.031811Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 18.92}
+[1788369377093][stdout] {"timestamp": "2026-09-02T17:16:17.092104Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 19.05}
+[1788369387165][stdout] {"timestamp": "2026-09-02T17:16:27.164443Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 15.55}
+[1788369397235][stdout] {"timestamp": "2026-09-02T17:16:37.234725Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 13.46}
+[1788369407306][stdout] {"timestamp": "2026-09-02T17:16:47.305490Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 19.0}
+[1788369410424][stdout] {"timestamp": "2026-09-02T17:16:50.423581Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/liveness", "status_code": 200, "process_time_ms": 2.67}
+[1788369417363][stdout] {"timestamp": "2026-09-02T17:16:57.361477Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 11.64}
+[1788369427427][stdout] {"timestamp": "2026-09-02T17:17:07.425810Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 21.93}
+[1788369437496][stdout] {"timestamp": "2026-09-02T17:17:17.496284Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 15.36}
+[1788369447562][stdout] {"timestamp": "2026-09-02T17:17:27.561233Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 13.73}
+[1788369457676][stdout] {"timestamp": "2026-09-02T17:17:37.676013Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 17.64}
+[1788369467786][stdout] {"timestamp": "2026-09-02T17:17:47.784887Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 17.41}
+[1788369470488][stdout] {"timestamp": "2026-09-02T17:17:50.487114Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/liveness", "status_code": 200, "process_time_ms": 2.96}
+[1788369477881][stdout] {"timestamp": "2026-09-02T17:17:57.881219Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 12.87}
+[1788369487981][stdout] {"timestamp": "2026-09-02T17:18:07.981259Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 14.42}
+[1788369498079][stdout] {"timestamp": "2026-09-02T17:18:18.078609Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 14.95}
+[1788369508191][stdout] {"timestamp": "2026-09-02T17:18:28.190600Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 16.68}
+[1788369518335][stdout] {"timestamp": "2026-09-02T17:18:38.334602Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 26.22}
+[1788369528520][stdout] {"timestamp": "2026-09-02T17:18:48.519058Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 23.51}
+[1788369530529][stdout] {"timestamp": "2026-09-02T17:18:50.528794Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/liveness", "status_code": 200, "process_time_ms": 2.37}
+[1788369538602][stdout] {"timestamp": "2026-09-02T17:18:58.600926Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 13.63}
+[1788369548713][stdout] {"timestamp": "2026-09-02T17:19:08.711825Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 16.3}
+[1788369558827][stdout] {"timestamp": "2026-09-02T17:19:18.827036Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 16.47}
+[1788369568912][stdout] {"timestamp": "2026-09-02T17:19:28.911818Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 16.74}
+[1788369578998][stdout] {"timestamp": "2026-09-02T17:19:38.998055Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 16.19}
+[1788369589103][stdout] {"timestamp": "2026-09-02T17:19:49.102501Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 18.59}
+[1788369590590][stdout] {"timestamp": "2026-09-02T17:19:50.589481Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/liveness", "status_code": 200, "process_time_ms": 2.92}
+[1788369599215][stdout] {"timestamp": "2026-09-02T17:19:59.214826Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 20.7}
+[1788369609296][stdout] {"timestamp": "2026-09-02T17:20:09.295979Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 21.38}
+[1788369619400][stdout] {"timestamp": "2026-09-02T17:20:19.399352Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 16.43}
+[1788369629498][stdout] {"timestamp": "2026-09-02T17:20:29.497931Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 20.06}
+[1788369639619][stdout] {"timestamp": "2026-09-02T17:20:39.618078Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 22.9}
+[1788369649702][stdout] {"timestamp": "2026-09-02T17:20:49.702072Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 16.24}
+[1788369650685][stdout] {"timestamp": "2026-09-02T17:20:50.684389Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/liveness", "status_code": 200, "process_time_ms": 2.95}
+[1788369659795][stdout] {"timestamp": "2026-09-02T17:20:59.794935Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 20.03}
+[1788369669895][stdout] {"timestamp": "2026-09-02T17:21:09.894736Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 15.58}
+[1788369679975][stdout] {"timestamp": "2026-09-02T17:21:19.974964Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 12.46}
+[1788369690073][stdout] {"timestamp": "2026-09-02T17:21:30.072011Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 22.64}
+[1788369700173][stdout] {"timestamp": "2026-09-02T17:21:40.173530Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 18.53}
+[1788369710238][stdout] {"timestamp": "2026-09-02T17:21:50.237594Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 13.25}
+[1788369710742][stdout] {"timestamp": "2026-09-02T17:21:50.742234Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/liveness", "status_code": 200, "process_time_ms": 1.9}
+[1788369720312][stdout] {"timestamp": "2026-09-02T17:22:00.310824Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 19.0}
+[1788369722448][stdout] {"timestamp": "2026-09-02T17:22:02.447550Z", "level": "info", "event": "request_completed", "method": "POST", "path": "/api/auth/refresh", "status_code": 200, "process_time_ms": 51.97}
+[1788369730415][stdout] {"timestamp": "2026-09-02T17:22:10.415371Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 17.15}
+[1788369740501][stdout] {"timestamp": "2026-09-02T17:22:20.501226Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 15.24}
+[1788369750597][stdout] {"timestamp": "2026-09-02T17:22:30.597083Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 16.21}
+[1788369760687][stdout] {"timestamp": "2026-09-02T17:22:40.686858Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 15.86}
+[1788369770774][stdout] {"timestamp": "2026-09-02T17:22:50.774227Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 15.2}
+[1788369770807][stdout] {"timestamp": "2026-09-02T17:22:50.806105Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/liveness", "status_code": 200, "process_time_ms": 2.21}
+[1788369780893][stdout] {"timestamp": "2026-09-02T17:23:00.892663Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 25.15}
+[1788369790983][stdout] {"timestamp": "2026-09-02T17:23:10.982461Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 17.16}
+[1788369801072][stdout] {"timestamp": "2026-09-02T17:23:21.071442Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 17.27}
+[1788369811165][stdout] {"timestamp": "2026-09-02T17:23:31.164648Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 15.56}
+[1788369821251][stdout] {"timestamp": "2026-09-02T17:23:41.251159Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 16.26}
+[1788369830868][stdout] {"timestamp": "2026-09-02T17:23:50.867353Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/liveness", "status_code": 200, "process_time_ms": 2.09}
+[1788369831334][stdout] {"timestamp": "2026-09-02T17:23:51.333562Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 13.65}
+[1788369841445][stdout] {"timestamp": "2026-09-02T17:24:01.444602Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 14.31}
+[1788369851529][stdout] {"timestamp": "2026-09-02T17:24:11.529235Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 17.32}
+[1788369861610][stdout] {"timestamp": "2026-09-02T17:24:21.610308Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 15.9}
+[1788369871677][stdout] {"timestamp": "2026-09-02T17:24:31.676924Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 14.71}
+[1788369881740][stdout] {"timestamp": "2026-09-02T17:24:41.739229Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 21.78}
+[1788369890899][stdout] {"timestamp": "2026-09-02T17:24:50.898774Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/liveness", "status_code": 200, "process_time_ms": 1.73}
+[1788369891791][stdout] {"timestamp": "2026-09-02T17:24:51.790000Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 14.63}
+[1788369901856][stdout] {"timestamp": "2026-09-02T17:25:01.856374Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 22.25}
+[1788369911914][stdout] {"timestamp": "2026-09-02T17:25:11.913743Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 14.41}
+[1788369921979][stdout] {"timestamp": "2026-09-02T17:25:21.978713Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 15.3}
+[1788369932034][stdout] {"timestamp": "2026-09-02T17:25:32.034466Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 15.44}
+[1788369942088][stdout] {"timestamp": "2026-09-02T17:25:42.088216Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 15.62}
+[1788369950442][stdout] {"timestamp": "2026-09-02T17:25:50.441409Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/models/list", "status_code": 200, "process_time_ms": 17.98}
+[1788369951079][stdout] {"timestamp": "2026-09-02T17:25:51.078122Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/status", "status_code": 200, "process_time_ms": 650.34}
+[1788369951084][stdout] {"timestamp": "2026-09-02T17:25:51.083651Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/liveness", "status_code": 200, "process_time_ms": 3.07}
+[1788369952142][stdout] {"timestamp": "2026-09-02T17:25:52.141430Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 17.68}
+[1788369962199][stdout] {"timestamp": "2026-09-02T17:26:02.199019Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 15.04}
+[1788369972249][stdout] {"timestamp": "2026-09-02T17:26:12.248169Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 13.45}
+[1788369982294][stdout] {"timestamp": "2026-09-02T17:26:22.294333Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 13.89}
+[1788369992371][stdout] {"timestamp": "2026-09-02T17:26:32.370113Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 17.05}
+[1788370002468][stdout] {"timestamp": "2026-09-02T17:26:42.467779Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 16.61}
+[1788370011137][stdout] {"timestamp": "2026-09-02T17:26:51.135956Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/liveness", "status_code": 200, "process_time_ms": 2.65}
+[1788370012529][stdout] {"timestamp": "2026-09-02T17:26:52.528071Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 18.83}
+[1788370022617][stdout] {"timestamp": "2026-09-02T17:27:02.616956Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 13.59}
+[1788370032699][stdout] {"timestamp": "2026-09-02T17:27:12.699224Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 12.83}
+[1788370042796][stdout] {"timestamp": "2026-09-02T17:27:22.795338Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 13.75}
+[1788370052890][stdout] {"timestamp": "2026-09-02T17:27:32.889832Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 12.21}
+[1788370062992][stdout] {"timestamp": "2026-09-02T17:27:42.992582Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 12.4}
+[1788370071200][stdout] {"timestamp": "2026-09-02T17:27:51.199755Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/liveness", "status_code": 200, "process_time_ms": 2.91}
+[1788370073085][stdout] {"timestamp": "2026-09-02T17:27:53.084512Z", "level": "info", "event": "request_completed", "method": "GET", "path": "/api/inference/monitor", "status_code": 200, "process_time_ms": 15.39}

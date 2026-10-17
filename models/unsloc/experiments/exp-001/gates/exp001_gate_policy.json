@@ -1,0 +1,47 @@
+{
+  "schema": "https://schemas.deep-tree-echo.org/dte.exp001-gate-policy/v1",
+  "experiment_id": "exp-001-relation-balanced-curriculum",
+  "selection_unit": "best validation checkpoint per arm and seed",
+  "checkpoint_gates": {
+    "required_steps": [12, 24, 36, 48, 60],
+    "all_metrics_finite": true,
+    "maximum_gradient_norm": 10.0,
+    "maximum_relative_weight_delta": 0.02,
+    "vocab_size": 8192,
+    "token_ids": {
+      "pad_token_id": 0,
+      "unk_token_id": 1,
+      "bos_token_id": 2,
+      "eos_token_id": 3
+    },
+    "unknown_tokens_allowed": 0,
+    "roundtrip_failures_allowed": 0,
+    "maximum_validation_regression_from_start": 0.0,
+    "maximum_regression_from_best": 0.02
+  },
+  "matched_experiment_gates": {
+    "minimum_successful_seeds": 2,
+    "target_relation_loss": "relation_balanced < same_seed_baseline",
+    "balance_relation_loss_tolerance": 0.02,
+    "overall_validation_loss_tolerance": 0.02,
+    "negative_context_loss_tolerance": 0.02,
+    "minimum_layer_relation_separability_delta": 0.0,
+    "minimum_cross_seed_linear_cka": 0.8,
+    "same_training_sample_multiset": true,
+    "same_training_token_count": true,
+    "same_model_optimizer_schedule": true
+  },
+  "blocking_manual_or_generation_gates": {
+    "identity_probe_human_adjudication": "required",
+    "balance_probe_human_adjudication": "required",
+    "catchphrase_rate_no_material_increase": "required",
+    "distinct_2_non_inferiority": "required",
+    "semantic_response_entropy_non_inferiority": "required",
+    "protected_canary_extractions_allowed": 0,
+    "source_overlap_no_material_increase": "required",
+    "invariant_violations_allowed": 0
+  },
+  "promotion_rule": "No automatic promotion unless every checkpoint gate and matched-experiment gate passes for both seeds and every blocking manual-or-generation gate has registered evidence.",
+  "test_policy": "The test split is evaluated only after checkpoint selection and never selects a checkpoint or tunes a threshold.",
+  "status": "registered"
+}

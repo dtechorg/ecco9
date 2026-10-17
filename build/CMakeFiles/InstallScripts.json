@@ -1,0 +1,9 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/d/cog/ecco9/build/cmake_install.cmake",
+		"/home/d/cog/ecco9/build/ml/backend/ggml/ggml/src/cmake_install.cmake",
+		"/home/d/cog/ecco9/build/ml/backend/ggml/ggml/src/ggml-cpu/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

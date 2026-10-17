@@ -1,0 +1,195 @@
+TRAINER=C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2033:        )
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2034:        return result_dataset
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2035:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2036:    def _preprocess_bicodec_dataset(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2037:        self,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2038:        dataset,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2039:        custom_format_mapping = None,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2040:    ):
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2041:        """Preprocess dataset for Spark-TTS training with BiCodec tokenizer.
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2042:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2043:        Mirrors Spark_TTS_(0_5B).ipynb: encode audio with BiCodec (semantic +
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2044:        global tokens), format as special-token text strings for SFTTrainer
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2045:        with dataset_text_field="text".
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2046:        """
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2047:        import torch
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2048:        import numpy as np
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2049:        import torchaudio.transforms as T
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2050:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2051:        # Spark-TTS BiCodec unvalidated on Intel XPU; keep the pre-PR CPU fallback.
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2052:        device = "cuda" if torch.cuda.is_available() else "cpu"
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2053:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2054:        self._update_progress(status_message = "Preparing Spark-TTS codec source...")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2055:        spark_code_dir = ensure_spark_tts_source(self._spark_tts_repo_dir)
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2056:        self._spark_tts_code_dir = spark_code_dir
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2057:        BiCodecTokenizer = import_sparktts_module(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2058:            "sparktts.models.audio_tokenizer",
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2059:            spark_code_dir,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2060:        ).BiCodecTokenizer
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2061:        audio_volume_normalize = import_sparktts_module(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2062:            "sparktts.utils.audio",
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2063:            spark_code_dir,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2064:        ).audio_volume_normalize
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2065:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2066:        resolved = self._resolve_audio_columns(dataset, custom_format_mapping)
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2067:        audio_col = resolved["audio_col"]
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2068:        text_col = resolved["text_col"]
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2069:        speaker_col = resolved["speaker_col"]
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2229:        return result_dataset
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2230:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2231:    def _preprocess_dac_dataset(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2232:        self,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2233:        dataset,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2234:        custom_format_mapping = None,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2235:    ):
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2236:        """Preprocess dataset for OuteTTS training with DAC codec.
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2237:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2238:        Mirrors Oute_TTS_(1B).ipynb DataCreationV3: Whisper for word timings,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2239:        OuteTTS AudioProcessor for speaker representations, PromptProcessor for
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2240:        training prompts. Outputs text strings for SFTTrainer with
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2241:        dataset_text_field="text".
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2242:        """
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2243:        import io
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2244:        import tempfile
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2245:        import torch
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2246:        import numpy as np
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2247:        import soundfile as sf
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2248:        from datasets import Dataset as HFDataset
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2249:        from utils.paths import ensure_dir, tmp_root
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2250:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2251:        # OuteTTS DAC/Whisper preprocess unvalidated on Intel XPU; CPU fallback kept.
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2252:        device = "cuda" if torch.cuda.is_available() else "cpu"
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2253:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2254:        self._update_progress(status_message = "Preparing OuteTTS codec source...")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2255:        outetts_code_dir = ensure_outetts_source()
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2256:        self._outetts_code_dir = outetts_code_dir
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2257:        AudioProcessor = import_outetts_module(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2258:            "outetts.version.v3.audio_processor",
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2259:            outetts_code_dir,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2260:        ).AudioProcessor
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2261:        PromptProcessor = import_outetts_module(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2262:            "outetts.version.v3.prompt_processor",
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2263:            outetts_code_dir,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2264:        ).PromptProcessor
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:2265:        OuteTTSModelConfig = import_outetts_module(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3501:                    * world_size
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3502:                )
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3503:                resolved_epochs = (max_steps * per_step) / rows if rows else None
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3504:            except Exception:  # noqa: BLE001 - unresolvable stays unresolved
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3505:                resolved_epochs = None
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3506:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3507:        try:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3508:            decision = decide_online_tokenization(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3509:                dataset = train_dataset,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3510:                eval_dataset = eval_dataset,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3511:                processing_class = self.tokenizer,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3512:                model = self.model,
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3513:                text_field = config_args.get("dataset_text_field", "text") or "text",
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3514:                packing = bool(config_args.get("packing", False)),
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3515:                is_vlm = bool(self.is_vlm),
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3516:                is_audio = bool(self.is_audio or self._cuda_audio_used),
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3517:                is_audio_vlm = bool(self.is_audio_vlm),
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3518:                is_deepseek_ocr = bool(is_deepseek_ocr),
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3519:                is_cpt = bool(training_args.get("is_cpt", False)),
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3520:                raw_text_mode = bool(raw_text_mode),
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3521:                has_custom_collator = data_collator is not None,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3522:                train_on_completions = bool(training_args.get("train_on_completions", False)),
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3523:                dataset_streaming = bool(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3524:                    training_args.get("dataset_streaming", False)
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3525:                    or detect_streaming_dataset(train_dataset)
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3526:                ),
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3527:                num_train_epochs = config_args.get("num_train_epochs"),
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3528:                max_steps = config_args.get("max_steps"),
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3529:                grad_accum = config_args.get("gradient_accumulation_steps", 1),
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3530:                resolved_max_steps_epochs = resolved_epochs,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3531:            )
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3532:        except Exception as exc:  # noqa: BLE001 - a gating failure must not fail a run
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3533:            logger.warning(f"Online tokenization gating failed, using eager path: {exc}")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3534:            return OnlineTokenizationDecision(enabled = False, reason = f"gating error: {exc}")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3535:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3536:        logger.info(f"{decision.as_log_line()}\n")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3537:        if not decision.enabled:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3538:            return decision
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3539:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3540:        try:
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3541:            text_field = config_args.get("dataset_text_field", "text") or "text"
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3542:            max_length = int(config_args.get("max_seq_length") or 2048)
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3543:            # The generated `__init__` clamps `max_seq_length` to the model's cap
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3544:            # and derives `max_length` from it, but runs after this. Apply the same
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3545:            # cap here or the transform truncates wider than the eager map it
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3546:            # replaces, and the attestation claims a width nothing enforced.
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3547:            model_cap = getattr(self.model, "max_seq_length", None)
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3548:            try:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3549:                if model_cap is not None and 0 < int(model_cap) < max_length:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3550:                    logger.info(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3551:                        f"Online tokenization: max_length {max_length} exceeds the "
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3552:                        f"model's {int(model_cap)}, using the model's\n"
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3553:                    )
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3554:                    max_length = int(model_cap)
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3555:            except (TypeError, ValueError):
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3556:                pass
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3557:            add_special_tokens = resolve_add_special_tokens(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3558:                self.tokenizer, first_sample_text(train_dataset, text_field)
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3559:            )
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3560:            quiet_tokenizer_fork_warning()
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3561:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3562:            view = attach_online_tokenization(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3563:                train_dataset,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3564:                tokenizer = self.tokenizer,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:3565:                text_field = text_field,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4089:                label = "audio VLM" if self.is_audio_vlm else "vision"
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4090:                logger.info(f"Configuring {label} model training parameters\n")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4091:                optim_value = training_args.get("optim", "adamw_torch_fused")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4092:                lr_scheduler_type_value = training_args.get("lr_scheduler_type", "cosine")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4093:                config_args.update(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4094:                    {
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4095:                        "optim": optim_value,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4096:                        "lr_scheduler_type": lr_scheduler_type_value,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4097:                        "gradient_checkpointing": True,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4098:                        "gradient_checkpointing_kwargs": {"use_reentrant": False},
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4099:                        "max_grad_norm": 0.3,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4100:                        "remove_unused_columns": False,
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4101:                        "dataset_text_field": "",
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4102:                        "dataset_kwargs": {"skip_prepare_dataset": True},
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4103:                        "max_length": training_args.get("max_seq_length", 2048),
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4104:                    }
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4105:                )
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4106:            else:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4107:                is_cpt = training_args.get("is_cpt", False)
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4108:                self.is_cpt = is_cpt
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4109:                if is_cpt:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4110:                    logger.info("Configuring Continued Pretraining (CPT) parameters\n")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4111:                elif raw_text_mode:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4112:                    logger.info("Configuring raw-text training parameters\n")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4113:                else:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4114:                    logger.info("Configuring text model training parameters\n")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4115:                config_args.update(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4116:                    {
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4117:                        "optim": optim_value,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4118:                        "lr_scheduler_type": lr_scheduler_type_value,
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4119:                        "dataset_text_field": "text",
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4120:                    }
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4121:                )
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4122:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4123:                # Packing for text models only (DeepSeek OCR is VLM)
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4124:                if not is_deepseek_ocr:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4125:                    packing_enabled = training_args.get("packing", False)
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4126:                    if packing_enabled and training_args.get("dataset_streaming", False):
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4127:                        logger.warning(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4128:                            "Sequence packing is enabled with dataset streaming: "
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4129:                            "max_steps governs training length and packed-sample "
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4130:                            "counts are approximate since the stream length is unknown.\n"
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4131:                        )
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4132:                    config_args["packing"] = packing_enabled
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4133:                    logger.info(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4134:                        f"Sequence packing: {'enabled' if packing_enabled else 'disabled'}\n"
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4135:                    )
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4136:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4137:            # Audio codec overrides — BiCodec/DAC use the text SFTTrainer path
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4138:            if self._audio_type == "bicodec":
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4139:                config_args["packing"] = False
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4140:                logger.info("Applied BiCodec overrides: packing=False\n")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4141:            elif self._audio_type == "dac":
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4142:                config_args["packing"] = False
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4143:                logger.info("Applied DAC overrides: packing=False\n")

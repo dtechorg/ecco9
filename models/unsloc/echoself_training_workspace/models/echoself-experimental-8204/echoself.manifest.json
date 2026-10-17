@@ -1,0 +1,91 @@
+{
+  "schema": "https://schemas.deep-tree-echo.org/echoself.manifest/v1",
+  "name": "echoself-experimental",
+  "version": "2.0.0-experimental.1",
+  "mode": "experimental",
+  "architecture": "GPT2LMHeadModel",
+  "model_artifact": {
+    "schema": "https://schemas.deep-tree-echo.org/dte.artifact/v1",
+    "digest": "sha256:7dcf8b599d375e787408c3b05b55b0f4572c80a143a2c56a0341f9448b084418",
+    "kind": "model",
+    "media_type": "application/vnd.deep-tree-echo.directory+tree",
+    "bytes": 22791200,
+    "locations": [
+      "file:///home/ubuntu/echoself_training_workspace/models/echoself-experimental-8204"
+    ],
+    "producer_run": "echoself-model-adaptation/1.0.0",
+    "parents": [],
+    "compatibility": {
+      "tokenizer_digest": "sha256:f6db1a177b0aef1c3878b355780cf49f4874bddde5ed2884491b3f886f247645",
+      "vocab_size": 8204,
+      "grammar": "dte.cognitive-grammar/1.0.0",
+      "mode": "experimental"
+    },
+    "extensions": {}
+  },
+  "tokenizer_artifact": {
+    "schema": "https://schemas.deep-tree-echo.org/dte.artifact/v1",
+    "digest": "sha256:c2dab1948563ac7a8c6f66de14d25ff260b4b5f7e5100a0461822686ecbe4e16",
+    "kind": "tokenizer",
+    "media_type": "application/vnd.deep-tree-echo.directory+tree",
+    "bytes": 696972,
+    "locations": [
+      "file:///home/ubuntu/echoself_training_workspace/tokenizers/experimental-8192"
+    ],
+    "producer_run": "echoself-tokenizer-training/1.0.0",
+    "parents": [],
+    "compatibility": {
+      "ordered_vocabulary_digest": "sha256:a9593d302c2ff1ad3e2205fbd9f3fa717f8d2ea9fd8b23202a33eb366f27bb5b",
+      "vocab_size": 8204,
+      "mode": "experimental"
+    },
+    "extensions": {}
+  },
+  "dataset_artifact": {
+    "schema": "https://schemas.deep-tree-echo.org/dte.artifact/v1",
+    "digest": "sha256:e806724f074795f79c71a338db1f01c16d5203a0ae450399f90b7b6658e4dcb2",
+    "kind": "dataset",
+    "media_type": "application/vnd.deep-tree-echo.directory+tree",
+    "bytes": 8323965,
+    "locations": [
+      "file:///home/ubuntu/echoself_training_workspace/corpora/experimental"
+    ],
+    "producer_run": "dte-corpus-compiler/1.0.0",
+    "parents": [
+      "sha256:701bc7107934b3019485a4017519a9b250fa9987989ef325879a0cfd9b816f73"
+    ],
+    "compatibility": {
+      "schema": "dte.training-example/v1",
+      "grammar": "dte.cognitive-grammar/1.0.0",
+      "tokenizer_digest": "sha256:f6db1a177b0aef1c3878b355780cf49f4874bddde5ed2884491b3f886f247645",
+      "mode": "experimental"
+    },
+    "extensions": {}
+  },
+  "split_outputs": {
+    "train": {
+      "path": "/home/ubuntu/echoself_training_workspace/corpora/experimental/echoself-cognitive-experimental.train.alpaca.jsonl",
+      "digest": "sha256:99b16952deb3ac3da33525dbbac675981e41bf87db96dc75f692313eb5cec843",
+      "rows": 222
+    },
+    "validation": {
+      "path": "/home/ubuntu/echoself_training_workspace/corpora/experimental/echoself-cognitive-experimental.validation.alpaca.jsonl",
+      "digest": "sha256:ac8437006f1fb5bf8a72fb537d9654f10e65de128191dc380abe252c38ec11e1",
+      "rows": 34
+    },
+    "test": {
+      "path": "/home/ubuntu/echoself_training_workspace/corpora/experimental/echoself-cognitive-experimental.test.alpaca.jsonl",
+      "digest": "sha256:878b5dfac546e7a8c9129b3394fa9eaf83507a5f6766cfeaaeee1b88a0c61ff3",
+      "rows": 22
+    }
+  },
+  "source_dataset_digest": "sha256:701bc7107934b3019485a4017519a9b250fa9987989ef325879a0cfd9b816f73",
+  "platform_contract": "dte.platform/v1",
+  "cognitive_grammar": "dte.cognitive-grammar/1.0.0",
+  "compatibility": {
+    "openai_chat_extension": "dte.runtime/v1",
+    "training_example": "dte.training-example/v1",
+    "training_run": "dte.training-run/v1",
+    "artifact": "dte.artifact/v1"
+  }
+}

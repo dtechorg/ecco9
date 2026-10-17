@@ -1,0 +1,2 @@
+SITE_PACKAGES=C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages
+FILES_SCANNED=1545

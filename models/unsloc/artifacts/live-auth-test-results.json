@@ -1,0 +1,47 @@
+[
+  {
+    "path": "/api/health",
+    "status": 200,
+    "ok": true,
+    "body": {
+      "status": "healthy",
+      "service": "Unsloth UI Backend",
+      "supports_desktop_auth": true
+    }
+  },
+  {
+    "path": "/api/inference/status",
+    "status": 403,
+    "ok": false,
+    "body": {"detail": "Password change required"}
+  },
+  {
+    "path": "/api/models/list",
+    "status": 403,
+    "ok": false,
+    "body": {"detail": "Password change required"}
+  },
+  {
+    "path": "/api/train/hardware",
+    "status": 403,
+    "ok": false,
+    "body": {"detail": "Password change required"}
+  },
+  {
+    "path": "/api/datasets/local",
+    "status": 403,
+    "ok": false,
+    "body": {"detail": "Password change required"}
+  },
+  {
+    "path": "/v1/models",
+    "status": 403,
+    "ok": false,
+    "body": {
+      "error": {
+        "message": "Password change required",
+        "type": "permission_error"
+      }
+    }
+  }
+]

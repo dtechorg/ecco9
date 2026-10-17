@@ -1,0 +1,6 @@
+embedding: false
+model_path: llamacpp/models/lucy_128k-Q4_K_M/model.gguf
+model_sha256: bf959f8c3855a6104b53f835fc0d93e6756c80d524cc92dadef5bb886d3e18ed
+model_size_bytes: 1107410176
+name: lucy_128k-Q4_K_M
+size_bytes: 1107410176

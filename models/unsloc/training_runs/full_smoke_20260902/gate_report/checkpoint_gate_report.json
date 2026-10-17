@@ -1,0 +1,111 @@
+{
+  "schema": "dte.checkpoint-gate/1.0.0",
+  "run_dir": "C:\\m\\unsloc\\training_runs\\full_smoke_20260902",
+  "baseline_model": "C:\\m\\unsloc\\echoself_training_workspace\\models\\echoself-stable-8192",
+  "device": "cuda",
+  "validation_dataset": "C:\\m\\unsloc\\echoself_training_workspace\\corpora\\stable\\echoself-cognitive-stable.validation.alpaca.jsonl",
+  "test_dataset": "C:\\m\\unsloc\\echoself_training_workspace\\corpora\\stable\\echoself-cognitive-stable.test.alpaca.jsonl",
+  "tokenizer_integrity": {
+    "vocab_size": 8192,
+    "token_ids": {
+      "pad_token_id": 0,
+      "unk_token_id": 1,
+      "bos_token_id": 2,
+      "eos_token_id": 3
+    },
+    "vocab_size_valid": true,
+    "token_ids_valid": true
+  },
+  "baseline_validation": {
+    "rows": 34,
+    "tokens_first_window": 27139,
+    "tokens_full_coverage": 36964,
+    "truncated_rows": 20,
+    "truncated_fraction": 0.5882352941176471,
+    "sequence_min": 249,
+    "sequence_max": 2700,
+    "unknown_tokens": 0,
+    "roundtrip_failures": 0,
+    "trainer_aligned_loss": 9.04870326338303,
+    "trainer_aligned_perplexity": 8507.49878349539,
+    "full_coverage_chunked_loss": 9.050223697665036,
+    "full_coverage_chunked_perplexity": 8520.44371476482
+  },
+  "thresholds": {
+    "maximum_gradient_norm": 10.0,
+    "maximum_relative_weight_delta": 0.02,
+    "maximum_regression_from_best": 0.02
+  },
+  "candidates": [
+    {
+      "name": "checkpoint-5",
+      "path": "C:\\m\\unsloc\\training_runs\\full_smoke_20260902\\checkpoint-5",
+      "missing_files": [],
+      "numeric_health": {
+        "global_step": 5,
+        "epoch": 0.625,
+        "train_losses": [
+          9.043209075927734,
+          9.046513557434082,
+          9.018267631530762,
+          9.012516975402832,
+          9.009344100952148
+        ],
+        "native_eval_losses": [],
+        "gradient_norms": [
+          2.9070491790771484,
+          2.981661796569824,
+          2.9595117568969727,
+          2.5952999591827393,
+          3.3968236446380615
+        ],
+        "maximum_gradient_norm": 3.3968236446380615,
+        "all_finite": true,
+        "gradient_norm_within_limit": true
+      },
+      "validation": {
+        "rows": 34,
+        "tokens_first_window": 27139,
+        "tokens_full_coverage": 36964,
+        "truncated_rows": 20,
+        "truncated_fraction": 0.5882352941176471,
+        "sequence_min": 249,
+        "sequence_max": 2700,
+        "unknown_tokens": 0,
+        "roundtrip_failures": 0,
+        "trainer_aligned_loss": 9.006272529245868,
+        "trainer_aligned_perplexity": 8154.070498701579,
+        "full_coverage_chunked_loss": 9.011608703739393,
+        "full_coverage_chunked_perplexity": 8197.698341080706
+      },
+      "weight_delta": {
+        "compatible": true,
+        "parameters": 5518848,
+        "changed_parameters": 5518774,
+        "changed_fraction": 0.999986591404583,
+        "delta_l2": 0.04702684110465614,
+        "baseline_l2": 66.39925177106626,
+        "relative_l2": 0.000708243539653082,
+        "max_abs_delta": 5.540996789932251e-05
+      },
+      "eligible": true,
+      "failed_gates": []
+    }
+  ],
+  "selected_checkpoint": "C:\\m\\unsloc\\training_runs\\full_smoke_20260902\\checkpoint-5",
+  "selected_test": {
+    "rows": 22,
+    "tokens_first_window": 18782,
+    "tokens_full_coverage": 26160,
+    "truncated_rows": 11,
+    "truncated_fraction": 0.5,
+    "sequence_min": 252,
+    "sequence_max": 3012,
+    "unknown_tokens": 0,
+    "roundtrip_failures": 0,
+    "trainer_aligned_loss": 9.01013118778221,
+    "trainer_aligned_perplexity": 8185.595054570912,
+    "full_coverage_chunked_loss": 9.011152657164711,
+    "full_coverage_chunked_perplexity": 8193.960661174822
+  }
+}

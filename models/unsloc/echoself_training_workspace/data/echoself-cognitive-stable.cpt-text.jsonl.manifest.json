@@ -1,0 +1,16 @@
+{
+  "schema": "echoself.cpt-dataset.v1",
+  "created_at": "2026-09-03T04:12:28.527890+00:00",
+  "source": "C:\\Users\\d\\.unsloth\\studio\\assets\\datasets\\uploads\\90fb3a153bcf44f8903c79adadbc7d1b_echoself-cognitive-stable.canonical.jsonl",
+  "target": "C:\\m\\unsloc\\echoself_training_workspace\\data\\echoself-cognitive-stable.cpt-text.jsonl",
+  "source_sha256": "c908fb7578378a197d22e2b868a05951ae03b76535d05663ca8afd668459768c",
+  "target_sha256": "8a71a4ff5fed3cdf16f8e867c0f1ce10bebb0461082000e0f31881bad69074da",
+  "examples": 278,
+  "empty_lines_skipped": 0,
+  "malformed_records": 0,
+  "missing_boundaries": 0,
+  "text_field": "serialization",
+  "output_columns": [
+    "text"
+  ]
+}

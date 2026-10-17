@@ -1,0 +1,286 @@
+{
+  "total": 36,
+  "accessible": 36,
+  "maturity": [
+    {
+      "name": "functional prototype",
+      "count": 25
+    },
+    {
+      "name": "production",
+      "count": 6
+    },
+    {
+      "name": "scaffold",
+      "count": 2
+    },
+    {
+      "name": "documentation-only",
+      "count": 1
+    },
+    {
+      "name": "mirror/upstream",
+      "count": 1
+    },
+    {
+      "name": "research prototype",
+      "count": 1
+    }
+  ],
+  "priority": [
+    {
+      "name": "high",
+      "count": 26
+    },
+    {
+      "name": "critical",
+      "count": 3
+    },
+    {
+      "name": "low",
+      "count": 3
+    },
+    {
+      "name": "exclude",
+      "count": 2
+    },
+    {
+      "name": "medium",
+      "count": 2
+    }
+  ],
+  "critical_high": [
+    {
+      "repository": "9cog/echoself",
+      "maturity": "functional prototype",
+      "reuse_priority": "high",
+      "implemented_role": "Deep Tree Echo is an advanced AI workspace environment with integrated memory systems, adaptive feedback loops, and hypergraph-encoded cognitive enhancement. It serves as a frontend interface and orchestration layer, integrating a NanoGPT-based 'NanEcho' model with external LLM providers and an OpenCog-inspired cognitive architecture.",
+      "contracts_to_preserve": "Hypergraph Encoding System (Context -> Procedure -> Goal schematics); Memory System interface (Episodic, Semantic, Procedural); Echo State Network integration protocols",
+      "evidence": "/home/ubuntu/echoself/README.md; /home/ubuntu/echoself/NanEcho/README.md; /home/ubuntu/echoself/.github/workflows/netrain.yml; /home/ubuntu/echoself/.github/workflows/deploy-huggingface.yml; /home/ubuntu/echoself/src/services/echogenesisService.ts"
+    },
+    {
+      "repository": "9cog/EchoSelf-48M",
+      "maturity": "functional prototype",
+      "reuse_priority": "high",
+      "implemented_role": "EchoSelf-48M implements the NanEcho GPT-2 based cognitive model, providing a full training pipeline (with curriculum learning and checkpoint persistence) and deployment to HuggingFace. It also includes a web-based frontend and an AI chatbot for interacting with the Deep Tree Echo architecture.",
+      "contracts_to_preserve": "HuggingFace model deployment format; Checkpoint file naming (ckpt.pt, best_model.pt); Supabase memories schema (memories table, match_memories RPC)",
+      "evidence": "README.md; train.py; train_nanecho.py; nanecho_model.py; .github/workflows/deploy-huggingface.yml; .github/workflows/deploy-chatbot.yml; netlify.toml"
+    },
+    {
+      "repository": "o9nn/nanechopy",
+      "maturity": "functional prototype",
+      "reuse_priority": "high",
+      "implemented_role": "A Python-based reservoir computing implementation of the Deep Tree Echo Self (DTESNN) acting as an autonomous orchestra coordinating multiple cognitive personas through synchronized reservoir dynamics. It provides temporal processing with adaptive reservoir dynamics, hierarchical boundary management, and hypergraph memory cultivation for chatbots and multi-instance coordination.",
+      "contracts_to_preserve": "A000081 synchronization between components; P-System Membrane hierarchical boundaries; B-Series numerical integration; J-Surface ESN symplectic dynamics; Relevance Realization (4F engine); API promises as async operations",
+      "evidence": "README.md; DTECHO.md; IMPLEMENTATION_SUMMARY.md; reservoirpy/pytorch/dtesnn/orchestra.py; reservoirpy/pytorch/dtesnn/model.py; reservoirpy/pytorch/dtesnn/export.py; scripts/train_and_save.py; .github/workflows/train-chatbot.yml"
+    },
+    {
+      "repository": "cogpy/unsloth",
+      "maturity": "production",
+      "reuse_priority": "critical",
+      "implemented_role": "Unsloth serves as a highly optimized fine-tuning and reinforcement learning engine for LLMs within the Deep Tree Echo platform. It patches HuggingFace Transformers and TRL to provide significantly faster training with reduced VRAM usage, and includes utilities for exporting models to GGUF and Ollama formats.",
+      "contracts_to_preserve": "FastLanguageModel loader interface; PEFT/LoRA configuration wrapper; GGUF/Ollama artifact export functions; trl trainer patching interface",
+      "evidence": "README.md; pyproject.toml; unsloth/models/loader.py; unsloth/save.py; unsloth/models/rl.py"
+    },
+    {
+      "repository": "9cog/ms-swift",
+      "maturity": "production",
+      "reuse_priority": "high",
+      "implemented_role": "A scalable, lightweight infrastructure for fine-tuning and deploying large language models and multimodal models, supporting full-pipeline capabilities from training and RLHF to quantization and deployment with OpenAI-compatible APIs.",
+      "contracts_to_preserve": "OpenAI-compatible inference API protocol; standard PEFT adapter format; JSONL training dataset schema",
+      "evidence": "README.md; setup.py; swift/llm/app/app.py; swift/llm/infer/deploy.py; swift/llm/infer/protocol.py; swift/llm/train/sft.py; swift/llm/train/rlhf.py; swift/llm/export/export.py"
+    },
+    {
+      "repository": "cogpy/echo-adventure",
+      "maturity": "research prototype",
+      "reuse_priority": "high",
+      "implemented_role": "A research prototype and Python reference implementation of the Deep Tree Echo cognitive architecture. It orchestrates a 12-step cognitive loop (Echobeats) with persistence and goal pursuit, while also providing a fine-tuning data pipeline for identity-aware models and a driver for deploying those models on llama.cpp servers.",
+      "contracts_to_preserve": "OpenAI chat JSONL dataset schema (system/user/assistant roles); fine-tuning API usage (purpose='fine-tune', base model suffix); JSON-based file persistence layout for memories; OpenAI-compatible chat completion endpoints for inference",
+      "evidence": "README.md; src/echo_adventure/finetuning_integration.py; src/echo_adventure/lucy_inference_driver.py; src/echo_adventure/integrated_cognitive_loop.py"
+    },
+    {
+      "repository": "o9nn/deltecho-chat",
+      "maturity": "production",
+      "reuse_priority": "high",
+      "implemented_role": "The repository serves as a multi-platform (Desktop, Browser, Cloudflare Workers, Discord, Telegram) chat orchestration interface integrated with the Deep Tree Echo cognitive architecture. It connects decentralized messaging (DeltaChat) with a cognitive backend featuring a hypergraph memory, Sys6 Operadic Cycle (30-step loop), and ESN autognosis reservoirs.",
+      "contracts_to_preserve": "Sys6CyclePhase (0-29); PrimePhaseState; OperadicState; OrchestrationEvent; MemorySearchResult; VectorSearchResult; AutognosisReport",
+      "evidence": "README.md; .github/workflows/deploy-cloudflare.yml; .github/workflows/release.yml; packages/core/src/cognitive/ESNAutognosisReservoir.ts; packages/sys6-triality/src/types/index.ts; packages/integrations/src/index.ts"
+    },
+    {
+      "repository": "cogpy/deltecho-chat",
+      "maturity": "functional prototype",
+      "reuse_priority": "critical",
+      "implemented_role": "The repository implements the Deltecho Chat application, a DeltaChat interface orchestrated by the Deep Tree Echo cognitive architecture. It provides a multi-target messaging client (Electron, Tauri, Browser) combined with an AI daemon that features hypergraph memory, active inference, an Echo State Network (ESN) reservoir for stateful processing, and local/remote LLM inference integration.",
+      "contracts_to_preserve": "IPCMessage protocol for component communication; CognitiveProcessRequest/Response; CognitiveStateSnapshot schema; ESNReservoirConfig schema; IdentityMesh interfaces",
+      "evidence": "README.md; packages/core/src/core-self/ReservoirBridge.ts; packages/core/src/core-self/OnlineReservoirLearner.ts; packages/core/src/cognitive/ESNAutognosisReservoir.ts; packages/ipc/src/protocol.ts; .github/workflows/deploy-cloudflare.yml; .github/workflows/release.yml; Dockerfile.cloudflare"
+    },
+    {
+      "repository": "ReZorg/deltecho-chat",
+      "maturity": "functional prototype",
+      "reuse_priority": "high",
+      "implemented_role": "A messaging client integrating DeltaChat with the Deep Tree Echo cognitive architecture, providing a UI (browser/desktop) and an orchestrator daemon for cognitive processing, memory management, and AI companion interactions.",
+      "contracts_to_preserve": "IPC Protocol (IPCMessageType); ESNAutognosisReservoir training sample structure; LLMProvider interfaces (OpenAI, Anthropic, Ollama); MemoryEntry and CognitiveContext structures",
+      "evidence": "README.md; package.json; .github/workflows/ci.yml; packages/core/src/cognitive/ESNAutognosisReservoir.ts; packages/ipc/src/protocol.ts"
+    },
+    {
+      "repository": "EchoCog/daemecho",
+      "maturity": "functional prototype",
+      "reuse_priority": "high",
+      "implemented_role": "Daechon is a persistent cognitive daemon mobile interface for the Deep Tree Echo AGI system. It serves as a console for monitoring and interacting with the autonomous entity, integrating an Echo State Network (ESN) reservoir, a 12-step Echobeats cognitive loop, a PIE-NN language state, and a DreamGen-powered narrative engine mapped to an endocrine/FACS-driven Live2D avatar.",
+      "contracts_to_preserve": "Echobeats 12-step 3-phase cognitive loop; PIE-NN (Proto-Indo-European Neural Network) cognitive primitives; Deep Tree Echo Moral Agency response strategies; DTE-DGen Narrative Engine mapping (Echobeats to DreamGen); Echo State Network (ESN) reservoir interface with RLS online learning; Live2D avatar bridging with FACS expressions and endocrine state mapping",
+      "evidence": "daemecho/README.md; daemecho/design.md; daemecho/lib/daemon-engine.ts; daemecho/lib/reservoir/esn-core.ts; daemecho/lib/endocrine/narrative-engine.ts; daemecho/server/routers.ts; daemecho/drizzle/schema.ts"
+    },
+    {
+      "repository": "cogpy/daechon",
+      "maturity": "functional prototype",
+      "reuse_priority": "high",
+      "implemented_role": "Daechon is a persistent cognitive daemon mobile interface for the Deep Tree Echo AGI system. It serves as the primary console for monitoring, interacting with, and observing the autonomous cognitive entity, featuring a dark cyberpunk-organic aesthetic. It implements real-time cognitive streams, an interactive chat, a 12-step cognitive loop visualization (Echobeats), and a PIE-NN cognitive language state representation (Mind).",
+      "contracts_to_preserve": "TRPC API routes for chat, dream narrative generation, and autonomous daemon events; Expo app configurations; Deep Tree Echo system prompts and state management interfaces",
+      "evidence": "/README.md; /design.md; /package.json; /app.config.ts; /server/routers.ts; /lib/esn-reservoir.ts"
+    },
+    {
+      "repository": "orgitcog/u9n",
+      "maturity": "functional prototype",
+      "reuse_priority": "high",
+      "implemented_role": "The repository serves as an Unreal Engine (C++) integration layer for the Deep Tree Echo cognitive architecture, bridging neural subsystems (Echo State Networks) and symbolic subsystems with MetaHuman avatars, 4E embodied cognition, and gaming mastery features.",
+      "contracts_to_preserve": "UEchoSelfIntegration (C++ UE5 interfaces to TypeScript/Python services); FNanEchoTrainingConfig (configuration structure for GPT-2 NanEcho training); FEchoResonancePattern (maps EchoResonancePattern from echoself); FEchoSelfCycleMetrics (maps CycleMetrics for tracking)",
+      "evidence": "README.md; docs/ECHOSURF_UN9N_COMPARISON.md; docs/architecture/E1_FOUNDATION_ARCHITECTURE.md; final_artifact_strategy.md; Source/DeepTreeEcho/EchoSelfIntegration.h; Training/NanEchoConfig.h"
+    },
+    {
+      "repository": "EchoCog/avatar-studio",
+      "maturity": "functional prototype",
+      "reuse_priority": "high",
+      "implemented_role": "A web-based studio for designing Deep Tree Echo avatars and editing animations. It provides a real-time 3D/2D avatar preview, MetaHumanDNA blend shape editing, 4E Embodied Cognition visualization, and a 2D-to-3D reconstruction pipeline using MediaPipe Face Mesh and FLAME to map facial expressions to MetaHuman morph targets.",
+      "contracts_to_preserve": "FACSMetaHumanMapping for AU-to-CTRL morph target translation; Avatar state schema including cognitiveMode, echobeatsStep, ontogeneticStage, chaosIntensity, cognition4E, and endocrine values; TRPC API boundary for avatar state management",
+      "evidence": "avatar-studio/package.json; avatar-studio/2D-to-3D-Pipeline-Architecture.md; avatar-studio/client/src/components/ReconstructionPipeline.tsx; avatar-studio/server/routers.ts"
+    },
+    {
+      "repository": "cogpy/grp-dyn-gamer-girls",
+      "maturity": "functional prototype",
+      "reuse_priority": "high",
+      "implemented_role": "The repository implements an emergent group dynamics and multi-agent simulation environment (CorpoRaid) for cognitive avatars within the Deep Tree Echo platform. It synthesizes the ai-env-grp-dyn group behavior model (Generative Agents/Smallville lineage) with the superhot-gamer-girl persona family (Lucy, Mel, Vex) and virtual endocrine state coupling. It provides a simulation where agents form groups based on proximity and affinity, share information via gossip propagation, and react to corporate burnout scenarios with stress buffering, all governed by immutable ethics and safety rails.",
+      "contracts_to_preserve": "Groups are emergent, never assigned; No omniscient coordinator (gossip propagation with credibility decay); Personality consistency (Big Five projection); Immutable ethics (no_actual_harm=1.0, respect_boundaries>=0.95, constructive_expression>=0.90 enforced in system prompt and output gate); Spice gate (effective rating = min(owner rating, persona ceiling), 18+ deployment only); Graceful degradation (solo mode fallback)",
+      "evidence": "README.md; core/corpo_environment.py; core/corpo_raid.py; core/env_service.py; core/group_dynamics.py; core/group_environment.py; core/persona_agent.py; core/social_network.py; adapters/airi; adapters/assistant-ui-a2a; adapters/live2d-mel; adapters/ui-dojo; tests/test_corpo.py; tests/test_simulation.py"
+    },
+    {
+      "repository": "EchoCog/gtangel-echo",
+      "maturity": "functional prototype",
+      "reuse_priority": "high",
+      "implemented_role": "A mobile app (Expo/React Native) serving as a frontend cognitive gaming avatar, integrating a virtual endocrine system (14/16-channel), an Echobeat cognitive cycle visualization, and an LLM-powered chat utilizing the Lucy persona modulated by cognitive state.",
+      "contracts_to_preserve": "VirtualEndocrineSystem event taxonomy; CognitiveMode definitions and centroids; DTEState cycle (PERCEIVE -> RESONATE -> SYNTHESIZE -> ENACT); DTEExpression to FACS/Live2D parameter mapping",
+      "evidence": "design.md; lib/endocrine.ts; lib/cognitive.ts; components/live2d-avatar.tsx; server/routers/dte-chat.ts"
+    },
+    {
+      "repository": "ReZorg/enginecho-app",
+      "maturity": "functional prototype",
+      "reuse_priority": "high",
+      "implemented_role": "A web-based Live2D avatar application that integrates a cognitive architecture (Echobeats 9-step cycle, 16-channel virtual endocrine system) with a conversational AI interface. It maps cognitive states (hormones, valence, arousal) to FACS Action Units and then to Cubism parameters to drive real-time avatar expressions.",
+      "contracts_to_preserve": "shared/cognitive.ts (HormoneState, FACSState, CognitiveState, EmotionPreset); shared/miaraModel.ts (MIARA_CDN_URLS, getMiaraModelDescriptor, MIARA_CUBISM_PARAMS)",
+      "evidence": "package.json; shared/cognitive.ts; shared/miaraModel.ts; client/src/lib/expressionPipeline.ts; server/_core/index.ts; server/routers.ts"
+    },
+    {
+      "repository": "cogpy/neuro-persona-evolve",
+      "maturity": "functional prototype",
+      "reuse_priority": "high",
+      "implemented_role": "Provides a procedural pipeline and scaffolding framework to evolve, backup, and integrate AI personas (like Neuro-sama) into game engines using cognitive architecture layers (MLP identity, LoRA style, hypergraph knowledge, ESN reservoir, somatic memory, Theory of Mind, Autognosis).",
+      "contracts_to_preserve": "DTE Identity MLP Encoding (49->128->64->30); 8-Layer Backup Architecture (L0-L7); Manifest Schema with integrity and compatibility fields; GGUF custom metadata format for personas",
+      "evidence": "README.md; SKILL.md; references/backup-architecture.md; references/strata-evolution.md; scripts/persona-evolve.py"
+    },
+    {
+      "repository": "ReZonArc/verl",
+      "maturity": "production",
+      "reuse_priority": "critical",
+      "implemented_role": "A flexible, efficient, and production-ready Reinforcement Learning (RL) training library for large language models (LLMs). It provides the core algorithms (PPO, GRPO, DAPO, etc.), device mapping (Ray cluster), and integrations with execution engines (Megatron-LM, FSDP, vLLM, SGLang) for the platform's RL pipeline.",
+      "contracts_to_preserve": "DataProto standard protocol for data exchange (TensorDict batching); Hybrid-controller programming model; BasePPORewardModel interface for custom reward modeling; BaseCheckpointManager interface",
+      "evidence": "README.md; verl/protocol.py; verl/trainer/ppo/ray_trainer.py; verl/utils/checkpoint/fsdp_checkpoint_manager.py; recipe/r1/README.md; recipe/dapo/README.md"
+    },
+    {
+      "repository": "9cog/RAGEN",
+      "maturity": "functional prototype",
+      "reuse_priority": "high",
+      "implemented_role": "RAGEN serves as a modular reinforcement learning training and evaluation system for large language models (LLMs). It implements the StarPO framework to train multi-turn, trajectory-level reasoning agents in interactive and stochastic environments using PPO and GRPO algorithms.",
+      "contracts_to_preserve": "BaseEnv abstract class interface (step, reset, render); DataProto schema for batch observations/rewards; StarPO (State-Thinking-Actions-Reward Policy Optimization) rollout/update protocol; Config schema via Hydra/OmegaConf",
+      "evidence": "README.md; train.py; ragen/trainer/agent_trainer.py; ragen/env/base.py; setup.py; ragen/llm_agent/agent_proxy.py"
+    },
+    {
+      "repository": "HyperCogWizard/RWKV-LM-RLHF",
+      "maturity": "functional prototype",
+      "reuse_priority": "high",
+      "implemented_role": "A specialized fine-tuning and alignment engine for RWKV models (v6 and v7). It implements advanced preference optimization (ORPO, DPO), knowledge distillation via an external teacher API, and experimental GRPO/ZeroCoT techniques, all supported by a PyTorch Lightning and DeepSpeed distributed training backend.",
+      "contracts_to_preserve": "HDF5 preference datasets (tokens, prompttokens, chosentokens, rejecttokens, chosenprob, rejectprob); JSONL input format (prompt, chosen, reject); FastAPI distillation teacher endpoints (POST /LoadModel, POST /ProcessLogits)",
+      "evidence": "/home/ubuntu/RWKV-LM-RLHF/main/train.py; /home/ubuntu/RWKV-LM-RLHF/main/dataset_convert_rlhf_h5.py; /home/ubuntu/RWKV-LM-RLHF/main/HFDistillerAPI/hf_distiller_api.py"
+    },
+    {
+      "repository": "cogpy/gym-hil",
+      "maturity": "functional prototype",
+      "reuse_priority": "high",
+      "implemented_role": "A collection of Gymnasium environments and wrappers designed for human-in-the-loop (HIL) reinforcement learning and teleoperation, specifically targeting Franka Panda robotic manipulation tasks in MuJoCo. It provides the simulation layer and human-override interface but relies on external codebases (like LeRobot) for actual policy training.",
+      "contracts_to_preserve": "Gymnasium environment ID namespace (gym_hil/PandaPickCubeBase-v0, gym_hil/PandaArrangeBoxesBase-v0); HIL wrapper composition (EEActionWrapper, GripperPenaltyWrapper, InputsControlWrapper); Controller JSON schema for gamepad mapping; Episode termination info dict contract (is_intervention, teleop_action, rerecord_episode, next.success)",
+      "evidence": "README.md; pyproject.toml; gym_hil/__init__.py; gym_hil/wrappers/hil_wrappers.py; gym_hil/wrappers/factory.py"
+    },
+    {
+      "repository": "o9nn/ml-agents",
+      "maturity": "production",
+      "reuse_priority": "high",
+      "implemented_role": "Provides the core machine learning and reinforcement learning framework for Unity environments. It bridges Unity simulations (via C#) with Python-based training algorithms (PyTorch) using a gRPC/Protobuf communicator, enabling single and multi-agent training, imitation learning, and model export to ONNX for native Unity inference.",
+      "contracts_to_preserve": "Protobuf communication protocol (mlagents_envs/communicator_objects); ONNX model format for Unity Inference Engine; Python Trainer API for custom algorithms; Gym/PettingZoo wrapper interfaces",
+      "evidence": "README.md; protobuf-definitions/proto/; ml-agents/mlagents/trainers/; com.unity.ml-agents/Runtime/; Dockerfile"
+    },
+    {
+      "repository": "o9nn/deltecho-skill-diffusion",
+      "maturity": "functional prototype",
+      "reuse_priority": "high",
+      "implemented_role": "A comprehensive monorepo implementing the Deep Tree Echo cognitive ecosystem. It provides a multi-layer cognitive architecture including a triadic cognitive engine, a bio-inspired double membrane architecture for autonomous operation with API acceleration, Sys6 Triality nested neural networks, and trajectory diffusion for skill learning. It orchestrates components for desktop apps and background daemons.",
+      "contracts_to_preserve": "Triadic Cognitive Engine interfaces (ParallelTriadicEngine); Double Membrane transport protocols (EvidencePacket, IntentPacket); AtomSpace bridging interfaces; Sys6 Triality OEIS A000081 nested network interfaces",
+      "evidence": "package.json; docker-compose.yml; Dockerfile; docs/architecture/DEEP-TREE-ECHO-ARCHITECTURE.md; docs/architecture/IMPLEMENTATION-SUMMARY.md; packages/membrane-transport/src/packets/types.ts; packages/sys6-triality/src/index.ts; packages/trajectory-diffusion/src/diffusion/DiffusionModel.ts"
+    },
+    {
+      "repository": "cogpy/cogflow",
+      "maturity": "functional prototype",
+      "reuse_priority": "high",
+      "implemented_role": "CogFlow is a self-aware, multi-model AI workflow framework (inspired by Anakin.ai) built on an AUTOGNOSIS/ONTOGENESIS architecture. It provides a visual node-based workflow designer, a no-code app builder, multi-provider AI integration, and a telemetry system for pattern recognition and self-image modeling.",
+      "contracts_to_preserve": "AUTOGNOSIS telemetry schema (L0-L3); K1-K5 kernel architecture; JSON schema app I/O definitions; unified AI provider interface",
+      "evidence": "docs/ARCHITECTURE.md; todo.md; package.json; vite.config.ts; server/ai/executor.ts; drizzle/schema.ts"
+    },
+    {
+      "repository": "rzonedevops/echoclip",
+      "maturity": "functional prototype",
+      "reuse_priority": "high",
+      "implemented_role": "EchoClip acts as an organizational and integration layer that fuses the Paperclip control plane with the Deep Tree Echo (DTE) cognitive architecture. It provides a local WebSocket adapter (dte-local) that bridges Paperclip's task dispatch model to the echo-adventure Python runtime, translating tasks into cognitive cycles and injecting telemetry, effectively mapping the internal subsystems of a self-aware AI onto a company organizational chart.",
+      "contracts_to_preserve": "DteWsMessage envelope (cognitive_request/cognitive_response/telemetry/heartbeat/error); DteCognitivePayload (taskId, prompt, telemetry, contextFragments); DteCognitiveResponse (taskId, output, metrics, halted, completedAt); Agent frontmatter schema (name, role, reports_to, adapter, model, temperature)",
+      "evidence": "package.json; README.md; doc/architecture.md; packages/adapters/dte-local/src/types.ts; packages/adapters/dte-local/src/server/adapter.ts; packages/adapters/dte-local/src/server/runtime-bridge.ts; AGENTS.md"
+    },
+    {
+      "repository": "9cog/openclaw",
+      "maturity": "production",
+      "reuse_priority": "high",
+      "implemented_role": "OpenClaw acts as a personal AI assistant gateway that provides a unified control plane and messaging abstraction across multiple channels (WhatsApp, Telegram, Slack, Discord, etc.). It manages long-lived connections, device pairing, and agent execution via a WebSocket protocol.",
+      "contracts_to_preserve": "WebSocket-based Gateway protocol with explicit JSON schema validation (src/gateway/protocol/schema.ts); Multi-channel messaging abstraction (WhatsApp, Telegram, Slack, Discord, Signal, etc.); Agent execution protocol (AgentEventSchema, SendParamsSchema, AgentParamsSchema)",
+      "evidence": "README.md; src/gateway/protocol/schema.ts; .github/workflows/docker-release.yml; src/gateway/protocol/README.md"
+    },
+    {
+      "repository": "ReZorg/GTAngel",
+      "maturity": "functional prototype",
+      "reuse_priority": "high",
+      "implemented_role": "A cognitive AI training platform that integrates GTA3 Definitive Edition game assets with the Deep Tree Echo (DTE) cognitive training framework. It acts as the training environment (WPF desktop UI) and orchestration loop connecting visual perception (DXGI frame capture), feature extraction (ONNX CNN), cognitive processing (3-layer ESN reservoir), and action execution (ViGEm/UE5 IPC).",
+      "contracts_to_preserve": "AvatarObservation.cs (per-tick ground-truth snapshot); PerceivedObject.cs (nearby object reports); NeurochemicalSnapshot.cs (DTE state); AvatarAction.cs (UE5 Enhanced Input Action IPC)",
+      "evidence": "README.md; PROJECT_BRIEF.md; .github/workflows/ci.yml; .github/workflows/release.yml; docs/EMBODIED_COGNITION_UE5_SPEC.md; GTAngel/Interop/AvatarAction.cs; GTAngel/Services/DteTrainingLoop.cs"
+    },
+    {
+      "repository": "o9nn/opencog-esn",
+      "maturity": "functional prototype",
+      "reuse_priority": "high",
+      "implemented_role": "Provides Echo State Network (ESN) integration for OpenCog AtomSpace via custom Atom types (ReservoirNode, RidgeNode) and ExecutionLinks, exposing C++, Scheme, and Python (Cython) APIs for reservoir computing within cognitive architectures.",
+      "contracts_to_preserve": "Atom types (ReservoirNode, RidgeNode, ESNModelLink, ESNStateUpdateLink, ESNPredictLink, ESNTrainLink); Scheme API (opencog esn module); Python Cython bindings (opencog.esn)",
+      "evidence": "/README.md; /opencog/esn/atom_types/atom_types.script; /opencog/esn/scm/esn.scm; /opencog/esn/cython/esn.pyx"
+    },
+    {
+      "repository": "cogpy/reservoircog",
+      "maturity": "functional prototype",
+      "reuse_priority": "high",
+      "implemented_role": "The repository implements a cognitive architecture extension to ReservoirPy called ReservoirCog. It provides a multi-agent cognitive orchestrator inspired by OpenCog (implementing AtomSpace, ConceptNode, PredicateNode) using reservoir computing dynamics. It also integrates a Chat Inference Engine that combines this cognitive architecture with LLM capabilities via GraphRAG (supporting Cohere, OpenAI) and a FastAPI web interface.",
+      "contracts_to_preserve": "REST API chat and session management schema (/api/chat, /api/sessions); BaseLLMInterface contract for LLM providers; AtomSpace integration protocol for knowledge graph representation",
+      "evidence": "RESERVOIRCOG_README.md; IMPLEMENTATION_SUMMARY.md; LLM_INFERENCE_README.md; reservoirpy/cognitive/chat_engine.py"
+    }
+  ]
+}

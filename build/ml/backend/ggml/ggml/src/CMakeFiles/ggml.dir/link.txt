@@ -1,0 +1,1 @@
+/usr/bin/c++ -fPIC -O3 -DNDEBUG -shared -Wl,--dependency-file=CMakeFiles/ggml.dir/link.d -Wl,-soname,libggml.so -o ../../../../../lib/ollama/libggml.so "CMakeFiles/ggml.dir/ggml-backend-reg.cpp.o"  -Wl,-rpath,/home/d/cog/ecco9/build/lib/ollama ../../../../../lib/ollama/libggml-base.so -ldl

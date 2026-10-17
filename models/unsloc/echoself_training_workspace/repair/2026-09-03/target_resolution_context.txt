@@ -1,0 +1,416 @@
+TRAINER=C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:292:        self.training_thread = None
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:293:        self.training_progress = TrainingProgress()
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:294:        self.progress_callbacks = []
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:295:        self.is_training = False
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:296:        self.should_stop = False
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:297:        self.save_on_stop = True
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:298:        self.load_in_4bit = True
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:299:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:300:        self.is_cpt = False  # Continued Pretraining
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:301:        self.is_vlm = False
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:302:        self.is_audio = False
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:303:        self.is_audio_vlm = False  # e.g. Gemma 3N trained on audio
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:304:        self._audio_type = None  # 'csm', 'whisper', 'snac', 'bicodec', 'dac'
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:305:        # True until a probe says otherwise, so a path that never probes cannot trip the
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:306:        # inconclusive-detection guard.
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:307:        self._audio_type_known = True
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:308:        self._is_dataset_audio = False
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:833:        }
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:834:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:835:    def load_model(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:836:        self,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:837:        model_name: str,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:838:        max_seq_length: int = 2048,
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:839:        load_in_4bit: bool = True,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:840:        hf_token: Optional[str] = None,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:841:        is_dataset_image: bool = False,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:842:        is_dataset_audio: bool = False,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:843:        trust_remote_code: bool = False,
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:844:        full_finetuning: bool = False,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:845:        gpu_ids: Optional[list[int]] = None,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:846:        model_load_name: Optional[str] = None,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:847:        local_files_only: bool = False,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:848:        actual_model_repo_id: Optional[str] = None,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:849:        model_revision: Optional[str] = None,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:850:    ) -> bool:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:851:        """Load model for training (supports both text and vision models)"""
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:852:        self.load_in_4bit = load_in_4bit  # For training_meta.json
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:853:        self.trust_remote_code = trust_remote_code  # For AutoProcessor etc. used during training
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:854:        lookup_name = model_load_name or model_name
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:855:        self.model_load_error = None
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:856:        try:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:857:            if self.model is not None:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:858:                del self.model
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:859:            if self.tokenizer is not None:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:860:                del self.tokenizer
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:861:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:862:            if self.trainer is not None:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:993:            _is_rocm = (
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:994:                bool(getattr(torch.version, "hip", None)) or "rocm" in torch.__version__.lower()
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:995:            )
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:996:            _auto_dtype = torch.float16 if (_is_rocm and not is_bfloat16_supported()) else None
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:997:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:998:            if self._audio_type == "csm":
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:999:                # CSM: FastModel, auto_model=CsmForConditionalGeneration, load_in_4bit=False
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1000:                from unsloth import FastModel
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1001:                from transformers import CsmForConditionalGeneration
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1002:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1003:                self.model, self.tokenizer = FastModel.from_pretrained(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1004:                    model_name = lookup_name,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1005:                    max_seq_length = max_seq_length,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1006:                    dtype = _auto_dtype,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1007:                    auto_model = CsmForConditionalGeneration,
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1008:                    load_in_4bit = False,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1009:                    device_map = device_map,
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1010:                    full_finetuning = full_finetuning,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1011:                    token = hf_token,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1012:                    trust_remote_code = trust_remote_code,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1013:                    revision = model_revision,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1014:                    use_exact_model_name = model_revision is not None,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1015:                )
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1016:                logger.info("Loaded CSM audio model")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1017:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1018:            elif self._audio_type == "whisper":
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1019:                # Whisper: FastModel, auto_model=WhisperForConditionalGeneration, load_in_4bit=False
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1020:                from unsloth import FastModel
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1021:                from transformers import WhisperForConditionalGeneration
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1022:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1023:                self.model, self.tokenizer = FastModel.from_pretrained(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1024:                    model_name = lookup_name,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1025:                    dtype = _auto_dtype,
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1026:                    load_in_4bit = False,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1027:                    device_map = device_map,
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1028:                    full_finetuning = full_finetuning,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1029:                    auto_model = WhisperForConditionalGeneration,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1030:                    whisper_language = "English",
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1031:                    whisper_task = "transcribe",
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1032:                    token = hf_token,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1033:                    trust_remote_code = trust_remote_code,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1034:                    revision = model_revision,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1035:                    use_exact_model_name = model_revision is not None,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1036:                )
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1037:                # Generation settings (notebook lines 100-105)
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1038:                self.model.generation_config.language = "<|en|>"
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1044:            elif self._audio_type == "snac":
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1045:                # Orpheus: language model with audio codec tokens
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1046:                self.model, self.tokenizer = FastLanguageModel.from_pretrained(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1047:                    model_name = lookup_name,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1048:                    max_seq_length = max_seq_length,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1049:                    dtype = _auto_dtype,
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1050:                    load_in_4bit = load_in_4bit,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1051:                    device_map = device_map,
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1052:                    full_finetuning = full_finetuning,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1053:                    token = hf_token,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1054:                    trust_remote_code = trust_remote_code,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1055:                    revision = model_revision,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1056:                    use_exact_model_name = model_revision is not None,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1057:                )
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1058:                logger.info(f"Loaded {self._audio_type} audio model (FastLanguageModel)")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1059:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1060:            elif self._audio_type == "bicodec":
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1061:                # Spark-TTS: download the full repo (sparktts + BiCodec weights), load only the LLM
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1062:                # subfolder. model_name is "Spark-TTS-0.5B/LLM" (YAML mapping) or "unsloth/Spark-TTS-0.5B".
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1081:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1082:                self.model, self.tokenizer = FastModel.from_pretrained(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1083:                    model_name = llm_path,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1084:                    max_seq_length = max_seq_length,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1085:                    dtype = torch.float32,  # Spark-TTS requires float32
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1086:                    attn_implementation = "sdpa",  # Flash Attention cannot run float32
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1087:                    load_in_4bit = False,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1088:                    device_map = device_map,
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1089:                    full_finetuning = full_finetuning,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1090:                    token = hf_token,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1091:                    trust_remote_code = trust_remote_code,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1092:                )
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1093:                logger.info("Loaded Spark-TTS (bicodec) model")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1094:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1095:            elif self._audio_type == "dac":
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1096:                # OuteTTS: uses FastModel (not FastLanguageModel) with load_in_4bit=False
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1097:                from unsloth import FastModel
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1098:                self.model, self.tokenizer = FastModel.from_pretrained(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1099:                    lookup_name,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1100:                    max_seq_length = max_seq_length,
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1101:                    load_in_4bit = False,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1102:                    device_map = device_map,
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1103:                    full_finetuning = full_finetuning,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1104:                    token = hf_token,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1105:                    trust_remote_code = trust_remote_code,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1106:                    revision = model_revision,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1107:                    use_exact_model_name = model_revision is not None,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1108:                )
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1109:                logger.info("Loaded OuteTTS (dac) model (FastModel)")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1110:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1111:            elif self.is_audio_vlm:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1112:                # Audio VLM (e.g. Gemma 3N): FastModel returns (model, processor).
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1113:                from unsloth import FastModel
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1114:                self.model, self.tokenizer = FastModel.from_pretrained(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1115:                    model_name = lookup_name,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1116:                    max_seq_length = max_seq_length,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1117:                    dtype = _auto_dtype,
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1118:                    load_in_4bit = load_in_4bit,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1119:                    device_map = device_map,
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1120:                    full_finetuning = full_finetuning,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1121:                    token = hf_token,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1122:                    trust_remote_code = trust_remote_code,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1123:                    revision = model_revision,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1124:                    use_exact_model_name = model_revision is not None,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1125:                )
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1126:                logger.info("Loaded audio VLM model (FastModel)")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1127:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1128:            elif self.is_vlm:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1129:                self.model, self.tokenizer = FastVisionModel.from_pretrained(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1130:                    model_name = lookup_name,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1131:                    max_seq_length = max_seq_length,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1132:                    dtype = _auto_dtype,
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1133:                    load_in_4bit = load_in_4bit,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1134:                    device_map = device_map,
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1135:                    full_finetuning = full_finetuning,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1136:                    token = hf_token,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1137:                    trust_remote_code = trust_remote_code,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1138:                    revision = model_revision,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1139:                    use_exact_model_name = model_revision is not None,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1140:                )
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1141:                logger.info("Loaded vision model")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1142:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1143:                # Did FastVisionModel return a Processor or a raw tokenizer?
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1144:                from transformers import ProcessorMixin
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1145:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1155:                logger.info(f"[VLM Diagnostic] Usable as vision processor: {has_image_proc}\n")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1156:            else:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1157:                self.model, self.tokenizer = FastLanguageModel.from_pretrained(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1158:                    model_name = lookup_name,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1159:                    max_seq_length = max_seq_length,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1160:                    dtype = _auto_dtype,
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1161:                    load_in_4bit = load_in_4bit,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1162:                    device_map = device_map,
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1163:                    full_finetuning = full_finetuning,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1164:                    token = hf_token,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1165:                    trust_remote_code = trust_remote_code,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1166:                    revision = model_revision,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1167:                    use_exact_model_name = model_revision is not None,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1168:                )
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1169:                logger.info("Loaded text model")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1170:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1171:            raise_if_offloaded(self.model, device_map, "Unsloth training")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1172:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1173:            restored_repo_id = restore_hf_cache_repo_identity(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1180:                    f"Restored Hub model identity for saved adapter metadata: {restored_repo_id}"
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1181:                )
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1182:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1183:            if self.should_stop:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1184:                return False
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1185:
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1186:            if full_finetuning:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1187:                # All params trainable (else frozen)
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1188:                self.model.for_training()
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1189:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1190:            self._update_progress(status_message = "Model loaded successfully")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1191:            logger.info("Model loaded successfully")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1192:            return True
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1193:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1194:        except OSError as e:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1195:            self.model_load_error = e
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1196:            if "could not get source code" in str(e) and not getattr(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1200:                # switching model families (e.g. gemma3 -> gemma3n); the first failure clears it.
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1201:                self._source_code_retried = True
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1202:                logger.info(f"\n'could not get source code' — retrying once...\n")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1203:                return self.load_model(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1204:                    model_name = model_name,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1205:                    max_seq_length = max_seq_length,
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1206:                    load_in_4bit = load_in_4bit,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1207:                    hf_token = hf_token,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1208:                    is_dataset_image = is_dataset_image,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1209:                    is_dataset_audio = is_dataset_audio,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1210:                    trust_remote_code = trust_remote_code,
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1211:                    full_finetuning = full_finetuning,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1212:                    gpu_ids = gpu_ids,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1213:                    model_load_name = model_load_name,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1214:                    local_files_only = local_files_only,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1215:                    actual_model_repo_id = actual_model_repo_id,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1216:                    model_revision = model_revision,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1217:                )
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1218:            error_msg = str(e)
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1219:            error_lower = error_msg.lower()
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1220:            if any(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1221:                k in error_lower
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1274:        lora_alpha: int = 16,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1275:        lora_dropout: float = 0.0,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1276:        use_gradient_checkpointing: str = "unsloth",
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1277:        use_rslora: bool = False,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1278:        use_loftq: bool = False,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1279:        use_dora: bool = False,
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1280:        modules_to_save: list = None,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1281:    ) -> bool:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1282:        """
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1283:        Prepare model for training (with optional LoRA).
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1284:        """
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1285:        try:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1286:            if self.model is None:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1287:                raise ValueError("Model not loaded. Call load_model() first.")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1288:
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1289:            # Full finetuning: skip PEFT
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1290:            if not use_lora:
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1291:                self._update_progress(status_message = "Full finetuning mode - no LoRA adapters")
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1292:                logger.info("Full finetuning mode - training all parameters\n")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1293:                return True
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1294:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1295:            # LoRA/QLoRA. "all-linear" is a PEFT keyword targeting every linear layer.
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1296:            if isinstance(target_modules, list) and "all-linear" in target_modules:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1297:                if len(target_modules) == 1:
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1298:                    target_modules = "all-linear"
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1299:                else:
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1300:                    target_modules = [m for m in target_modules if m != "all-linear"]
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1301:            elif target_modules is None or (
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1302:                isinstance(target_modules, list) and len(target_modules) == 0
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1303:            ):
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1304:                target_modules = [
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1305:                    "q_proj",
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1306:                    "k_proj",
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1307:                    "v_proj",
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1308:                    "o_proj",
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1309:                    "gate_proj",
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1310:                    "up_proj",
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1311:                    "down_proj",
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1312:                ]
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1313:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1314:            # Normalize gradient_checkpointing to True, False, or "unsloth"
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1363:                    logger.info(f"  - Finetune attention modules: {finetune_attention_modules}")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1364:                    logger.info(f"  - Finetune MLP modules: {finetune_mlp_modules}")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1365:                logger.info()
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1366:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1367:                peft_kwargs = dict(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1368:                    r = lora_r,
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1369:                    target_modules = target_modules,
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1370:                    modules_to_save = modules_to_save,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1371:                    lora_alpha = lora_alpha,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1372:                    lora_dropout = lora_dropout,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1373:                    bias = "none",
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1374:                    use_gradient_checkpointing = use_gradient_checkpointing,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1375:                    random_state = 3407,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1376:                    use_rslora = use_rslora,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1377:                    use_dora = use_dora,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1378:                    loftq_config = {"loftq_bits": 4, "loftq_iter": 1} if use_loftq else None,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1379:                )
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1380:                # Audio VLM models support VLM-style layer selection
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1395:                logger.info(f"Audio model (whisper) LoRA configuration:")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1396:                logger.info(f"  - Target modules: {target_modules}\n")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1397:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1398:                self.model = FastModel.get_peft_model(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1399:                    self.model,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1400:                    r = lora_r,
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1401:                    target_modules = target_modules,
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1402:                    modules_to_save = modules_to_save,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1403:                    lora_alpha = lora_alpha,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1404:                    lora_dropout = lora_dropout,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1405:                    bias = "none",
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1406:                    use_gradient_checkpointing = use_gradient_checkpointing,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1407:                    random_state = 3407,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1408:                    use_rslora = use_rslora,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1409:                    use_dora = use_dora,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1410:                    loftq_config = {"loftq_bits": 4, "loftq_iter": 1} if use_loftq else None,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1411:                    task_type = None,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1412:                )
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1415:                logger.info(f"Audio model ({self._audio_type}) LoRA configuration:")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1416:                logger.info(f"  - Target modules: {target_modules}\n")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1417:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1418:                self.model = FastLanguageModel.get_peft_model(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1419:                    self.model,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1420:                    r = lora_r,
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1421:                    target_modules = target_modules,
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1422:                    modules_to_save = modules_to_save,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1423:                    lora_alpha = lora_alpha,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1424:                    lora_dropout = lora_dropout,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1425:                    bias = "none",
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1426:                    use_gradient_checkpointing = use_gradient_checkpointing,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1427:                    random_state = 3407,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1428:                    use_rslora = use_rslora,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1429:                    use_dora = use_dora,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1430:                    loftq_config = {"loftq_bits": 4, "loftq_iter": 1} if use_loftq else None,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1431:                )
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1432:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1441:                    self.model,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1442:                    finetune_vision_layers = finetune_vision_layers,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1443:                    finetune_language_layers = finetune_language_layers,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1444:                    finetune_attention_modules = finetune_attention_modules,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1445:                    finetune_mlp_modules = finetune_mlp_modules,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1446:                    r = lora_r,
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1447:                    target_modules = target_modules,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1448:                    lora_alpha = lora_alpha,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1449:                    lora_dropout = lora_dropout,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1450:                    bias = "none",
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1451:                    use_gradient_checkpointing = use_gradient_checkpointing,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1452:                    random_state = 3407,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1453:                    use_rslora = use_rslora,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1454:                    use_dora = use_dora,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1455:                    loftq_config = {"loftq_bits": 4, "loftq_iter": 1} if use_loftq else None,
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1456:                    modules_to_save = modules_to_save,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1457:                )
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1458:            else:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1459:                logger.info(f"Text model LoRA configuration:")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1460:                logger.info(f"  - Target modules: {target_modules}\n")
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1461:                if modules_to_save:
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1462:                    logger.info(f"  - Modules to save: {modules_to_save}\n")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1463:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1464:                self.model = FastLanguageModel.get_peft_model(
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1465:                    self.model,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1466:                    r = lora_r,
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1467:                    target_modules = target_modules,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1468:                    lora_alpha = lora_alpha,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1469:                    lora_dropout = lora_dropout,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1470:                    bias = "none",
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1471:                    use_gradient_checkpointing = use_gradient_checkpointing,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1472:                    random_state = 3407,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1473:                    use_rslora = use_rslora,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1474:                    use_dora = use_dora,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1475:                    loftq_config = {"loftq_bits": 4, "loftq_iter": 1} if use_loftq else None,
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1476:                    modules_to_save = modules_to_save,
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1477:                )
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1478:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1479:            if self.should_stop:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1480:                logger.info("Stopped during LoRA configuration\n")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1481:                return False
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1482:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1483:            self._update_progress(status_message = "LoRA adapters configured")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1484:            logger.info("LoRA adapters configured successfully\n")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1485:            return True
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:1486:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4435:            # Backstop for returns that never reach train(), notably a preflight
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4436:            # error: that path has already forked the workers.
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4437:            self._release_online_dataloader()
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4438:            self.is_training = False
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4439:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4440:    def _patch_adapter_config(self, output_dir: str) -> None:
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4441:        """Patch adapter_config.json with unsloth_training_method.
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4442:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4443:        Values: 'qlora', 'lora', 'FT', 'CPT', 'DPO', 'GRPO', etc.
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4444:        For LoRA/QLoRA, the distinction comes from load_in_4bit.
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4445:        """
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4446:        config_path = os.path.join(output_dir, "adapter_config.json")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4447:        if not os.path.exists(config_path):
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4448:            logger.info("No adapter_config.json found — skipping training method patch")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4449:            return
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4450:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4451:        try:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4452:            with open(config_path, "r", encoding = "utf-8") as f:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4453:                config = json.load(f)
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4454:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4455:            if self.is_cpt:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4456:                method = "CPT"
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4457:            elif self.load_in_4bit:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4458:                method = "qlora"
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4459:            else:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4460:                method = "lora"
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4461:
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4462:            config["unsloth_training_method"] = method
+> C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4463:            logger.info(f"Patching adapter_config.json with unsloth_training_method='{method}'")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4464:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4465:            with open(config_path, "w", encoding = "utf-8") as f:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4466:                json.dump(config, f, indent = 2)
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4467:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4468:        except Exception as e:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4469:            logger.warning(f"Failed to patch adapter_config.json: {e}")
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4470:
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4471:    def stop_training(self, save: bool = True):
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4472:        """Stop ongoing training"""
+  C:\Users\d\.unsloth\studio\unsloth_studio\Lib\site-packages\studio\backend\core\training\trainer.py:4473:        logger.info(f"\nStopping training (save={save})...")

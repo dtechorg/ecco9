@@ -1,0 +1,56 @@
+{
+  "schema": "https://schemas.deep-tree-echo.org/dte.exp001-curriculum-validation/v1",
+  "experiment_id": "exp-001-relation-balanced-curriculum",
+  "model": {
+    "model_type": "gpt2",
+    "vocab_size": 8192,
+    "context_length": 1024,
+    "pad_token_id": 0
+  },
+  "compilation_digest": "sha256:72ebf7777246b1c931a2fb4f37b027a953c452189f2bffeebee0578f0388eef0",
+  "seeds": {
+    "42": {
+      "rows_per_arm": 240,
+      "tokens_per_arm": 65668,
+      "max_trainer_tokens": {
+        "mutation": 1022,
+        "baseline": 1022
+      },
+      "same_multiset": true,
+      "mutation_pattern_recovered": true,
+      "baseline_is_randomized": true,
+      "unique_training_episodes": 63
+    },
+    "31415": {
+      "rows_per_arm": 240,
+      "tokens_per_arm": 65668,
+      "max_trainer_tokens": {
+        "mutation": 1022,
+        "baseline": 1022
+      },
+      "same_multiset": true,
+      "mutation_pattern_recovered": true,
+      "baseline_is_randomized": true,
+      "unique_training_episodes": 63
+    }
+  },
+  "heldout": {
+    "validation": {
+      "rows": 99,
+      "unique_episodes": 34,
+      "training_overlap": 0,
+      "over_context": 0,
+      "digest": "sha256:1a8594a3bce5b33e5992ad6a2c84701d5ccbb4ad75204846a899ed17b81f31ab"
+    },
+    "test": {
+      "rows": 64,
+      "unique_episodes": 22,
+      "training_overlap": 0,
+      "over_context": 0,
+      "digest": "sha256:db02abaa792ccc85faf66b365cf0b3a1d6b476f46cb10e38bad0cd6155dc9c23"
+    }
+  },
+  "excluded_complete_target_turns": 126,
+  "failures": [],
+  "valid": true
+}

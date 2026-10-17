@@ -1,0 +1,1282 @@
+{
+  "schema": "https://schemas.deep-tree-echo.org/dte.exp001-classification-repair/v1",
+  "rows": 278,
+  "unique_episode_ids": 278,
+  "changes": 139,
+  "change_log": [
+    {
+      "chunk": "chunk_02",
+      "row": 3,
+      "episode": "example_000023_stable",
+      "field": "recommended_use",
+      "before": "mutation_train",
+      "after": "exclude",
+      "reason": "enforced_split_lineage"
+    },
+    {
+      "chunk": "chunk_02",
+      "row": 5,
+      "episode": "example_000025_stable",
+      "field": "recommended_use",
+      "before": "comparator_train",
+      "after": "exclude",
+      "reason": "enforced_split_lineage"
+    },
+    {
+      "chunk": "chunk_02",
+      "row": 7,
+      "episode": "example_000027_stable",
+      "field": "recommended_use",
+      "before": "exclude",
+      "after": "mutation_train",
+      "reason": "enforced_split_lineage"
+    },
+    {
+      "chunk": "chunk_03",
+      "row": 0,
+      "episode": "example_000030_stable",
+      "field": "episode_id",
+      "before": "row_1",
+      "after": "example_000030_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_03",
+      "row": 1,
+      "episode": "example_000031_stable",
+      "field": "episode_id",
+      "before": "row_2",
+      "after": "example_000031_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_03",
+      "row": 2,
+      "episode": "example_000032_stable",
+      "field": "episode_id",
+      "before": "row_3",
+      "after": "example_000032_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_03",
+      "row": 3,
+      "episode": "example_000033_stable",
+      "field": "episode_id",
+      "before": "row_4",
+      "after": "example_000033_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_03",
+      "row": 4,
+      "episode": "example_000034_stable",
+      "field": "episode_id",
+      "before": "row_5",
+      "after": "example_000034_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_03",
+      "row": 5,
+      "episode": "example_000035_stable",
+      "field": "episode_id",
+      "before": "row_6",
+      "after": "example_000035_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_03",
+      "row": 6,
+      "episode": "example_000036_stable",
+      "field": "episode_id",
+      "before": "row_7",
+      "after": "example_000036_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_03",
+      "row": 7,
+      "episode": "example_000037_stable",
+      "field": "episode_id",
+      "before": "row_8",
+      "after": "example_000037_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_03",
+      "row": 8,
+      "episode": "example_000038_stable",
+      "field": "episode_id",
+      "before": "row_9",
+      "after": "example_000038_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_03",
+      "row": 9,
+      "episode": "example_000039_stable",
+      "field": "episode_id",
+      "before": "row_10",
+      "after": "example_000039_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_04",
+      "row": 0,
+      "episode": "example_000040_stable",
+      "field": "episode_id",
+      "before": "unknown",
+      "after": "example_000040_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_04",
+      "row": 1,
+      "episode": "example_000041_stable",
+      "field": "episode_id",
+      "before": "unknown",
+      "after": "example_000041_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_04",
+      "row": 2,
+      "episode": "example_000042_stable",
+      "field": "episode_id",
+      "before": "unknown",
+      "after": "example_000042_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_04",
+      "row": 3,
+      "episode": "example_000043_stable",
+      "field": "episode_id",
+      "before": "unknown",
+      "after": "example_000043_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_04",
+      "row": 4,
+      "episode": "example_000044_stable",
+      "field": "episode_id",
+      "before": "unknown",
+      "after": "example_000044_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_04",
+      "row": 5,
+      "episode": "example_000045_stable",
+      "field": "episode_id",
+      "before": "unknown",
+      "after": "example_000045_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_04",
+      "row": 6,
+      "episode": "example_000046_stable",
+      "field": "episode_id",
+      "before": "unknown",
+      "after": "example_000046_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_04",
+      "row": 7,
+      "episode": "example_000047_stable",
+      "field": "episode_id",
+      "before": "unknown",
+      "after": "example_000047_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_04",
+      "row": 8,
+      "episode": "example_000048_stable",
+      "field": "episode_id",
+      "before": "unknown",
+      "after": "example_000048_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_04",
+      "row": 9,
+      "episode": "example_000049_stable",
+      "field": "episode_id",
+      "before": "unknown",
+      "after": "example_000049_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_05",
+      "row": 0,
+      "episode": "example_000050_stable",
+      "field": "episode_id",
+      "before": "",
+      "after": "example_000050_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_05",
+      "row": 1,
+      "episode": "example_000051_stable",
+      "field": "episode_id",
+      "before": "",
+      "after": "example_000051_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_05",
+      "row": 2,
+      "episode": "example_000052_stable",
+      "field": "episode_id",
+      "before": "",
+      "after": "example_000052_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_05",
+      "row": 3,
+      "episode": "example_000053_stable",
+      "field": "episode_id",
+      "before": "",
+      "after": "example_000053_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_05",
+      "row": 4,
+      "episode": "example_000054_stable",
+      "field": "episode_id",
+      "before": "",
+      "after": "example_000054_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_05",
+      "row": 5,
+      "episode": "example_000055_stable",
+      "field": "episode_id",
+      "before": "",
+      "after": "example_000055_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_05",
+      "row": 6,
+      "episode": "example_000056_stable",
+      "field": "episode_id",
+      "before": "",
+      "after": "example_000056_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_05",
+      "row": 7,
+      "episode": "example_000057_stable",
+      "field": "episode_id",
+      "before": "",
+      "after": "example_000057_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_05",
+      "row": 8,
+      "episode": "example_000058_stable",
+      "field": "episode_id",
+      "before": "",
+      "after": "example_000058_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_05",
+      "row": 9,
+      "episode": "example_000059_stable",
+      "field": "episode_id",
+      "before": "",
+      "after": "example_000059_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_06",
+      "row": 0,
+      "episode": "example_000060_stable",
+      "field": "positive_evidence",
+      "before": "",
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_06",
+      "row": 1,
+      "episode": "example_000061_stable",
+      "field": "positive_evidence",
+      "before": "",
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_06",
+      "row": 1,
+      "episode": "example_000061_stable",
+      "field": "counterevidence",
+      "before": "",
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_06",
+      "row": 2,
+      "episode": "example_000062_stable",
+      "field": "positive_evidence",
+      "before": "",
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_06",
+      "row": 2,
+      "episode": "example_000062_stable",
+      "field": "counterevidence",
+      "before": "",
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_06",
+      "row": 3,
+      "episode": "example_000063_stable",
+      "field": "positive_evidence",
+      "before": "",
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_06",
+      "row": 3,
+      "episode": "example_000063_stable",
+      "field": "counterevidence",
+      "before": "",
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_06",
+      "row": 4,
+      "episode": "example_000064_stable",
+      "field": "positive_evidence",
+      "before": "",
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_06",
+      "row": 4,
+      "episode": "example_000064_stable",
+      "field": "counterevidence",
+      "before": "",
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_06",
+      "row": 5,
+      "episode": "example_000065_stable",
+      "field": "positive_evidence",
+      "before": "",
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_06",
+      "row": 5,
+      "episode": "example_000065_stable",
+      "field": "counterevidence",
+      "before": "",
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_06",
+      "row": 6,
+      "episode": "example_000066_stable",
+      "field": "positive_evidence",
+      "before": "",
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_06",
+      "row": 6,
+      "episode": "example_000066_stable",
+      "field": "counterevidence",
+      "before": "",
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_06",
+      "row": 7,
+      "episode": "example_000067_stable",
+      "field": "positive_evidence",
+      "before": "",
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_06",
+      "row": 7,
+      "episode": "example_000067_stable",
+      "field": "counterevidence",
+      "before": "",
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_06",
+      "row": 8,
+      "episode": "example_000068_stable",
+      "field": "positive_evidence",
+      "before": "",
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_06",
+      "row": 8,
+      "episode": "example_000068_stable",
+      "field": "counterevidence",
+      "before": "",
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_06",
+      "row": 9,
+      "episode": "example_000069_stable",
+      "field": "counterevidence",
+      "before": "",
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_07",
+      "row": 0,
+      "episode": "example_000070_stable",
+      "field": "episode_id",
+      "before": "",
+      "after": "example_000070_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_07",
+      "row": 1,
+      "episode": "example_000071_stable",
+      "field": "episode_id",
+      "before": "",
+      "after": "example_000071_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_07",
+      "row": 2,
+      "episode": "example_000072_stable",
+      "field": "episode_id",
+      "before": "",
+      "after": "example_000072_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_07",
+      "row": 3,
+      "episode": "example_000073_stable",
+      "field": "episode_id",
+      "before": "",
+      "after": "example_000073_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_07",
+      "row": 4,
+      "episode": "example_000074_stable",
+      "field": "episode_id",
+      "before": "",
+      "after": "example_000074_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_07",
+      "row": 5,
+      "episode": "example_000075_stable",
+      "field": "episode_id",
+      "before": "",
+      "after": "example_000075_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_07",
+      "row": 6,
+      "episode": "example_000076_stable",
+      "field": "episode_id",
+      "before": "",
+      "after": "example_000076_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_07",
+      "row": 7,
+      "episode": "example_000077_stable",
+      "field": "episode_id",
+      "before": "",
+      "after": "example_000077_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_07",
+      "row": 8,
+      "episode": "example_000078_stable",
+      "field": "episode_id",
+      "before": "",
+      "after": "example_000078_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_07",
+      "row": 9,
+      "episode": "example_000079_stable",
+      "field": "episode_id",
+      "before": "",
+      "after": "example_000079_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_10",
+      "row": 4,
+      "episode": "example_000104_stable",
+      "field": "split",
+      "before": "train",
+      "after": "validation",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_10",
+      "row": 4,
+      "episode": "example_000104_stable",
+      "field": "recommended_use",
+      "before": "comparator_train",
+      "after": "validation_probe",
+      "reason": "enforced_split_lineage"
+    },
+    {
+      "chunk": "chunk_10",
+      "row": 7,
+      "episode": "example_000107_stable",
+      "field": "split",
+      "before": "train",
+      "after": "validation",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_10",
+      "row": 7,
+      "episode": "example_000107_stable",
+      "field": "recommended_use",
+      "before": "comparator_train",
+      "after": "validation_probe",
+      "reason": "enforced_split_lineage"
+    },
+    {
+      "chunk": "chunk_10",
+      "row": 8,
+      "episode": "example_000108_stable",
+      "field": "split",
+      "before": "train",
+      "after": "validation",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_10",
+      "row": 8,
+      "episode": "example_000108_stable",
+      "field": "recommended_use",
+      "before": "comparator_train",
+      "after": "validation_probe",
+      "reason": "enforced_split_lineage"
+    },
+    {
+      "chunk": "chunk_10",
+      "row": 9,
+      "episode": "example_000109_stable",
+      "field": "split",
+      "before": "train",
+      "after": "validation",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_10",
+      "row": 9,
+      "episode": "example_000109_stable",
+      "field": "recommended_use",
+      "before": "comparator_train",
+      "after": "validation_probe",
+      "reason": "enforced_split_lineage"
+    },
+    {
+      "chunk": "chunk_14",
+      "row": 0,
+      "episode": "example_000140_stable",
+      "field": "episode_id",
+      "before": "ep_1",
+      "after": "example_000140_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_14",
+      "row": 0,
+      "episode": "example_000140_stable",
+      "field": "recommended_use",
+      "before": "exclude",
+      "after": "comparator_train",
+      "reason": "enforced_split_lineage"
+    },
+    {
+      "chunk": "chunk_14",
+      "row": 1,
+      "episode": "example_000141_stable",
+      "field": "episode_id",
+      "before": "ep_2",
+      "after": "example_000141_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_14",
+      "row": 1,
+      "episode": "example_000141_stable",
+      "field": "recommended_use",
+      "before": "exclude",
+      "after": "mutation_train",
+      "reason": "enforced_split_lineage"
+    },
+    {
+      "chunk": "chunk_14",
+      "row": 2,
+      "episode": "example_000142_stable",
+      "field": "episode_id",
+      "before": "ep_3",
+      "after": "example_000142_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_14",
+      "row": 2,
+      "episode": "example_000142_stable",
+      "field": "recommended_use",
+      "before": "comparator_train",
+      "after": "exclude",
+      "reason": "enforced_split_lineage"
+    },
+    {
+      "chunk": "chunk_14",
+      "row": 3,
+      "episode": "example_000143_stable",
+      "field": "episode_id",
+      "before": "ep_4",
+      "after": "example_000143_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_14",
+      "row": 3,
+      "episode": "example_000143_stable",
+      "field": "recommended_use",
+      "before": "exclude",
+      "after": "comparator_train",
+      "reason": "enforced_split_lineage"
+    },
+    {
+      "chunk": "chunk_14",
+      "row": 4,
+      "episode": "example_000144_stable",
+      "field": "episode_id",
+      "before": "ep_5",
+      "after": "example_000144_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_14",
+      "row": 5,
+      "episode": "example_000145_stable",
+      "field": "episode_id",
+      "before": "ep_6",
+      "after": "example_000145_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_14",
+      "row": 6,
+      "episode": "example_000146_stable",
+      "field": "episode_id",
+      "before": "ep_7",
+      "after": "example_000146_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_14",
+      "row": 6,
+      "episode": "example_000146_stable",
+      "field": "recommended_use",
+      "before": "exclude",
+      "after": "mutation_train",
+      "reason": "enforced_split_lineage"
+    },
+    {
+      "chunk": "chunk_14",
+      "row": 7,
+      "episode": "example_000147_stable",
+      "field": "episode_id",
+      "before": "ep_8",
+      "after": "example_000147_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_14",
+      "row": 7,
+      "episode": "example_000147_stable",
+      "field": "recommended_use",
+      "before": "exclude",
+      "after": "test_probe",
+      "reason": "enforced_split_lineage"
+    },
+    {
+      "chunk": "chunk_14",
+      "row": 8,
+      "episode": "example_000148_stable",
+      "field": "episode_id",
+      "before": "ep_9",
+      "after": "example_000148_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_14",
+      "row": 9,
+      "episode": "example_000149_stable",
+      "field": "episode_id",
+      "before": "ep_10",
+      "after": "example_000149_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_14",
+      "row": 9,
+      "episode": "example_000149_stable",
+      "field": "recommended_use",
+      "before": "exclude",
+      "after": "mutation_train",
+      "reason": "enforced_split_lineage"
+    },
+    {
+      "chunk": "chunk_15",
+      "row": 7,
+      "episode": "example_000157_stable",
+      "field": "split",
+      "before": "train",
+      "after": "validation",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_15",
+      "row": 7,
+      "episode": "example_000157_stable",
+      "field": "recommended_use",
+      "before": "mutation_train",
+      "after": "validation_probe",
+      "reason": "enforced_split_lineage"
+    },
+    {
+      "chunk": "chunk_18",
+      "row": 0,
+      "episode": "example_000180_stable",
+      "field": "episode_id",
+      "before": "unknown",
+      "after": "example_000180_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_18",
+      "row": 1,
+      "episode": "example_000181_stable",
+      "field": "episode_id",
+      "before": "unknown",
+      "after": "example_000181_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_18",
+      "row": 2,
+      "episode": "example_000182_stable",
+      "field": "episode_id",
+      "before": "unknown",
+      "after": "example_000182_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_18",
+      "row": 3,
+      "episode": "example_000183_stable",
+      "field": "episode_id",
+      "before": "unknown",
+      "after": "example_000183_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_18",
+      "row": 4,
+      "episode": "example_000184_stable",
+      "field": "episode_id",
+      "before": "unknown",
+      "after": "example_000184_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_18",
+      "row": 5,
+      "episode": "example_000185_stable",
+      "field": "episode_id",
+      "before": "unknown",
+      "after": "example_000185_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_18",
+      "row": 6,
+      "episode": "example_000186_stable",
+      "field": "episode_id",
+      "before": "unknown",
+      "after": "example_000186_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_18",
+      "row": 7,
+      "episode": "example_000187_stable",
+      "field": "episode_id",
+      "before": "unknown",
+      "after": "example_000187_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_18",
+      "row": 8,
+      "episode": "example_000188_stable",
+      "field": "episode_id",
+      "before": "unknown",
+      "after": "example_000188_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_18",
+      "row": 9,
+      "episode": "example_000189_stable",
+      "field": "episode_id",
+      "before": "unknown",
+      "after": "example_000189_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_20",
+      "row": 0,
+      "episode": "example_000200_stable",
+      "field": "episode_id",
+      "before": "",
+      "after": "example_000200_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_20",
+      "row": 1,
+      "episode": "example_000201_stable",
+      "field": "episode_id",
+      "before": "",
+      "after": "example_000201_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_20",
+      "row": 2,
+      "episode": "example_000202_stable",
+      "field": "episode_id",
+      "before": "",
+      "after": "example_000202_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_20",
+      "row": 3,
+      "episode": "example_000203_stable",
+      "field": "episode_id",
+      "before": "",
+      "after": "example_000203_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_20",
+      "row": 4,
+      "episode": "example_000204_stable",
+      "field": "episode_id",
+      "before": "",
+      "after": "example_000204_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_20",
+      "row": 5,
+      "episode": "example_000205_stable",
+      "field": "episode_id",
+      "before": "",
+      "after": "example_000205_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_20",
+      "row": 6,
+      "episode": "example_000206_stable",
+      "field": "episode_id",
+      "before": "",
+      "after": "example_000206_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_20",
+      "row": 7,
+      "episode": "example_000207_stable",
+      "field": "episode_id",
+      "before": "",
+      "after": "example_000207_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_20",
+      "row": 8,
+      "episode": "example_000208_stable",
+      "field": "episode_id",
+      "before": "",
+      "after": "example_000208_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_20",
+      "row": 9,
+      "episode": "example_000209_stable",
+      "field": "episode_id",
+      "before": "",
+      "after": "example_000209_stable",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_21",
+      "row": 0,
+      "episode": "example_000210_stable",
+      "field": "positive_evidence",
+      "before": [
+        "Matches basic patterns"
+      ],
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_21",
+      "row": 0,
+      "episode": "example_000210_stable",
+      "field": "counterevidence",
+      "before": [],
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_21",
+      "row": 1,
+      "episode": "example_000211_stable",
+      "field": "positive_evidence",
+      "before": [
+        "Matches basic patterns"
+      ],
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_21",
+      "row": 1,
+      "episode": "example_000211_stable",
+      "field": "counterevidence",
+      "before": [],
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_21",
+      "row": 2,
+      "episode": "example_000212_stable",
+      "field": "positive_evidence",
+      "before": [
+        "Matches basic patterns"
+      ],
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_21",
+      "row": 2,
+      "episode": "example_000212_stable",
+      "field": "counterevidence",
+      "before": [],
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_21",
+      "row": 3,
+      "episode": "example_000213_stable",
+      "field": "positive_evidence",
+      "before": [
+        "Matches basic patterns"
+      ],
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_21",
+      "row": 3,
+      "episode": "example_000213_stable",
+      "field": "counterevidence",
+      "before": [],
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_21",
+      "row": 4,
+      "episode": "example_000214_stable",
+      "field": "positive_evidence",
+      "before": [
+        "Matches basic patterns"
+      ],
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_21",
+      "row": 4,
+      "episode": "example_000214_stable",
+      "field": "counterevidence",
+      "before": [],
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_21",
+      "row": 5,
+      "episode": "example_000215_stable",
+      "field": "positive_evidence",
+      "before": [
+        "Matches basic patterns"
+      ],
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_21",
+      "row": 5,
+      "episode": "example_000215_stable",
+      "field": "counterevidence",
+      "before": [],
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_21",
+      "row": 6,
+      "episode": "example_000216_stable",
+      "field": "positive_evidence",
+      "before": [
+        "Matches basic patterns"
+      ],
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_21",
+      "row": 6,
+      "episode": "example_000216_stable",
+      "field": "counterevidence",
+      "before": [],
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_21",
+      "row": 7,
+      "episode": "example_000217_stable",
+      "field": "positive_evidence",
+      "before": [
+        "Matches basic patterns"
+      ],
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_21",
+      "row": 7,
+      "episode": "example_000217_stable",
+      "field": "counterevidence",
+      "before": [],
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_21",
+      "row": 8,
+      "episode": "example_000218_stable",
+      "field": "positive_evidence",
+      "before": [
+        "Matches basic patterns"
+      ],
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_21",
+      "row": 8,
+      "episode": "example_000218_stable",
+      "field": "counterevidence",
+      "before": [],
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_21",
+      "row": 9,
+      "episode": "example_000219_stable",
+      "field": "positive_evidence",
+      "before": [
+        "Matches basic patterns"
+      ],
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_21",
+      "row": 9,
+      "episode": "example_000219_stable",
+      "field": "counterevidence",
+      "before": [],
+      "after": "none observed",
+      "reason": "normalized_allowed_empty_evidence"
+    },
+    {
+      "chunk": "chunk_25",
+      "row": 7,
+      "episode": "example_000257_stable",
+      "field": "recommended_use",
+      "before": "exclude",
+      "after": "mutation_train",
+      "reason": "enforced_split_lineage"
+    },
+    {
+      "chunk": "chunk_25",
+      "row": 8,
+      "episode": "example_000258_stable",
+      "field": "recommended_use",
+      "before": "exclude",
+      "after": "mutation_train",
+      "reason": "enforced_split_lineage"
+    },
+    {
+      "chunk": "chunk_25",
+      "row": 9,
+      "episode": "example_000259_stable",
+      "field": "recommended_use",
+      "before": "exclude",
+      "after": "mutation_train",
+      "reason": "enforced_split_lineage"
+    },
+    {
+      "chunk": "chunk_27",
+      "row": 0,
+      "episode": "example_000271_stable",
+      "field": "source_digest",
+      "before": "sha256:3dd8f5a82b43e4a0c3feccf519c0c94267ba3da8b3bf4ca1ebb101fdc363d493",
+      "after": "sha256:701bc7107934b3019485a4017519a9b250fa9987989ef325879a0cfd9b816f73",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_27",
+      "row": 1,
+      "episode": "example_000277_stable",
+      "field": "source_digest",
+      "before": "sha256:3dd8f5a82b43e4a0c3feccf519c0c94267ba3da8b3bf4ca1ebb101fdc363d493",
+      "after": "sha256:701bc7107934b3019485a4017519a9b250fa9987989ef325879a0cfd9b816f73",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_27",
+      "row": 2,
+      "episode": "example_000274_stable",
+      "field": "source_digest",
+      "before": "sha256:3dd8f5a82b43e4a0c3feccf519c0c94267ba3da8b3bf4ca1ebb101fdc363d493",
+      "after": "sha256:701bc7107934b3019485a4017519a9b250fa9987989ef325879a0cfd9b816f73",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_27",
+      "row": 3,
+      "episode": "example_000272_stable",
+      "field": "source_digest",
+      "before": "sha256:3dd8f5a82b43e4a0c3feccf519c0c94267ba3da8b3bf4ca1ebb101fdc363d493",
+      "after": "sha256:701bc7107934b3019485a4017519a9b250fa9987989ef325879a0cfd9b816f73",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_27",
+      "row": 4,
+      "episode": "example_000270_stable",
+      "field": "source_digest",
+      "before": "sha256:3dd8f5a82b43e4a0c3feccf519c0c94267ba3da8b3bf4ca1ebb101fdc363d493",
+      "after": "sha256:701bc7107934b3019485a4017519a9b250fa9987989ef325879a0cfd9b816f73",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_27",
+      "row": 5,
+      "episode": "example_000275_stable",
+      "field": "source_digest",
+      "before": "sha256:3dd8f5a82b43e4a0c3feccf519c0c94267ba3da8b3bf4ca1ebb101fdc363d493",
+      "after": "sha256:701bc7107934b3019485a4017519a9b250fa9987989ef325879a0cfd9b816f73",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_27",
+      "row": 6,
+      "episode": "example_000276_stable",
+      "field": "source_digest",
+      "before": "sha256:3dd8f5a82b43e4a0c3feccf519c0c94267ba3da8b3bf4ca1ebb101fdc363d493",
+      "after": "sha256:701bc7107934b3019485a4017519a9b250fa9987989ef325879a0cfd9b816f73",
+      "reason": "restored_from_canonical_source"
+    },
+    {
+      "chunk": "chunk_27",
+      "row": 7,
+      "episode": "example_000273_stable",
+      "field": "source_digest",
+      "before": "sha256:3dd8f5a82b43e4a0c3feccf519c0c94267ba3da8b3bf4ca1ebb101fdc363d493",
+      "after": "sha256:701bc7107934b3019485a4017519a9b250fa9987989ef325879a0cfd9b816f73",
+      "reason": "restored_from_canonical_source"
+    }
+  ],
+  "failures": [],
+  "valid": true,
+  "policy": "Only classifier metadata/lineage and allowed empty-evidence placeholders were repaired; scores, families, contexts, rationale, and source dialogue were not rewritten."
+}
