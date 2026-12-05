@@ -59,7 +59,7 @@
     "org/ecco9-proto/proto/ecco9/tools/v1/descriptor.proto": "sha256:be70101eb942c782006a687f83b497680f263068b67cad8869209ee14e9f0aa7",
     "org/ecco9-proto/proto/ecco9/tools/v1/session.proto": "sha256:6fa66a3b71bc88c3cc51ba72103423e7b2409320f0e977435c699851f070acd4",
     "org/ecco9-proto/proto/ecco9/tools/v1/events.proto": "sha256:d4270469acda34f876d48e959dfac568841c3a1ff0d71044360961ee0f828595",
-    ".github/workflows/vs01-g1-g2-contracts-gate.yml": "sha256:40e46c21d86cdfc079bd8393413003b5634ecba70e32ba153a3f0c99cc546fd4",
+    ".github/workflows/vs01-g1-g2-contracts-gate.yml": "sha256:71e866722e0e1e19d62e28129af5d61327be547b75f1d56edb136ed4d0b31ee7",
     "org/ecco9-proto/buf.gen.tools.yaml": "sha256:9844dd13904f273f36d5777f70b853e6c0f7506752d21fa138963ee31c4f063d",
     "org/ecco9-sdk-go/gen/ecco9/tools/v1/descriptor.pb.go": "sha256:403e94cc65fddd325189e7a2f323a390ca378a6b706ae9269f831138b13c2050",
     "org/ecco9-sdk-go/gen/ecco9/tools/v1/descriptor_grpc.pb.go": "sha256:99352c78695824286345a4c06432941913aa0be7325999d0cfaed5457c1d0ea8",
@@ -71,7 +71,13 @@
     "org/ecco9-runtime-tools/cmd/fixture-echo-lookup/main.go": "sha256:c606a1a5a56335ce63d84aa87ee08b3926ba91a40c5878040e4d35ae1f7c0a78",
     "org/ecco9-runtime-tools/internal/mcphost/host.go": "sha256:074f004c29b762a42a5e0b8e3d61ab9ce8f1b4c533c46a496acc59c9b47c5fef",
     "org/ecco9-gateway/gateway/gateway.go": "sha256:b459397242caee84d775d06218051ff48e89cb893bbe50d646b203f85f5be185",
-    "org/ecco9-gateway/introspection/handler.go": "sha256:023ff53d45445b4ae2e778d0762c4b55c0cf2a370ce3228ba7b322efd0ab480d"
+    "org/ecco9-gateway/introspection/handler.go": "sha256:023ff53d45445b4ae2e778d0762c4b55c0cf2a370ce3228ba7b322efd0ab480d",
+    "org/ecco9-runtime-tools/internal/redaction/guard.go": "sha256:80e785869e73bd9b4c1f9b37492a12eb73c94607847a127a7fb853388b2381c3",
+    "org/ecco9-runtime-tools/internal/redaction/guard_test.go": "sha256:b412af6e5f4c1fc343780733caf8dec1220b7075ec0fb618d55cd898591646db",
+    "org/ecco9-runtime-tools/internal/restore/checkpoint.go": "sha256:2fa2f34de8e915c9a33a74dbb1a9db68b703fb7175f38a9dcf5fd14e72fd5d34",
+    "org/ecco9-runtime-tools/internal/restore/pg_checkpoint_store.go": "sha256:fa84fecf60ebee273b3b2235ca5a8567674eda2ff1ec751855311965b5116cc9",
+    "org/ecco9-runtime-tools/internal/restore/checkpoint_test.go": "sha256:9d92e68d6177e5f84540d724085aaca8b246b208cd8debbd2e7b1df8126c6489",
+    "org/ecco9-runtime-tools/internal/acceptance/vs01_acceptance_test.go": "sha256:b7f06b8f6b4c8d02b2e3a2582fd25c4f8ce623d303fea73f460228d04a1d7259"
   },
   "org_modules": [
     {
@@ -203,7 +209,7 @@
     {
       "path": "org/ecco9-runtime-tools",
       "module": "github.com/dtechorg/ecco9-runtime-tools",
-      "status": "implemented_wp_g3_g5",
+      "status": "implemented_wp_g3_g5_g7_restore_vs01",
       "go_mod_digest": "sha256:87100aa30780590c4d868bee1ffac2ba49cbc12988edc2bc1d544a434d8876b2"
     }
   ],
