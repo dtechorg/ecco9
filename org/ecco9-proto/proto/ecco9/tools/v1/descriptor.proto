@@ -1,0 +1,129 @@
+syntax = "proto3";
+
+package ecco9.tools.v1;
+
+option go_package = "github.com/dtechorg/ecco9-sdk-go/gen/ecco9/tools/v1;toolsv1";
+
+// WP-G2 Governed Runtime-Tools Descriptor & Catalog Contract (VS-01).
+// Governance baseline: ADR-001-governed-runtime-tools.md / VS01-A2A-REVIEW-2026-09-26.
+//
+// Invariants:
+// - Exactly one static server-fixed descriptor is registered in VS-01:
+//   fixture.echo.lookup@v1 over local mcp_stdio with effect_class=READ_ONLY.
+// - Discovery is a policy-filtered server projection, never an MCP-derived authority.
+// - No caller- or model-selected executable, URL, backend, or arbitrary tool selector exists.
+
+enum EffectClass {
+  EFFECT_CLASS_UNSPECIFIED = 0;
+  EFFECT_CLASS_READ_ONLY = 1;
+}
+
+enum ToolTransport {
+  TOOL_TRANSPORT_UNSPECIFIED = 0;
+  TOOL_TRANSPORT_MCP_STDIO = 1;
+}
+
+enum ToolOrigin {
+  TOOL_ORIGIN_UNSPECIFIED = 0;
+  TOOL_ORIGIN_SERVER_FIXED_TEST_FIXTURE = 1;
+}
+
+enum McpProtocolProfile {
+  MCP_PROTOCOL_PROFILE_UNSPECIFIED = 0;
+  // Pinned legacy initialize -> notifications/initialized -> tools/list -> tools/call profile.
+  // Modern stateless 2026-07-28 requires separate dual-era vectors before any claim is permitted.
+  MCP_PROTOCOL_PROFILE_LEGACY_2025_06_18_STDIO = 1;
+}
+
+enum ApprovalRequirement {
+  APPROVAL_REQUIREMENT_UNSPECIFIED = 0;
+  APPROVAL_REQUIREMENT_NOT_APPLICABLE = 1;
+}
+
+// Closed enum input for fixture.echo.lookup@v1. No free-form text or selectors permitted.
+enum FixtureLookupKey {
+  FIXTURE_LOOKUP_KEY_UNSPECIFIED = 0;
+  FIXTURE_LOOKUP_KEY_BASELINE = 1;
+  FIXTURE_LOOKUP_KEY_COUNTEREVIDENCE = 2;
+  FIXTURE_LOOKUP_KEY_LIMITATIONS = 3;
+}
+
+// Closed deterministic result code returned by fixture.echo.lookup@v1.
+enum FixtureResultCode {
+  FIXTURE_RESULT_CODE_UNSPECIFIED = 0;
+  FIXTURE_RESULT_CODE_BASELINE = 1;
+  FIXTURE_RESULT_CODE_COUNTEREVIDENCE = 2;
+  FIXTURE_RESULT_CODE_LIMITATIONS = 3;
+}
+
+// Closed resource and framing bounds enforced by the private MCP stdio host.
+message ExecutionLimits {
+  uint32 queue_wait_ms = 1;
+  uint32 initialize_deadline_ms = 2;
+  uint32 list_deadline_ms = 3;
+  uint32 call_deadline_ms = 4;
+  uint32 max_processes = 5;
+  uint64 max_memory_bytes = 6;
+  uint32 max_cpu_millicores = 7;
+  uint32 max_pids = 8;
+  uint32 max_stdin_line_bytes = 9;
+  uint32 max_stdout_line_bytes = 10;
+  uint32 max_stderr_bytes = 11;
+  uint64 max_result_artifact_bytes = 12;
+}
+
+// Immutable server-owned descriptor for a governed runtime tool.
+message ToolDescriptor {
+  // Exact fixed identifier in VS-01: "fixture.echo.lookup@v1".
+  string id = 1;
+  ToolTransport transport = 2;
+  ToolOrigin origin = 3;
+  // Exact sha256:<64-hex> digest of the pinned fixture artifact from the release manifest.
+  string fixture_digest = 4;
+  string descriptor_digest = 5;
+  string policy_digest = 6;
+  McpProtocolProfile mcp_profile = 7;
+  EffectClass effect_class = 8;
+  // Fixed data ceiling, e.g. "session_scoped_fixture_reference_only".
+  string data_ceiling = 9;
+  // Closed server policy scope, e.g. "introspection.reflect.read".
+  string required_scope = 10;
+  ApprovalRequirement approval = 11;
+  ExecutionLimits limits = 12;
+  string input_schema_digest = 13;
+  string output_schema_digest = 14;
+}
+
+// Schema-bounded input passed to fixture.echo.lookup@v1 after server admission.
+message FixtureLookupInput {
+  FixtureLookupKey lookup_key = 1;
+}
+
+// Schema-bounded deterministic output emitted by fixture.echo.lookup@v1.
+message FixtureLookupOutput {
+  string fixture_version = 1;
+  FixtureLookupKey lookup_key = 2;
+  FixtureResultCode result_code = 3;
+  // Opaque reference ("artifact:fixture/<opaque-id>"); never raw sensitive content.
+  string evidence_ref = 4;
+  // Exact sha256:<64-hex> content hash.
+  string content_hash = 5;
+}
+
+// Server resolves caller identity/tenant from authenticated transport metadata only.
+// No tenant, subject, or selector overrides are accepted in the request body.
+message ListDescriptorsRequest {
+  // Optional opaque correlation ID for redacted tracing only.
+  string correlation_id = 1;
+}
+
+message ListDescriptorsResponse {
+  // Deterministically ordered policy-filtered descriptors (0 or 1 entry in VS-01).
+  repeated ToolDescriptor descriptors = 1;
+  string policy_digest = 2;
+  string catalog_digest = 3;
+}
+
+service ToolCatalogService {
+  rpc ListDescriptors(ListDescriptorsRequest) returns (ListDescriptorsResponse);
+}

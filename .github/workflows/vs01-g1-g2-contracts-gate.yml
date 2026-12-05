@@ -1,0 +1,146 @@
+name: VS-01 G1/G2 contracts and RLS gate
+
+on:
+  pull_request:
+    paths:
+      - 'org/ecco9-platform/db/migrations/vs01/**'
+      - 'org/ecco9-platform/docs/design/**'
+      - 'org/ecco9-platform/ci/check_vs01_g1_g2_contracts.py'
+      - 'org/ecco9-proto/proto/ecco9/tools/v1/**'
+      - 'org/ecco9-proto/buf.gen.tools.yaml'
+      - 'org/ecco9-sdk-go/gen/ecco9/tools/v1/**'
+      - 'org/ecco9-runtime-tools/**'
+      - 'org/ecco9-gateway/**'
+      - '.github/workflows/vs01-g1-g2-contracts-gate.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'org/ecco9-platform/db/migrations/vs01/**'
+      - 'org/ecco9-platform/docs/design/**'
+      - 'org/ecco9-platform/ci/check_vs01_g1_g2_contracts.py'
+      - 'org/ecco9-proto/proto/ecco9/tools/v1/**'
+      - 'org/ecco9-proto/buf.gen.tools.yaml'
+      - 'org/ecco9-sdk-go/gen/ecco9/tools/v1/**'
+      - 'org/ecco9-runtime-tools/**'
+      - 'org/ecco9-gateway/**'
+      - '.github/workflows/vs01-g1-g2-contracts-gate.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vs01-g1-g2-contracts-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-and-buf-lint:
+    name: Static RLS/Proto contract guard and buf lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run static WP-G1/WP-G2 contract linter and negative self-tests
+        run: |
+          set -euo pipefail
+          python3 org/ecco9-platform/ci/check_vs01_g1_g2_contracts.py --self-test
+
+      - name: Set up Buf
+        uses: bufbuild/buf-setup-action@v1
+
+      - name: Run buf lint on org/ecco9-proto (including ecco9/tools/v1)
+        working-directory: org/ecco9-proto
+        run: |
+          set -euo pipefail
+          buf lint --path proto/ecco9/tools/v1
+          buf generate --template buf.gen.tools.yaml --path proto/ecco9/tools/v1
+          git diff --exit-code -- ../ecco9-sdk-go/gen/ecco9/tools/v1
+
+  runtime-tools-go-tests:
+    name: Build and race-test WP-G3/G4/G5 runtime-tools, gateway, and MCP stdio host
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+
+      - name: Test ecco9-sdk-go, WP-G4 gateway, and WP-G3/G5 runtime-tools + MCP host
+        run: |
+          set -euo pipefail
+          (cd org/ecco9-sdk-go && go test -v ./...)
+          (cd org/ecco9-gateway && go test -race -v ./...)
+          (cd org/ecco9-runtime-tools && go test -race -v ./...)
+
+  postgres-rls-verification:
+    name: Execute WP-G1 Postgres migrations and live tenant RLS isolation tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: vs01_ci_test_password
+          POSTGRES_DB: ecco9_vs01_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+
+      - name: Apply WP-G1 migrations and verify fail-closed tenant RLS in PostgreSQL 16
+        env:
+          PGHOST: 127.0.0.1
+          PGPORT: '5432'
+          PGUSER: postgres
+          PGPASSWORD: vs01_ci_test_password
+          PGDATABASE: ecco9_vs01_test
+        run: |
+          set -euo pipefail
+          if ! command -v psql >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y postgresql-client
+          fi
+          psql -v ON_ERROR_STOP=1 -f org/ecco9-platform/db/migrations/vs01/0001_ecco9_tools_schema.sql
+          psql -v ON_ERROR_STOP=1 -f org/ecco9-platform/db/migrations/vs01/0002_ecco9_tools_rls_and_guards.sql
+          # Verify migrations are idempotent on re-run
+          psql -v ON_ERROR_STOP=1 -f org/ecco9-platform/db/migrations/vs01/0001_ecco9_tools_schema.sql
+          psql -v ON_ERROR_STOP=1 -f org/ecco9-platform/db/migrations/vs01/0002_ecco9_tools_rls_and_guards.sql
+          # Execute live fail-closed, cross-tenant, withdrawal-freeze, and append-only checks
+          psql -v ON_ERROR_STOP=1 -f org/ecco9-platform/db/migrations/vs01/verify_rls_isolation.sql
+
+      - name: Run live WP-G1 Postgres RLS + WP-G3 ledger/outbox Go integration suite
+        env:
+          PGHOST: 127.0.0.1
+          PGPORT: '5432'
+          PGUSER: postgres
+          PGPASSWORD: vs01_ci_test_password
+          PGDATABASE: ecco9_vs01_test
+        run: |
+          set -euo pipefail
+          psql -v ON_ERROR_STOP=1 -c "CREATE ROLE vs01_worker_test_login LOGIN PASSWORD 'vs01_test_password' NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS;"
+          psql -v ON_ERROR_STOP=1 -c "GRANT ecco9_runtime_tools_worker TO vs01_worker_test_login;"
+          cd org/ecco9-runtime-tools
+          ECCO9_TEST_PG_DSN="postgres://vs01_worker_test_login:vs01_test_password@127.0.0.1:5432/ecco9_vs01_test?sslmode=disable" \
+            go test -race -v ./internal/ledger -run TestPostgresRLSEndToEndLedgerAndOutbox

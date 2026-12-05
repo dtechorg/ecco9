@@ -1,0 +1,94 @@
+syntax = "proto3";
+
+package ecco9.tools.v1;
+
+import "ecco9/tools/v1/session.proto";
+
+option go_package = "github.com/dtechorg/ecco9-sdk-go/gen/ecco9/tools/v1;toolsv1";
+
+// WP-G2 Redacted Event Lineage & Encrypted Checkpoint Manifest Contracts (echo.tools.*).
+// Explicitly separated from ecco9.events.v1.EventEnvelope because raw EventEnvelope.data,
+// identity_id, and free-form subject fields are incompatible with VS-01 redaction rules.
+
+enum ToolsEventType {
+  TOOLS_EVENT_TYPE_UNSPECIFIED = 0;
+  TOOLS_EVENT_TYPE_SESSION_PREPARED_V1 = 1;
+  TOOLS_EVENT_TYPE_TOOL_REQUESTED_V1 = 2;
+  TOOLS_EVENT_TYPE_TOOL_RESERVED_V1 = 3;
+  TOOLS_EVENT_TYPE_TOOL_STARTED_V1 = 4;
+  TOOLS_EVENT_TYPE_TOOL_COMPLETED_V1 = 5;
+  TOOLS_EVENT_TYPE_TOOL_FAILED_V1 = 6;
+  TOOLS_EVENT_TYPE_TOOL_CANCELLED_V1 = 7;
+  TOOLS_EVENT_TYPE_RECEIPT_CREATED_V1 = 8;
+  TOOLS_EVENT_TYPE_CHECKPOINT_CREATED_V1 = 9;
+  TOOLS_EVENT_TYPE_CHECKPOINT_RESTORED_V1 = 10;
+  TOOLS_EVENT_TYPE_SESSION_CLOSED_V1 = 11;
+}
+
+enum CheckpointKind {
+  CHECKPOINT_KIND_UNSPECIFIED = 0;
+  CHECKPOINT_KIND_BASELINE = 1;
+  CHECKPOINT_KIND_PRE_INVOCATION = 2;
+  CHECKPOINT_KIND_POST_INVOCATION = 3;
+  CHECKPOINT_KIND_CLOSED = 4;
+}
+
+enum CheckpointState {
+  CHECKPOINT_STATE_UNSPECIFIED = 0;
+  CHECKPOINT_STATE_OPEN = 1;
+  CHECKPOINT_STATE_CLOSED = 2;
+  CHECKPOINT_STATE_DISPOSED = 3;
+}
+
+// CloudEvents-safe allowlisted event envelope published to echo.tools.* topics only.
+// Zero raw bytes, focus text, tool output, subject IDs, tokens, or command lines.
+message RedactedToolEvent {
+  string id = 1;
+  string source = 2;
+  ToolsEventType event_type = 3;
+  string spec_version = 4;
+  int64 time_unix_ms = 5;
+  string operation_id = 6;
+  string correlation_id = 7;
+  string causation_id = 8;
+  uint64 sequence = 9;
+  string policy_digest = 10;
+  string descriptor_digest = 11;
+  string fixture_digest = 12;
+  string classification = 13;
+  string retention_ref = 14;
+  string provenance = 15;
+  string data_ref = 16;
+  string data_hash = 17;
+  string prior_event_hash = 18;
+  string event_hash = 19;
+  // Opaque partition key only; never a raw tenant or subject identifier.
+  string tenant_partition = 20;
+  ReceiptOutcome outcome = 21;
+  ReasonCode reason_code = 22;
+}
+
+// Encrypted checkpoint lineage manifest (Section 4.7).
+// Carries key_ref_class only; never plaintext content or raw key material.
+message CheckpointManifest {
+  string checkpoint_ref = 1;
+  string parent_checkpoint_ref = 2;
+  string parent_checkpoint_hash = 3;
+  string session_ref = 4;
+  string operation_id = 5;
+  CheckpointKind kind = 6;
+  map<string, string> component_versions = 7;
+  string descriptor_digest = 8;
+  string fixture_digest = 9;
+  string policy_digest = 10;
+  repeated string included_component_ids = 11;
+  repeated string omitted_component_ids = 12;
+  repeated string encrypted_artifact_refs = 13;
+  uint64 byte_length = 14;
+  string manifest_hash = 15;
+  string compatibility_version = 16;
+  string classification = 17;
+  string retention_ref = 18;
+  string key_ref_class = 19;
+  CheckpointState state = 20;
+}
