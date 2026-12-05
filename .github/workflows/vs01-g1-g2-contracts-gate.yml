@@ -64,7 +64,7 @@ jobs:
           git diff --exit-code -- ../ecco9-sdk-go/gen/ecco9/tools/v1
 
   runtime-tools-go-tests:
-    name: Build and race-test WP-G3/G4/G5 runtime-tools, gateway, and MCP stdio host
+    name: Build and race-test WP-G3..G7/RESTORE/VS01 runtime-tools, gateway, and MCP stdio host
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -144,3 +144,5 @@ jobs:
           cd org/ecco9-runtime-tools
           ECCO9_TEST_PG_DSN="postgres://vs01_worker_test_login:vs01_test_password@127.0.0.1:5432/ecco9_vs01_test?sslmode=disable" \
             go test -race -v ./internal/ledger -run TestPostgresRLSEndToEndLedgerAndOutbox
+          ECCO9_TEST_PG_DSN="postgres://vs01_worker_test_login:vs01_test_password@127.0.0.1:5432/ecco9_vs01_test?sslmode=disable" \
+            go test -race -v ./internal/acceptance -run TestVS01SevenFamilyAcceptanceHarness
