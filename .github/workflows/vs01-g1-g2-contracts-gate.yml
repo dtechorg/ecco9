@@ -1,0 +1,96 @@
+name: VS-01 G1/G2 contracts and RLS gate
+
+on:
+  pull_request:
+    paths:
+      - 'org/ecco9-platform/db/migrations/vs01/**'
+      - 'org/ecco9-platform/docs/design/**'
+      - 'org/ecco9-platform/ci/check_vs01_g1_g2_contracts.py'
+      - 'org/ecco9-proto/proto/ecco9/tools/v1/**'
+      - '.github/workflows/vs01-g1-g2-contracts-gate.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'org/ecco9-platform/db/migrations/vs01/**'
+      - 'org/ecco9-platform/docs/design/**'
+      - 'org/ecco9-platform/ci/check_vs01_g1_g2_contracts.py'
+      - 'org/ecco9-proto/proto/ecco9/tools/v1/**'
+      - '.github/workflows/vs01-g1-g2-contracts-gate.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vs01-g1-g2-contracts-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-and-buf-lint:
+    name: Static RLS/Proto contract guard and buf lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run static WP-G1/WP-G2 contract linter and negative self-tests
+        run: |
+          set -euo pipefail
+          python3 org/ecco9-platform/ci/check_vs01_g1_g2_contracts.py --self-test
+
+      - name: Set up Buf
+        uses: bufbuild/buf-setup-action@v1
+
+      - name: Run buf lint on org/ecco9-proto (including ecco9/tools/v1)
+        working-directory: org/ecco9-proto
+        run: |
+          set -euo pipefail
+          buf lint --path proto/ecco9/tools/v1
+
+  postgres-rls-verification:
+    name: Execute WP-G1 Postgres migrations and live tenant RLS isolation tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: vs01_ci_test_password
+          POSTGRES_DB: ecco9_vs01_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Apply WP-G1 migrations and verify fail-closed tenant RLS in PostgreSQL 16
+        env:
+          PGHOST: 127.0.0.1
+          PGPORT: '5432'
+          PGUSER: postgres
+          PGPASSWORD: vs01_ci_test_password
+          PGDATABASE: ecco9_vs01_test
+        run: |
+          set -euo pipefail
+          if ! command -v psql >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y postgresql-client
+          fi
+          psql -v ON_ERROR_STOP=1 -f org/ecco9-platform/db/migrations/vs01/0001_ecco9_tools_schema.sql
+          psql -v ON_ERROR_STOP=1 -f org/ecco9-platform/db/migrations/vs01/0002_ecco9_tools_rls_and_guards.sql
+          # Verify migrations are idempotent on re-run
+          psql -v ON_ERROR_STOP=1 -f org/ecco9-platform/db/migrations/vs01/0001_ecco9_tools_schema.sql
+          psql -v ON_ERROR_STOP=1 -f org/ecco9-platform/db/migrations/vs01/0002_ecco9_tools_rls_and_guards.sql
+          # Execute live fail-closed, cross-tenant, withdrawal-freeze, and append-only checks
+          psql -v ON_ERROR_STOP=1 -f org/ecco9-platform/db/migrations/vs01/verify_rls_isolation.sql
