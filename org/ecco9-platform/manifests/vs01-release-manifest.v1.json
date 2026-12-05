@@ -49,7 +49,7 @@
   "pinned_artifacts": {
     "org/ecco9-platform/docs/adr/ADR-001-governed-runtime-tools.md": "sha256:33f32e1a07aa9a02f46ddcf41d2f408f82b4d96f5f72e461e86c1f9f3b4308b0",
     "org/ecco9-platform/ci/check_vs01_g0_boundary.py": "sha256:fe02fa1c2cb5af6f1c8adb54717c7493e55cea830e4bb822bb36015116f24c5e",
-    ".github/workflows/vs01-g0-boundary-gate.yml": "sha256:9e31fd7f51b8633228037dbcaabdf9211b44512a1694171b2a80081bc78f2818"
+    ".github/workflows/vs01-g0-boundary-gate.yml": "sha256:9aba733ca9f61f83aa0b89aa5f5d7e9b41c81ff8f2f169ac9f2276f78f24dde8"
   },
   "org_modules": [
     {
