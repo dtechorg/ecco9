@@ -1,0 +1,48 @@
+name: VS-01 G0 boundary gate
+
+on:
+  pull_request:
+    paths:
+      - 'org/ecco9-platform/docs/adr/**'
+      - 'org/ecco9-platform/manifests/**'
+      - 'org/ecco9-platform/ci/check_vs01_g0_boundary.py'
+      - 'org/ecco9-runtime-tools/**'
+      - '.github/workflows/vs01-g0-boundary-gate.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'org/ecco9-platform/docs/adr/**'
+      - 'org/ecco9-platform/manifests/**'
+      - 'org/ecco9-platform/ci/check_vs01_g0_boundary.py'
+      - 'org/ecco9-runtime-tools/**'
+      - '.github/workflows/vs01-g0-boundary-gate.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vs01-g0-boundary-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  boundary-gate:
+    name: Verify WP-G0 ADR, manifest digests, and legacy import guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run WP-G0 boundary gate and negative self-tests
+        run: |
+          set -euo pipefail
+          python3 -m json.tool org/ecco9-platform/manifests/vs01-release-manifest.v1.json >/dev/null
+          python3 org/ecco9-platform/ci/check_vs01_g0_boundary.py --self-test
