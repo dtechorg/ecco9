@@ -1,0 +1,210 @@
+{
+  "schema": "https://schemas.deep-tree-echo.org/ecco9.vs01-release-manifest/v1",
+  "work_package": "WP-G0",
+  "status": "design_only_not_implemented_not_verified",
+  "claim_ceiling": "read_only_development_evidence_only",
+  "authority": "none",
+  "effect_ceiling": "read_only",
+  "source_baseline": {
+    "repository": "dtechorg/ecco9",
+    "ecco9_base_sha": "04c5062b692bdd088b529844119b18b4da63d0a1",
+    "dtechorg_app_governance_repo": "dtechorg/dtechorg-app",
+    "dtechorg_app_governance_sha": "51b2a9e81269b69b9d5c2edd4bff7b96619cb6bc",
+    "review_id": "VS01-A2A-REVIEW-2026-09-26"
+  },
+  "canonical_plane": {
+    "service_plane_root": "org/",
+    "canonical_module_prefix": "github.com/dtechorg/ecco9-",
+    "legacy_compatibility_module": "github.com/EchoCog/echollama",
+    "governed_scan_paths": [
+      "org/ecco9-runtime-tools",
+      "org/ecco9-gateway",
+      "org/ecco9-sdk-go",
+      "org/ecco9-platform"
+    ],
+    "forbidden_legacy_authority_modules": [
+      "github.com/EchoCog/echollama",
+      "github.com/dtechorg/ecco9"
+    ]
+  },
+  "mcp_profile": {
+    "pinned_revision": "2025-06-18",
+    "mode": "legacy_initialize_stdio",
+    "current_revision_reviewed": "2026-07-28",
+    "current_revision_difference": "stateless_per_request_meta_and_server_discover",
+    "compatibility_claim": "legacy_only_until_dual_era_vectors_pass"
+  },
+  "fixed_descriptor": {
+    "id": "fixture.echo.lookup@v1",
+    "transport": "mcp_stdio",
+    "origin": "server_fixed_test_fixture",
+    "effect_class": "read_only",
+    "network": "denied",
+    "credentials": "none",
+    "caller_selected_executable": false,
+    "model_selected_tool": false,
+    "fixture_digest": null,
+    "fixture_status": "pending_wp_g5_build"
+  },
+  "pinned_artifacts": {
+    "org/ecco9-platform/docs/adr/ADR-001-governed-runtime-tools.md": "sha256:33f32e1a07aa9a02f46ddcf41d2f408f82b4d96f5f72e461e86c1f9f3b4308b0",
+    "org/ecco9-platform/ci/check_vs01_g0_boundary.py": "sha256:fe02fa1c2cb5af6f1c8adb54717c7493e55cea830e4bb822bb36015116f24c5e",
+    ".github/workflows/vs01-g0-boundary-gate.yml": "sha256:9aba733ca9f61f83aa0b89aa5f5d7e9b41c81ff8f2f169ac9f2276f78f24dde8"
+  },
+  "org_modules": [
+    {
+      "path": "org/ecco9-atomspace",
+      "module": "github.com/dtechorg/ecco9-atomspace",
+      "status": "existing_org_module",
+      "go_mod_digest": "sha256:6cb6068eaaeef0bd8c434a72197d6b9494196c53808c9957c908a0a02e4c298f"
+    },
+    {
+      "path": "org/ecco9-cli",
+      "module": "github.com/dtechorg/ecco9-cli",
+      "status": "existing_org_module",
+      "go_mod_digest": "sha256:a1746c4b36cf43c818f2785c902bed76ec24092eb94ca8790f6af91698ead5a8"
+    },
+    {
+      "path": "org/ecco9-consciousness",
+      "module": "github.com/dtechorg/ecco9-consciousness",
+      "status": "existing_org_module",
+      "go_mod_digest": "sha256:df8445c54056c98ef4d1d56abbea6e395fccec43362662648ff2091a238d305c"
+    },
+    {
+      "path": "org/ecco9-echobeats",
+      "module": "github.com/dtechorg/ecco9-echobeats",
+      "status": "existing_org_module",
+      "go_mod_digest": "sha256:1f2e8a2552e4d4c9c58a74525532939af7e747373d0cf1fb669bd94995a4c1b6"
+    },
+    {
+      "path": "org/ecco9-echodream",
+      "module": "github.com/dtechorg/ecco9-echodream",
+      "status": "existing_org_module",
+      "go_mod_digest": "sha256:bd68f14885f267b67a4872e7552dfe6ed361f283835f07f0bcd5cf574828e598"
+    },
+    {
+      "path": "org/ecco9-emotion",
+      "module": "github.com/dtechorg/ecco9-emotion",
+      "status": "existing_org_module",
+      "go_mod_digest": "sha256:46e930b9fbc0843f807eeb55f24409da682a926ad5921ec00a1521da90604232"
+    },
+    {
+      "path": "org/ecco9-gateway",
+      "module": "github.com/dtechorg/ecco9-gateway",
+      "status": "existing_org_module",
+      "go_mod_digest": "sha256:36753cd89b463b184ba2ed670dda8efe66da74d07fb1ec997f68fc0f4ffe62a5"
+    },
+    {
+      "path": "org/ecco9-identity",
+      "module": "github.com/dtechorg/ecco9-identity",
+      "status": "existing_org_module",
+      "go_mod_digest": "sha256:3136878f9ae12a5135beab92d0ec638705e40dfd6ec0c755c6dee9795038823a"
+    },
+    {
+      "path": "org/ecco9-llm-gateway",
+      "module": "github.com/dtechorg/ecco9-llm-gateway",
+      "status": "existing_org_module",
+      "go_mod_digest": "sha256:7193c3e0340800429c294c4e20214f1333e8176c17ef9e3a5e7d47225ae51a15"
+    },
+    {
+      "path": "org/ecco9-memory",
+      "module": "github.com/dtechorg/ecco9-memory",
+      "status": "existing_org_module",
+      "go_mod_digest": "sha256:3d0eef329bd467080df985ae61e6123ecdad6cb7a32bae1d24045d7baaff79e4"
+    },
+    {
+      "path": "org/ecco9-metacog",
+      "module": "github.com/dtechorg/ecco9-metacog",
+      "status": "existing_org_module",
+      "go_mod_digest": "sha256:3f407645e6e468e77c887e623c7bf5c15237997ce3836502d6dace91f350b411"
+    },
+    {
+      "path": "org/ecco9-models",
+      "module": "github.com/dtechorg/ecco9-models",
+      "status": "existing_org_module",
+      "go_mod_digest": "sha256:a8eb431d87ea6221d208ed6733e122f951df0a092c05dda252ffd68ef4072496"
+    },
+    {
+      "path": "org/ecco9-ontogenesis",
+      "module": "github.com/dtechorg/ecco9-ontogenesis",
+      "status": "existing_org_module",
+      "go_mod_digest": "sha256:7e82c29babb1be68db58c9363e0fdfdb84e51443478a25e82a4522b7ee140268"
+    },
+    {
+      "path": "org/ecco9-orchestrator",
+      "module": "github.com/dtechorg/ecco9-orchestrator",
+      "status": "existing_org_module",
+      "go_mod_digest": "sha256:a6f31cb6ed2ccfcd9ad33092c7c56c5b27d2f2f19d003c23f444ff3881fa0221"
+    },
+    {
+      "path": "org/ecco9-platform/ci/integration",
+      "module": "github.com/dtechorg/ecco9-platform/ci/integration",
+      "status": "existing_org_module",
+      "go_mod_digest": "sha256:87b3c2d8d5fe3fdf97619f8407b17f1815a6a5d2db928034460135f85ae77989"
+    },
+    {
+      "path": "org/ecco9-platform/deploy",
+      "module": "github.com/dtechorg/ecco9-platform/deploy",
+      "status": "existing_org_module",
+      "go_mod_digest": "sha256:459a5be81d17aa338b040bf6c04f3493d01f2d69db5e25723868bfc7b1e520e1"
+    },
+    {
+      "path": "org/ecco9-relevance",
+      "module": "github.com/dtechorg/ecco9-relevance",
+      "status": "existing_org_module",
+      "go_mod_digest": "sha256:1333fc230533c0c5e4b43e51cf9f8a1a5c57fa02ffda2ed9f75b6341beebce27"
+    },
+    {
+      "path": "org/ecco9-reservoir",
+      "module": "github.com/dtechorg/ecco9-reservoir",
+      "status": "existing_org_module",
+      "go_mod_digest": "sha256:d882aac120513337913e199dc92f4c9af2b9944a91958ebe6bd79f381309acb0"
+    },
+    {
+      "path": "org/ecco9-runner",
+      "module": "github.com/dtechorg/ecco9-runner",
+      "status": "existing_org_module",
+      "go_mod_digest": "sha256:b608cb6dc0b089b63413ee399b693ef7933d6a39303819d8257d6d2e91cbfd01"
+    },
+    {
+      "path": "org/ecco9-sdk-go",
+      "module": "github.com/dtechorg/ecco9-sdk-go",
+      "status": "existing_org_module",
+      "go_mod_digest": "sha256:28ed7100107adef2ba01931b2bdadb352ebd3b40e296e4fa3cc80d30db545acd"
+    },
+    {
+      "path": "org/ecco9-wisdom",
+      "module": "github.com/dtechorg/ecco9-wisdom",
+      "status": "existing_org_module",
+      "go_mod_digest": "sha256:d825e3d9ea9775660e43110a8d59748608b57b55cb3e1aaf552c3bff7a37e73c"
+    },
+    {
+      "path": "org/ecco9-runtime-tools",
+      "module": "github.com/dtechorg/ecco9-runtime-tools",
+      "status": "planned_wp_g3_g5",
+      "go_mod_digest": null
+    }
+  ],
+  "work_package_order": [
+    "WP-G0",
+    "WP-G1",
+    "WP-G2",
+    "WP-G3",
+    "WP-G4",
+    "WP-G5",
+    "WP-G7",
+    "WP-RESTORE",
+    "WP-EC9O",
+    "WP-A2A",
+    "WP-VS01"
+  ],
+  "acceptance_families": [
+    "VS01-01_SESSION_CONSENT_TENANCY",
+    "VS01-02_CLOSED_DESCRIPTOR_ZERO_SPAWN",
+    "VS01-03_DURABLE_LINEAGE_REPLAY",
+    "VS01-04_MCP_HOST_CONFINEMENT",
+    "VS01-05_REDACTION_SENTINEL_ABSENCE",
+    "VS01-06_CHECKPOINT_ISOLATED_RESTORE",
+    "VS01-07_INDEPENDENT_REPLAY_AND_CLAIM_BOUNDARY"
+  ]
+}
