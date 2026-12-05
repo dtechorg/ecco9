@@ -51,14 +51,21 @@
     "org/ecco9-platform/ci/check_vs01_g0_boundary.py": "sha256:fe02fa1c2cb5af6f1c8adb54717c7493e55cea830e4bb822bb36015116f24c5e",
     ".github/workflows/vs01-g0-boundary-gate.yml": "sha256:9aba733ca9f61f83aa0b89aa5f5d7e9b41c81ff8f2f169ac9f2276f78f24dde8",
     "org/ecco9-platform/docs/design/WP-G1-session-consent-rls-design.md": "sha256:991ac60afe7b6def1a9c6241f21484fad23b49681ce66178ad7bb35e75b75b5d",
-    "org/ecco9-platform/db/migrations/vs01/0001_ecco9_tools_schema.sql": "sha256:a37a3ec2c5570bdb0eb1df5e37f4007cf20c8b17ff50c5c3dd28ffa7eb531d9d",
-    "org/ecco9-platform/db/migrations/vs01/0002_ecco9_tools_rls_and_guards.sql": "sha256:57bc5642f07461cbaceda3856c3ea60a61b468a7c90917522ee7764dcec5c691",
-    "org/ecco9-platform/db/migrations/vs01/verify_rls_isolation.sql": "sha256:f7b07eea093e70b19a64bceda6f84ac3479514ea52fd7e381888f74d5d86196a",
+    "org/ecco9-platform/db/migrations/vs01/0001_ecco9_tools_schema.sql": "sha256:3272ee9c7e7e616dda14167d4a19493fa0600f377faa43381f9582fdaf671f3a",
+    "org/ecco9-platform/db/migrations/vs01/0002_ecco9_tools_rls_and_guards.sql": "sha256:bc03095c1510779487bbb71dd00c25783d3565ac434ffb1ff46f9ad3509dcac0",
+    "org/ecco9-platform/db/migrations/vs01/verify_rls_isolation.sql": "sha256:8ee0e85750db909d24a7de1fa5352934390533246fdc4e9403ee39043c4d146c",
     "org/ecco9-platform/ci/check_vs01_g1_g2_contracts.py": "sha256:b2b0f3c01831ddedd2ee34539c6854f8e175826fe95627585d9e74ef80ead7fc",
     "org/ecco9-proto/proto/ecco9/tools/v1/descriptor.proto": "sha256:be70101eb942c782006a687f83b497680f263068b67cad8869209ee14e9f0aa7",
     "org/ecco9-proto/proto/ecco9/tools/v1/session.proto": "sha256:6fa66a3b71bc88c3cc51ba72103423e7b2409320f0e977435c699851f070acd4",
     "org/ecco9-proto/proto/ecco9/tools/v1/events.proto": "sha256:d4270469acda34f876d48e959dfac568841c3a1ff0d71044360961ee0f828595",
-    ".github/workflows/vs01-g1-g2-contracts-gate.yml": "sha256:a0b59921a32786ff32b8e9e6e22bf8ab929a5f8ab8df51dd8312f9a01f6ac9b9"
+    ".github/workflows/vs01-g1-g2-contracts-gate.yml": "sha256:68957b36c80a71dcd1c194dbbb05654e39a5d0dfa5b0c45ada73886e6287d9e9",
+    "org/ecco9-proto/buf.gen.tools.yaml": "sha256:9844dd13904f273f36d5777f70b853e6c0f7506752d21fa138963ee31c4f063d",
+    "org/ecco9-sdk-go/gen/ecco9/tools/v1/descriptor.pb.go": "sha256:403e94cc65fddd325189e7a2f323a390ca378a6b706ae9269f831138b13c2050",
+    "org/ecco9-sdk-go/gen/ecco9/tools/v1/descriptor_grpc.pb.go": "sha256:99352c78695824286345a4c06432941913aa0be7325999d0cfaed5457c1d0ea8",
+    "org/ecco9-sdk-go/gen/ecco9/tools/v1/events.pb.go": "sha256:c31c5c3efd521d47cb2afd134feaeed4afc26f6ef370ad0db91042aa22ec6435",
+    "org/ecco9-sdk-go/gen/ecco9/tools/v1/session.pb.go": "sha256:0306b46ccf475c80d3f90fa77e17e27b43e25e2f1a6c93a8dfd5a36e1b01c5a0",
+    "org/ecco9-sdk-go/gen/ecco9/tools/v1/session_grpc.pb.go": "sha256:63d5a4d967de2074f1dd461b73fe03dd5f5c3ce84e092560d66d022c3c205880",
+    "org/ecco9-runtime-tools/go.mod": "sha256:efaa8800349314c77823c7dd5afa083e263eb9f08143f6a016f8f5272e3f4c08"
   },
   "org_modules": [
     {
@@ -190,8 +197,8 @@
     {
       "path": "org/ecco9-runtime-tools",
       "module": "github.com/dtechorg/ecco9-runtime-tools",
-      "status": "planned_wp_g3_g5",
-      "go_mod_digest": null
+      "status": "scaffolded_wp_g3",
+      "go_mod_digest": "sha256:efaa8800349314c77823c7dd5afa083e263eb9f08143f6a016f8f5272e3f4c08"
     }
   ],
   "work_package_order": [

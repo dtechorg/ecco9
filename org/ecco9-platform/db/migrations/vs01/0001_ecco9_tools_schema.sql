@@ -276,12 +276,18 @@ CREATE TABLE IF NOT EXISTS ecco9_tools.artifacts (
   key_ref_class         TEXT NOT NULL CHECK (key_ref_class ~ '^keyclass:[a-z0-9_.-]{3,64}$'),
   ciphertext_sha256     TEXT NOT NULL CHECK (ciphertext_sha256 ~ '^sha256:[0-9a-f]{64}$'),
   byte_length           BIGINT NOT NULL CHECK (byte_length >= 0 AND byte_length <= 16777216),
-  storage_uri_opaque    TEXT NOT NULL CHECK (storage_uri_opaque ~ '^encstore://[a-zA-Z0-9_./-]{8,256}$'),
+  storage_uri_opaque    TEXT NOT NULL CHECK (
+                          char_length(storage_uri_opaque) BETWEEN 19 AND 267
+                          AND storage_uri_opaque ~ '^encstore://[a-zA-Z0-9_./-]+$'
+                        ),
   created_at            TIMESTAMPTZ NOT NULL DEFAULT now(),
   disposed_at           TIMESTAMPTZ,
   UNIQUE (artifact_ref, tenant_ref),
   FOREIGN KEY (session_id, tenant_ref, subject_ref)
     REFERENCES ecco9_tools.sessions (session_id, tenant_ref, subject_ref)
+    ON DELETE RESTRICT,
+  FOREIGN KEY (operation_id, tenant_ref)
+    REFERENCES ecco9_tools.operations (operation_id, tenant_ref)
     ON DELETE RESTRICT
 );
 
@@ -341,6 +347,12 @@ CREATE TABLE IF NOT EXISTS ecco9_tools.receipts (
   UNIQUE (operation_id, tenant_ref),
   FOREIGN KEY (operation_id, tenant_ref)
     REFERENCES ecco9_tools.operations (operation_id, tenant_ref)
+    ON DELETE RESTRICT,
+  FOREIGN KEY (artifact_ref, tenant_ref)
+    REFERENCES ecco9_tools.artifacts (artifact_ref, tenant_ref)
+    ON DELETE RESTRICT,
+  FOREIGN KEY (checkpoint_ref, tenant_ref)
+    REFERENCES ecco9_tools.checkpoints (checkpoint_ref, tenant_ref)
     ON DELETE RESTRICT
 );
 

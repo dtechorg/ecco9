@@ -250,6 +250,51 @@ CREATE TRIGGER trg_sessions_invariants
   FOR EACH ROW
   EXECUTE FUNCTION ecco9_tools.enforce_session_invariants();
 
+-- 6b. Operation immutability, optimistic concurrency, and sticky terminal states
+CREATE OR REPLACE FUNCTION ecco9_tools.enforce_operation_invariants()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SET search_path = pg_catalog, ecco9_tools
+AS $$
+BEGIN
+  IF NEW.session_id <> OLD.session_id
+     OR NEW.tenant_ref <> OLD.tenant_ref
+     OR NEW.subject_ref <> OLD.subject_ref
+     OR NEW.idempotency_key <> OLD.idempotency_key
+     OR NEW.descriptor_id <> OLD.descriptor_id
+     OR NEW.descriptor_digest <> OLD.descriptor_digest
+     OR NEW.fixture_digest <> OLD.fixture_digest
+     OR NEW.policy_digest <> OLD.policy_digest
+     OR NEW.release_manifest_digest <> OLD.release_manifest_digest
+     OR NEW.focus_artifact_ref <> OLD.focus_artifact_ref
+     OR NEW.lookup_key <> OLD.lookup_key THEN
+    RAISE EXCEPTION 'operation identity, selector, and digest bindings are immutable'
+      USING ERRCODE = '22023';
+  END IF;
+
+  IF NEW.state_version <> OLD.state_version + 1 THEN
+    RAISE EXCEPTION 'operation optimistic concurrency violation: expected state_version %, got %',
+      OLD.state_version + 1, NEW.state_version
+      USING ERRCODE = '40001';
+  END IF;
+
+  IF OLD.state IN ('CLOSED', 'FAILED', 'CANCELLED', 'WITHHELD') THEN
+    RAISE EXCEPTION 'terminal operation state (%) cannot transition to %',
+      OLD.state, NEW.state
+      USING ERRCODE = '22023';
+  END IF;
+
+  NEW.updated_at := now();
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_operations_invariants ON ecco9_tools.operations;
+CREATE TRIGGER trg_operations_invariants
+  BEFORE UPDATE ON ecco9_tools.operations
+  FOR EACH ROW
+  EXECUTE FUNCTION ecco9_tools.enforce_operation_invariants();
+
 -- 7. Fixed-search_path session admission check (server-resolved tenant GUC only)
 CREATE OR REPLACE FUNCTION ecco9_tools.assert_session_admissible(p_session_id UUID)
 RETURNS TABLE (

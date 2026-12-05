@@ -138,6 +138,99 @@ BEGIN
   EXCEPTION WHEN insufficient_privilege THEN
     NULL;
   END;
+
+  -- Stale state_version update must fail with serialization_failure (40001)
+  BEGIN
+    UPDATE ecco9_tools.sessions
+       SET disposition_state = 'deleted_per_retention', state_version = 2
+     WHERE session_id = '22222222-2222-2222-2222-222222222222';
+    RAISE EXCEPTION 'FAIL: stale state_version update succeeded';
+  EXCEPTION WHEN serialization_failure THEN
+    NULL;
+  END;
+
+  -- Operation immutability and terminal state guard
+  BEGIN
+    UPDATE ecco9_tools.operations
+       SET descriptor_digest = 'sha256:' || repeat('f', 64), state_version = 2
+     WHERE operation_id = '33333333-3333-3333-3333-333333333333';
+    RAISE EXCEPTION 'FAIL: immutable operation descriptor_digest was mutated';
+  EXCEPTION WHEN invalid_parameter_value THEN
+    NULL;
+  END;
+
+  UPDATE ecco9_tools.operations
+     SET state = 'CLOSED', terminal_outcome = 'completed', state_version = 2
+   WHERE operation_id = '33333333-3333-3333-3333-333333333333';
+
+  BEGIN
+    UPDATE ecco9_tools.operations
+       SET state = 'RUNNING', state_version = 3
+     WHERE operation_id = '33333333-3333-3333-3333-333333333333';
+    RAISE EXCEPTION 'FAIL: terminal CLOSED operation transitioned back to RUNNING';
+  EXCEPTION WHEN invalid_parameter_value THEN
+    NULL;
+  END;
+END $$;
+
+-- 4b. Verify role separation for ecco9_redacted_verifier (read-only + tenant isolated)
+RESET ROLE;
+SET LOCAL ROLE ecco9_redacted_verifier;
+DO $$
+DECLARE v_a INTEGER; v_b INTEGER;
+BEGIN
+  PERFORM set_config('app.tenant_ref', 'tenant:alpha_0001', true);
+  SELECT count(*) INTO v_a FROM ecco9_tools.operations;
+  IF v_a <> 1 THEN
+    RAISE EXCEPTION 'FAIL: verifier expected 1 Tenant A operation, got %', v_a;
+  END IF;
+
+  PERFORM set_config('app.tenant_ref', 'tenant:bravo_0002', true);
+  SELECT count(*) INTO v_b FROM ecco9_tools.operations;
+  IF v_b <> 0 THEN
+    RAISE EXCEPTION 'FAIL: verifier saw Tenant A operation under Tenant B';
+  END IF;
+
+  BEGIN
+    PERFORM set_config('app.tenant_ref', 'tenant:alpha_0001', true);
+    UPDATE ecco9_tools.sessions SET state_version = 99 WHERE session_id = '22222222-2222-2222-2222-222222222222';
+    RAISE EXCEPTION 'FAIL: read-only verifier updated sessions';
+  EXCEPTION WHEN insufficient_privilege THEN
+    NULL;
+  END;
+END $$;
+
+-- 4c. Verify role separation for ecco9_artifact_store (scoped to artifacts/checkpoints only)
+RESET ROLE;
+SET LOCAL ROLE ecco9_artifact_store;
+DO $$
+DECLARE v_art INTEGER;
+BEGIN
+  PERFORM set_config('app.tenant_ref', 'tenant:alpha_0001', true);
+  INSERT INTO ecco9_tools.artifacts (
+    artifact_ref, tenant_ref, subject_ref, session_id, operation_id,
+    purpose, classification, retention_policy_ref, key_ref_class,
+    ciphertext_sha256, byte_length, storage_uri_opaque
+  ) VALUES (
+    'artifact:result/opaque_0001', 'tenant:alpha_0001', 'subject:alice_0001',
+    '22222222-2222-2222-2222-222222222222', '33333333-3333-3333-3333-333333333333',
+    'vs01_readonly_reflection', 'restricted_internal', 'retention:vs01_7d',
+    'keyclass:vs01-ephemeral', 'sha256:' || repeat('9', 64), 128,
+    'encstore://vs01/tenant-a/blob-0001'
+  );
+
+  PERFORM set_config('app.tenant_ref', 'tenant:bravo_0002', true);
+  SELECT count(*) INTO v_art FROM ecco9_tools.artifacts;
+  IF v_art <> 0 THEN
+    RAISE EXCEPTION 'FAIL: artifact_store saw Tenant A artifact under Tenant B';
+  END IF;
+
+  BEGIN
+    PERFORM count(*) FROM ecco9_tools.consents;
+    RAISE EXCEPTION 'FAIL: artifact_store was able to read consents';
+  EXCEPTION WHEN insufficient_privilege THEN
+    NULL;
+  END;
 END $$;
 
 -- 5. Verify append-only immutability on operation_events even as table owner
