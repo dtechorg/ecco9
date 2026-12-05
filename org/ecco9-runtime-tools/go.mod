@@ -4,6 +4,7 @@ go 1.23.0
 
 require (
 	github.com/dtechorg/ecco9-sdk-go v0.0.0
+	github.com/lib/pq v1.10.9
 	google.golang.org/protobuf v1.36.5
 )
 

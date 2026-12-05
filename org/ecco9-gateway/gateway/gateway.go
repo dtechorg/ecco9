@@ -21,6 +21,7 @@ import (
 
 	"github.com/dtechorg/ecco9-sdk-go/contracts"
 	"github.com/dtechorg/ecco9-sdk-go/health"
+	"github.com/dtechorg/ecco9-gateway/introspection"
 )
 
 // Version is reported by /api/version when no models backend overrides it.
@@ -269,6 +270,7 @@ type Gateway struct {
 	auth     AuthConfig
 	client   *http.Client
 	health   *health.Reporter
+	introspectionHandler http.Handler
 	// FanoutTimeout bounds each /healthz probe in the status aggregator.
 	FanoutTimeout time.Duration
 }
@@ -309,6 +311,11 @@ func (g *Gateway) Backends() map[string]string {
 	return out
 }
 
+// SetIntrospectionHandler attaches the WP-G4 closed /v1/introspection/* adapter.
+func (g *Gateway) SetIntrospectionHandler(h *introspection.Handler) {
+	g.introspectionHandler = h
+}
+
 func newProxy(target *url.URL) *httputil.ReverseProxy {
 	p := httputil.NewSingleHostReverseProxy(target)
 	orig := p.Director
@@ -337,6 +344,19 @@ func (g *Gateway) Routes() http.Handler {
 
 	mux.HandleFunc("/healthz", g.handleHealthz)
 	mux.HandleFunc("/api/echo/status", g.handleEchoStatus)
+
+	// WP-G4: Explicitly fail closed on prohibited generic tool/MCP/restore routes.
+	for _, blocked := range []string{"/tools/", "/mcp", "/mcp/", "/restore", "/restore/"} {
+		mux.HandleFunc(blocked, func(w http.ResponseWriter, _ *http.Request) {
+			writeJSON(w, http.StatusNotFound, map[string]any{
+				"reason_code": "ROUTE_NOT_FOUND",
+				"error":       "route not available",
+			})
+		})
+	}
+	if g.introspectionHandler != nil {
+		mux.Handle("/v1/introspection/", g.introspectionHandler)
+	}
 
 	for _, rt := range Routes {
 		route := rt
