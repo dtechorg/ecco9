@@ -19,9 +19,9 @@ import (
 	"sync"
 	"time"
 
+	"github.com/dtechorg/ecco9-gateway/introspection"
 	"github.com/dtechorg/ecco9-sdk-go/contracts"
 	"github.com/dtechorg/ecco9-sdk-go/health"
-	"github.com/dtechorg/ecco9-gateway/introspection"
 )
 
 // Version is reported by /api/version when no models backend overrides it.
@@ -264,12 +264,12 @@ type serviceHealth struct {
 
 // Gateway is the external-facing API gateway for the ecco9 platform.
 type Gateway struct {
-	backends map[string]string
-	proxies  map[string]*httputil.ReverseProxy
-	limiter  *rateLimiter
-	auth     AuthConfig
-	client   *http.Client
-	health   *health.Reporter
+	backends             map[string]string
+	proxies              map[string]*httputil.ReverseProxy
+	limiter              *rateLimiter
+	auth                 AuthConfig
+	client               *http.Client
+	health               *health.Reporter
 	introspectionHandler http.Handler
 	// FanoutTimeout bounds each /healthz probe in the status aggregator.
 	FanoutTimeout time.Duration

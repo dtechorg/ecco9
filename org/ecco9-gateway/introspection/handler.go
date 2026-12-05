@@ -37,7 +37,7 @@ var (
 		"counterevidence": true,
 		"limitations":     true,
 	}
-	safeRefRe    = regexp.MustCompile(`^[A-Za-z0-9:._/-]{3,160}$`)
+	safeRefRe     = regexp.MustCompile(`^[A-Za-z0-9:._/-]{3,160}$`)
 	idempotencyRe = regexp.MustCompile(`^[A-Za-z0-9._:-]{8,128}$`)
 )
 

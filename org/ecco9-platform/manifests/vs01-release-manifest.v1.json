@@ -70,8 +70,8 @@
     "org/ecco9-runtime-tools/internal/ledger/pg_store.go": "sha256:65d0248b8cfe6269c357fa8347d4372569db2231148cda8e07417ddbd8ed6687",
     "org/ecco9-runtime-tools/cmd/fixture-echo-lookup/main.go": "sha256:c606a1a5a56335ce63d84aa87ee08b3926ba91a40c5878040e4d35ae1f7c0a78",
     "org/ecco9-runtime-tools/internal/mcphost/host.go": "sha256:074f004c29b762a42a5e0b8e3d61ab9ce8f1b4c533c46a496acc59c9b47c5fef",
-    "org/ecco9-gateway/gateway/gateway.go": "sha256:e84c0e3d4bc0db9a824d3fd04c13ac0a2fdc025e55bfd9bbe786d2a94b2935f0",
-    "org/ecco9-gateway/introspection/handler.go": "sha256:1a76b5a1657a1c9e48785abe1e5bce54d0f2ced7a33aef1fa7917e7e2ab520f9"
+    "org/ecco9-gateway/gateway/gateway.go": "sha256:b459397242caee84d775d06218051ff48e89cb893bbe50d646b203f85f5be185",
+    "org/ecco9-gateway/introspection/handler.go": "sha256:023ff53d45445b4ae2e778d0762c4b55c0cf2a370ce3228ba7b322efd0ab480d"
   },
   "org_modules": [
     {

@@ -32,17 +32,17 @@ type Ledger interface {
 // MemoryStore implements Ledger with strict atomic single-transaction semantics for hermetic
 // WP-G3 tests and local verification without requiring external network dependencies.
 type MemoryStore struct {
-	mu           sync.Mutex
-	now          func() time.Time
-	seqCounter   uint64
-	sessions     map[string]SessionRecord
-	operations   map[string]OperationRecord
-	idemIndex    map[string]string
-	events       map[string][]*toolsv1.RedactedToolEvent
-	outbox       []OutboxMessage
-	inbox        map[InboxKey]time.Time
-	fences       map[string]InvocationFence
-	receipts     map[string]*toolsv1.RedactedReceipt
+	mu         sync.Mutex
+	now        func() time.Time
+	seqCounter uint64
+	sessions   map[string]SessionRecord
+	operations map[string]OperationRecord
+	idemIndex  map[string]string
+	events     map[string][]*toolsv1.RedactedToolEvent
+	outbox     []OutboxMessage
+	inbox      map[InboxKey]time.Time
+	fences     map[string]InvocationFence
+	receipts   map[string]*toolsv1.RedactedReceipt
 }
 
 func NewMemoryStore(clock func() time.Time) *MemoryStore {
