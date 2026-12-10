@@ -1,0 +1,22 @@
+# cspell:ignore dtechorg dte glocal kythera cog cog253 ksm orchestrator ecco9
+schema: dtechorg.echo-kythera.repo-binding/v1
+organization: dtechorg
+repository: ecco9
+enterprise_plane: dte-runtime
+repository_class: custom
+coordinator_hub: dtechorg/dtechorg-app
+gear_signature: '3-12-36-252+1'
+division_id: div2-subsystem
+glocal_scale: glocal
+ksm_phase: 6
+ksm_step: inspect
+ksm_barrier: B6_TRACEABILITY
+ksm_serial_owner: verification-rollback-reviewer
+cog253_category_id: cat06
+cog253_sequence_ids: [seq16, seq17, seq18, seq19]
+orchestrated_pattern_count: 32
+individual_capstone_id: cog253
+individuation_digest: sha256:4c44c808617d0fda3a3d64531d7532ef4863adc23eeb6fed327b10b87a66c63d
+authority: none
+effect_ceiling: read_only
+recurrence: external_scheduler_with_fresh_b1_only

@@ -1,0 +1,16 @@
+# cspell:ignore dtechorg glocal kythera cog253 ksm ecco9
+name: Echo-Kythera glocal sync
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 6 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  echo-kythera-sync:
+    uses: dtechorg/dtechorg-app/.github/workflows/echo-kythera-orchestra.yml@main
+    with:
+      cycle_id: echo-kythera-ecco9-phase-06
